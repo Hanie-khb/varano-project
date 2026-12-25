@@ -7,7 +7,7 @@ const path = require('path');
 const crypto = require('crypto');
 const root = path.join(__dirname, '..');
 const rd = f => fs.readFileSync(path.join(root, 'client', f), 'utf8');
-const css = rd('style.css') + '\n' + rd('extra.css') + '\n' + rd('soft.css') + '\n' + rd('energy.css') + '\n' + rd('responsive.css');
+const css = rd('style.css') + '\n' + rd('extra.css') + '\n' + rd('soft.css') + '\n' + rd('energy.css') + '\n' + rd('calm.css') + '\n' + rd('responsive.css');
 const common = ['ui.js', 'shop.js', 'admin1.js', 'admin2.js', 'live.js', 'pages.js', 'app.js'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap';
 
@@ -24,7 +24,7 @@ fs.writeFileSync(path.join(root, 'web', 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ورانو | مقایسه هوشمند فروشگاه‌های آنلاین</title>
 <meta name="description" content="ورانو قیمت، هزینه ارسال، سرعت تحویل و رضایت واقعی خریداران را کنار هم می‌گذارد تا بهترین فروشگاه را برای خرید آنلاین پیدا کنید.">
-<meta name="theme-color" content="#0A6B5E">
+<meta name="theme-color" content="#2B72BD">
 <meta property="og:title" content="ورانو | مقایسه هوشمند فروشگاه‌های آنلاین">
 <meta property="og:description" content="بهترین فروشگاه را از نظر قیمت، کیفیت و خدمات پیدا کنید.">
 <meta property="og:type" content="website">

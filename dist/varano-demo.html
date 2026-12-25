@@ -621,6 +621,91 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;b
 .kv b{font-weight:800}
 .kv b[style*="22px"]{color:var(--brand-strong);font-weight:900;font-size:24px!important}
 
+/* ورانو — تم «آرام و مطمئن»: آبی روشن پاستیلی + لیمویی پاستیلی. بعد از energy.css بارگذاری می‌شود. */
+:root{
+  --bg:#F3F8FD; --surface:#FFFFFF; --surface-2:#E9F2FB; --line:#D6E4F2; --line-strong:#6F8AA6;
+  --fg:#1C2B3A; --muted:#475B70; --faint:#62768B;
+  --brand:#2B72BD; --brand-strong:#1E5A9C; --brand-soft:#E2EFFB; --on-brand:#FFFFFF;
+  --accent:#D3EE86; --accent-soft:#F2FAD6; --on-accent:#33430C; --star:#E3A800;
+  --good:#1D7A4C; --good-soft:#DDF4E6; --warn:#8A5600; --warn-soft:#FFF3D6; --bad:#B3302A; --bad-soft:#FCE5E3; --info:#2B72BD; --info-soft:#E2EFFB;
+  --lav:#6A5BC2; --lav-soft:#ECE9FA; --c1:#2B72BD; --c2:#86BDEB; --c3:#9ACB3E;
+  --ink:#2B4258; --ink-2:#38526B; --on-ink:#FFFFFF;
+  --sh-1:0 1px 2px rgba(28,43,58,.05),0 8px 20px -12px rgba(43,114,189,.22);
+  --sh-2:0 2px 4px rgba(28,43,58,.05),0 18px 34px -16px rgba(43,114,189,.35);
+}
+:root[data-theme="dark"]{
+  --bg:#0F1923; --surface:#17232F; --surface-2:#1E2D3B; --line:#2B3E50; --line-strong:#8CA3BA;
+  --fg:#EAF2FA; --muted:#BFD0E0; --faint:#93A9BE;
+  --brand:#7DB9F2; --brand-strong:#A5D0F8; --brand-soft:#1B3249; --on-brand:#08233F;
+  --accent:#CBE97A; --accent-soft:#2C3616; --on-accent:#202C06; --star:#F2C94C;
+  --good:#6FD6A0; --good-soft:#143427; --warn:#F2C26B; --warn-soft:#38301A; --bad:#FF9A94; --bad-soft:#3E1E26; --info:#7DB9F2; --info-soft:#1B3249;
+  --lav:#BDB2F5; --lav-soft:#2A2547; --c1:#7DB9F2; --c2:#4C8FCF; --c3:#B5DB5C;
+  --ink:#0B141C; --ink-2:#17232F;
+  --sh-1:0 1px 2px rgba(0,0,0,.4),0 8px 20px -12px rgba(0,0,0,.7); --sh-2:0 2px 4px rgba(0,0,0,.4),0 20px 38px -18px rgba(125,185,242,.3);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1923; --surface:#17232F; --surface-2:#1E2D3B; --line:#2B3E50; --line-strong:#8CA3BA;
+  --fg:#EAF2FA; --muted:#BFD0E0; --faint:#93A9BE;
+  --brand:#7DB9F2; --brand-strong:#A5D0F8; --brand-soft:#1B3249; --on-brand:#08233F;
+  --accent:#CBE97A; --accent-soft:#2C3616; --on-accent:#202C06; --star:#F2C94C;
+  --good:#6FD6A0; --good-soft:#143427; --warn:#F2C26B; --warn-soft:#38301A; --bad:#FF9A94; --bad-soft:#3E1E26; --info:#7DB9F2; --info-soft:#1B3249;
+  --lav:#BDB2F5; --lav-soft:#2A2547; --c1:#7DB9F2; --c2:#4C8FCF; --c3:#B5DB5C;
+  --ink:#0B141C; --ink-2:#17232F;
+  --sh-1:0 1px 2px rgba(0,0,0,.4),0 8px 20px -12px rgba(0,0,0,.7); --sh-2:0 2px 4px rgba(0,0,0,.4),0 20px 38px -18px rgba(125,185,242,.3)}}
+
+body{background:var(--bg)}
+.top{box-shadow:0 2px 0 var(--accent),0 10px 26px -18px rgba(43,114,189,.45)}
+.logo{color:var(--brand-strong)}
+.logo .mark{background:linear-gradient(135deg,#5AA2E0,var(--brand));box-shadow:0 6px 14px -6px rgba(43,114,189,.7)}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-strong)}
+.nav .cnt{background:var(--accent);color:var(--on-accent)}
+.btn,.chip,.card,.pcard,.scard,.offer,input[type=text],input[type=search],input[type=email],input[type=password],input[type=number],input[type=url],input[type=tel],select,textarea{border-width:1.5px}
+.btn.pri{box-shadow:0 8px 18px -10px var(--brand)}
+.btn.pri:hover{transform:none}
+.pill.acc{background:var(--accent);color:var(--on-accent)}
+.pcard .pill.good{background:var(--accent);color:var(--on-accent)}
+.pcard:hover,.scard:hover{transform:translateY(-2px)}
+
+.hero{border:1.5px solid #CFE3F6;box-shadow:0 24px 40px -30px rgba(43,114,189,.5);
+  background:radial-gradient(460px 300px at 6% 115%,rgba(211,238,134,.65),transparent 70%),radial-gradient(420px 300px at 98% -10%,rgba(134,189,235,.55),transparent 70%),linear-gradient(120deg,#EEF6FE 10%,#DCEBFA 100%)}
+.hero::before{opacity:.10}
+.hero .chip{background:rgba(255,255,255,.8);border-color:#CFE3F6}
+.hero .chip:hover{background:var(--brand);border-color:var(--brand)}
+.hero h1 em{text-decoration-color:var(--accent)}
+.bigsearch{border:1.5px solid #CFE3F6;box-shadow:0 16px 30px -20px rgba(43,114,189,.6)}
+.bigsearch:focus-within{box-shadow:0 0 0 4px rgba(43,114,189,.18),0 16px 30px -20px rgba(43,114,189,.6)}
+.hero-card{border:1.5px solid var(--line);box-shadow:0 24px 44px -28px rgba(43,114,189,.45)}
+:root[data-theme="dark"] .hero{background:radial-gradient(460px 300px at 6% 115%,rgba(203,233,122,.14),transparent 70%),linear-gradient(120deg,#162636,#1B3046);border-color:#2B4560}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:radial-gradient(460px 300px at 6% 115%,rgba(203,233,122,.14),transparent 70%),linear-gradient(120deg,#162636,#1B3046);border-color:#2B4560}}
+:root[data-theme="dark"] .hero .chip{background:rgba(255,255,255,.06)}
+
+.section>.spread h2::before,.section>div>.spread h2::before{background:linear-gradient(var(--brand),var(--accent))}
+
+/* دسته‌ها: کارت‌های پاستیلی، متن تیره برای خوانایی */
+.catcard{color:var(--fg);background:linear-gradient(145deg,hsl(var(--h) 70% 93%),hsl(calc(var(--h) + 18) 68% 86%));box-shadow:0 10px 20px -16px hsl(var(--h) 50% 30%);border:1.5px solid hsl(var(--h) 55% 85%)}
+.catcard::after{background:rgba(255,255,255,.5)}
+.catcard .ci{background:rgba(255,255,255,.75);color:hsl(var(--h) 55% 32%)}
+.catcard b{color:var(--fg)}
+.catcard span,.catcard .cs span{color:var(--muted)}
+.catcard:hover{transform:translateY(-3px);box-shadow:0 16px 26px -16px hsl(var(--h) 50% 30%);border:1.5px solid hsl(var(--h) 55% 75%)}
+:root[data-theme="dark"] .catcard{background:linear-gradient(145deg,hsl(var(--h) 30% 20%),hsl(calc(var(--h) + 18) 30% 16%));border-color:hsl(var(--h) 25% 28%)}
+:root[data-theme="dark"] .catcard .ci{background:rgba(255,255,255,.1);color:hsl(var(--h) 70% 80%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .catcard{background:linear-gradient(145deg,hsl(var(--h) 30% 20%),hsl(calc(var(--h) + 18) 30% 16%));border-color:hsl(var(--h) 25% 28%)}:root:not([data-theme="light"]) .catcard .ci{background:rgba(255,255,255,.1);color:hsl(var(--h) 70% 80%)}}
+
+.offer.top1{background:linear-gradient(180deg,var(--brand-soft),var(--surface) 70%);box-shadow:0 12px 26px -20px var(--brand)}
+
+/* فوتر روشن و آرام (نه تیره) */
+.footer{background:var(--surface-2);color:var(--muted);border-top:1.5px solid var(--line)}
+.footer a{color:var(--brand-strong)} .footer a:hover{color:var(--brand)}
+.footer .muted{color:var(--faint)}
+@media (max-width:700px){.tabbar{border-top:1.5px solid var(--line);box-shadow:0 -10px 24px -16px rgba(43,114,189,.35)}}
+.kv b[style*="22px"]{color:var(--brand-strong)}
+.demo-strip{background:linear-gradient(90deg,var(--accent-soft),var(--brand-soft));color:var(--muted)}
+.demo-strip b{color:var(--brand-strong)}
+/* دسته‌ها فقط در سه رنگ هماهنگ: آبی، لیمویی، فیروزه‌ای */
+.cats .catcard:nth-child(3n+1){--h:210!important}
+.cats .catcard:nth-child(3n+2){--h:76!important}
+.cats .catcard:nth-child(3n){--h:176!important}
+
 /* ---------- live-site reset + responsive hardening ---------- */
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
