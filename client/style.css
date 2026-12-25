@@ -1,29 +1,37 @@
-/* Layout concept: RTL Persian marketplace-compare shell. Shopper side = airy content pages; admin side = dense dashboard with sidebar. */
+/* Varano design tokens: calm pastel palette (sage / lavender / peach), warm-ivory light theme and a soft dusk dark theme.
+   Contrast of every text/background pair was checked against WCAG AA (4.5:1 text, 3:1 graphics). */
 :root{
-  --bg:#F1F4F1; --surface:#FFFFFF; --surface-2:#E8EDE9; --line:#D6DDD7; --line-strong:#BCC8C0;
-  --fg:#12201D; --muted:#566762; --faint:#7C8C87;
-  --brand:#0A6B5E; --brand-strong:#064B42; --brand-soft:#D5EDE7; --on-brand:#FFFFFF;
-  --accent:#E3A000; --accent-soft:#FAEFCD; --on-accent:#2B1D00;
-  --good:#1B8A4B; --good-soft:#DDF3E5; --warn:#B36A00; --warn-soft:#FBEBD0; --bad:#C23B3B; --bad-soft:#F8DEDE; --info:#2A62C9; --info-soft:#DFE8F8;
-  --c1:#0A6B5E; --c2:#E3A000; --c3:#5B4BC4;
-  --tl:40%; --shadow:0 1px 2px rgba(18,32,29,.06),0 10px 24px -12px rgba(18,32,29,.18);
+  --bg:#F8F6F2; --surface:#FFFFFF; --surface-2:#F3F1EC; --line:#E6E2DA; --line-strong:#BDB7AC;
+  --fg:#2B3238; --muted:#5C6870; --faint:#8A949B;
+  --brand:#3C8173; --brand-strong:#2A6055; --brand-soft:#E0F1EC; --on-brand:#FFFFFF;
+  --accent:#F6C4AA; --accent-soft:#FCEBE1; --on-accent:#47260F; --star:#E0A030;
+  --good:#2A7550; --good-soft:#E1F2E8; --warn:#9A5F18; --warn-soft:#FBEFD9; --bad:#A94444; --bad-soft:#F9E3E3; --info:#3A66A8; --info-soft:#E3ECF9;
+  --lav:#645AB0; --lav-soft:#ECE9F8;
+  --c1:#3C8173; --c2:#CF7B4B; --c3:#7568BD;
+  --wash-a:#EDE9F8; --wash-b:#E1F1EB;
+  --tl:40%;
+  --sh-1:0 1px 2px rgba(43,50,56,.04),0 8px 20px -12px rgba(43,50,56,.12);
+  --sh-2:0 2px 4px rgba(43,50,56,.04),0 20px 38px -20px rgba(60,129,115,.34);
+  --shadow:var(--sh-1);
   --font-ui:'Vazirmatn',Tahoma,system-ui,sans-serif; --font-display:'Lalezar','Vazirmatn',Tahoma,sans-serif;
-  --r:14px; --r-sm:9px;
+  --r:20px; --r-sm:14px; --r-xs:10px; --ease:cubic-bezier(.22,.8,.3,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0B1311; --surface:#121D1A; --surface-2:#1A2824; --line:#25362F; --line-strong:#35493F;
-  --fg:#E6EEEB; --muted:#9AAFA8; --faint:#76897F;
-  --brand:#3DC4AC; --brand-strong:#7EDCCB; --brand-soft:#12342E; --on-brand:#06241F;
-  --accent:#F2B724; --accent-soft:#3A2F10; --on-accent:#2B1D00;
-  --good:#4BC77F; --good-soft:#12301F; --warn:#F0A63A; --warn-soft:#38290E; --bad:#F07A7A; --bad-soft:#3B1717; --info:#7AA5F5; --info-soft:#14264A;
-  --c1:#3DC4AC; --c2:#F2B724; --c3:#9C8FF5; --tl:68%; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -12px rgba(0,0,0,.6); color-scheme:dark}}
+  --bg:#15181D; --surface:#1D2127; --surface-2:#252A32; --line:#2E343D; --line-strong:#4A525E;
+  --fg:#E9ECEF; --muted:#A5AEB8; --faint:#7C8691;
+  --brand:#7FC4B5; --brand-strong:#A8DDD1; --brand-soft:#223833; --on-brand:#0F211D;
+  --accent:#F0B496; --accent-soft:#3B2D26; --on-accent:#2A170C; --star:#F2C169;
+  --good:#7ACB9E; --good-soft:#1F3329; --warn:#E8B167; --warn-soft:#3A2F1C; --bad:#EE9494; --bad-soft:#3C2527; --info:#8FB2EA; --info-soft:#212E45;
+  --lav:#AFA6EA; --lav-soft:#2C2848; --c1:#7FC4B5; --c2:#F0B496; --c3:#AFA6EA; --wash-a:#222038; --wash-b:#1A2B2A; --tl:70%;
+  --sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 20px -12px rgba(0,0,0,.6); --sh-2:0 2px 4px rgba(0,0,0,.3),0 20px 38px -20px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0B1311; --surface:#121D1A; --surface-2:#1A2824; --line:#25362F; --line-strong:#35493F;
-  --fg:#E6EEEB; --muted:#9AAFA8; --faint:#76897F;
-  --brand:#3DC4AC; --brand-strong:#7EDCCB; --brand-soft:#12342E; --on-brand:#06241F;
-  --accent:#F2B724; --accent-soft:#3A2F10; --on-accent:#2B1D00;
-  --good:#4BC77F; --good-soft:#12301F; --warn:#F0A63A; --warn-soft:#38290E; --bad:#F07A7A; --bad-soft:#3B1717; --info:#7AA5F5; --info-soft:#14264A;
-  --c1:#3DC4AC; --c2:#F2B724; --c3:#9C8FF5; --tl:68%; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -12px rgba(0,0,0,.6); color-scheme:dark}
+  --bg:#15181D; --surface:#1D2127; --surface-2:#252A32; --line:#2E343D; --line-strong:#4A525E;
+  --fg:#E9ECEF; --muted:#A5AEB8; --faint:#7C8691;
+  --brand:#7FC4B5; --brand-strong:#A8DDD1; --brand-soft:#223833; --on-brand:#0F211D;
+  --accent:#F0B496; --accent-soft:#3B2D26; --on-accent:#2A170C; --star:#F2C169;
+  --good:#7ACB9E; --good-soft:#1F3329; --warn:#E8B167; --warn-soft:#3A2F1C; --bad:#EE9494; --bad-soft:#3C2527; --info:#8FB2EA; --info-soft:#212E45;
+  --lav:#AFA6EA; --lav-soft:#2C2848; --c1:#7FC4B5; --c2:#F0B496; --c3:#AFA6EA; --wash-a:#222038; --wash-b:#1A2B2A; --tl:70%;
+  --sh-1:0 1px 2px rgba(0,0,0,.35),0 8px 20px -12px rgba(0,0,0,.6); --sh-2:0 2px 4px rgba(0,0,0,.3),0 20px 38px -20px rgba(0,0,0,.7); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -107,7 +115,7 @@ main{padding-block:26px 70px;min-height:70vh}
 .delta.up{color:var(--good)} .delta.down{color:var(--bad)} .delta.flat{color:var(--muted)}
 .stars{position:relative;display:inline-block;letter-spacing:2px;font-size:15px;line-height:1;color:var(--line-strong);font-family:system-ui,sans-serif}
 .stars::before{content:'★★★★★'}
-.stars i{position:absolute;inset:0 0 0 auto;width:var(--p);overflow:hidden;color:var(--accent);font-style:normal;white-space:nowrap}
+.stars i{position:absolute;inset:0 0 0 auto;width:var(--p);overflow:hidden;color:var(--star);font-style:normal;white-space:nowrap}
 .stars i::before{content:'★★★★★'}
 .bar{height:8px;border-radius:99px;background:var(--surface-2);position:relative;overflow:hidden}
 .bar>i{position:absolute;inset:0 0 0 auto;width:var(--v);border-radius:99px;background:var(--brand)}

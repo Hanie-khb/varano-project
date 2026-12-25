@@ -31,7 +31,7 @@ const ADMIN_TABS=[['overview','dash','نمای کلی'],['reviews','message','ن
 function adminShell(tab){
   if(needLogin()){if(!state.user)return custShell(vLogin(),'login');if(state.user.role==='manager')state.adminShop=state.user.shopId}
   const s=SHOP[state.adminShop],un=unansweredOf(s).length;
-  const views={overview:aOverview,reviews:aReviews,topics:aTopics,competitors:aCompetitors,plan:aPlan,sim:aSim,about:aAbout,offers:aOffers,moderation:aModeration,account:aAccount};
+  const views={overview:aOverview,reviews:aReviews,topics:aTopics,competitors:aCompetitors,plan:aPlan,sim:aSim,about:aAbout,offers:aOffers,moderation:aModeration,account:aAccount,applications:aApplications,catalog:aCatalog,invites:aInvites,profile:aProfile,billing:aBilling,payments:aPayments,users:aUsers};
   const inner=(views[tab]||aOverview)(s);
   return `${demoStrip()}<header class="top"><div class="top-in">
     <a class="logo" href="#home"><span class="mark">${ico('scale')}</span><span>ورانو<small>پنل مدیر فروشگاه</small></span></a>

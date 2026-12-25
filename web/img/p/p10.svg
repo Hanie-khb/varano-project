@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="ست قابلمه گرانیتی">
+<defs>
+<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(160 82% 62%)"/><stop offset="1" stop-color="hsl(178 74% 38%)"/></linearGradient>
+<linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(178 78% 44%)"/><stop offset="1" stop-color="hsl(184 70% 28%)"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fafbfc"/><stop offset=".55" stop-color="#cfd6de"/><stop offset="1" stop-color="#97a1ad"/></linearGradient>
+<linearGradient id="gk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5160"/><stop offset="1" stop-color="#12151c"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6ff"/><stop offset=".5" stop-color="#2e5f96"/><stop offset="1" stop-color="#101a33"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(350 90% 94%)"/><stop offset="1" stop-color="hsl(20 92% 86%)"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="hsl(350 95% 66%)"/><stop offset="1" stop-color="hsl(10 90% 54%)"/></radialGradient>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs><rect width="480" height="480" fill="url(#bg)"/>
+<circle cx="240" cy="236" r="188" fill="url(#halo)" opacity=".9"/><circle cx="240" cy="236" r="188" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".55"/><circle cx="60" cy="80" r="9" fill="#fff" opacity=".75"/><circle cx="420" cy="120" r="7" fill="hsl(30 95% 62%)" opacity=".75"/><circle cx="90" cy="420" r="6" fill="#fff" opacity=".75"/><circle cx="430" cy="400" r="10" fill="hsl(30 95% 62%)" opacity=".75"/><circle cx="40" cy="250" r="5" fill="#fff" opacity=".75"/><path d="M377 60 H395 M386 51 V69" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="M55 340 H73 M64 331 V349" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+<ellipse cx="240" cy="404" rx="150" ry="16" fill="hsl(350 60% 18%)" opacity=".35" filter="url(#blur)"/>
+<g><rect x="118" y="270" width="150" height="100" rx="16" fill="url(#gm)" /><rect x="118" y="270" width="150" height="100" rx="16" fill="url(#sh)" opacity=".45"/><rect x="100" y="262" width="186" height="18" rx="9" fill="url(#gs)" /><rect x="268" y="290" width="52" height="14" rx="7" fill="url(#gk)" /><ellipse cx="192" cy="264" rx="80" ry="12" fill="rgba(0,0,0,.45)" /><rect x="256" y="150" width="120" height="150" rx="14" fill="url(#gm2)" /><rect x="256" y="150" width="120" height="150" rx="14" fill="url(#sh)" opacity=".4"/><rect x="246" y="142" width="140" height="16" rx="8" fill="url(#gs)" /><path d="M256 142 Q316 96 376 142Z" fill="url(#gs)" /><circle cx="316" cy="106" r="10" fill="url(#gk)" /><rect x="138" y="292" width="110" height="6" rx="3" fill="rgba(255,255,255,.4)" /></g>
+</svg>

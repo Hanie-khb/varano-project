@@ -10,13 +10,14 @@ const SYSTEM = `تو تحلیل‌گر رشد فروش یک پلتفرم مقا�
 {"title": عنوان کوتاه, "why": دلیل مبتنی بر عدد‌های ورودی (حداکثر ۳۰۰ نویسه), "steps": [۳ تا ۴ گام عملی کوتاه], "effort": "کم"|"متوسط"|"زیاد", "impact": عدد ۱ تا ۵, "week": عدد ۱ تا ۴}
 فقط از عددهای موجود در ورودی استفاده کن و عدد جعل نکن.`;
 
+const noTags = s => String(s).replace(/[<>"]/g, '');   // AI output is untrusted: it ends up in innerHTML on the client
 function clean(items) {
   if (!Array.isArray(items)) throw new Error('AI output is not an array');
   const out = items.slice(0, 8).map((x, i) => {
-    const steps = Array.isArray(x.steps) ? x.steps.map(s => String(s).slice(0, 220)).filter(Boolean).slice(0, 6) : [];
+    const steps = Array.isArray(x.steps) ? x.steps.map(s => noTags(s).slice(0, 220)).filter(Boolean).slice(0, 6) : [];
     const impact = Math.round(Number(x.impact)), week = Math.round(Number(x.week));
     if (!x.title || !x.why || steps.length < 2 || !EFFORT.includes(x.effort) || !(impact >= 1 && impact <= 5)) throw new Error('AI item #' + i + ' is invalid');
-    return { id: 'ai-' + i, ico: 'sparkle', title: String(x.title).slice(0, 140), why: String(x.why).slice(0, 500), steps, effort: x.effort, impact,
+    return { id: 'ai-' + i, ico: 'sparkle', title: noTags(x.title).slice(0, 140), why: noTags(x.why).slice(0, 500), steps, effort: x.effort, impact,
       week: week >= 1 && week <= 4 ? week : 4, pri: impact >= 4 ? 'high' : impact === 3 ? 'mid' : 'low', gain: '', quote: '' };
   });
   if (out.length < 3) throw new Error('AI returned too few items');

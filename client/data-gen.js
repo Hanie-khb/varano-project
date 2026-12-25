@@ -12,7 +12,9 @@ function generateRaw(){
 
   const categories=[
     {id:'digital',name:'دیجیتال',icon:'phone'},{id:'home',name:'خانه و آشپزخانه',icon:'coffee'},
-    {id:'fashion',name:'مد و پوشاک',icon:'shirt'},{id:'sport',name:'ورزش و سفر',icon:'backpack'}];
+    {id:'fashion',name:'مد و پوشاک',icon:'shirt'},{id:'sport',name:'ورزش و سفر',icon:'backpack'},
+    {id:'beauty',name:'زیبایی و سلامت',icon:'cream'},{id:'books',name:'کتاب و لوازم‌التحریر',icon:'book'},
+    {id:'kids',name:'کودک و اسباب‌بازی',icon:'toy'},{id:'auto',name:'ابزار و خودرو',icon:'drill'}];
 
   const shops=[
    {id:'s1',name:'تک‌نیو',tag:'لوازم دیجیتال و گجت',city:'تهران',since:1396,hue:172,size:1.0,dims:{quality:4.6,delivery:4.0,packaging:3.7,support:4.3,returns:4.4,price:4.4},ship:{cost:90000,free:3000000,days:2},policy:{ret:14,war:'گارانتی ۱۸ ماهه'},verified:.94,resp:.78,replyH:6},
@@ -21,9 +23,17 @@ function generateRaw(){
    {id:'s4',name:'مهرکالا',tag:'فروشگاه عمومی، ارسال همان‌روز',city:'تهران',since:1392,hue:348,size:1.5,dims:{quality:4.0,delivery:4.5,packaging:4.1,support:3.9,returns:4.0,price:4.1},ship:{cost:70000,free:2500000,days:1},policy:{ret:7,war:'گارانتی ۱۲ ماهه'},verified:.90,resp:.70,replyH:9},
    {id:'s5',name:'رنگین‌تن',tag:'مد و پوشاک',city:'تبریز',since:1397,hue:292,size:.6,dims:{quality:4.2,delivery:3.7,packaging:4.4,support:4.0,returns:4.7,price:4.0},ship:{cost:60000,free:2000000,days:3},policy:{ret:30,war:'ضمانت تعویض ۳۰ روزه'},verified:.92,resp:.85,replyH:4},
    {id:'s6',name:'ورزش پلاس',tag:'ورزش، کوه و سفر',city:'مشهد',since:1399,hue:140,size:.45,dims:{quality:4.4,delivery:4.1,packaging:4.2,support:4.6,returns:4.1,price:3.8},ship:{cost:85000,free:3500000,days:2},policy:{ret:14,war:'گارانتی ۱۲ ماهه'},verified:.95,resp:.93,replyH:2},
-   {id:'s7',name:'نیلی استور',tag:'همه‌چیز با قیمت پایین',city:'کرج',since:1400,hue:225,size:.7,dims:{quality:3.6,delivery:3.4,packaging:3.5,support:3.1,returns:3.2,price:4.3},ship:{cost:50000,free:3000000,days:4},policy:{ret:3,war:'بدون گارانتی معتبر'},verified:.72,resp:.40,replyH:30}
+   {id:'s7',name:'نیلی استور',tag:'همه‌چیز با قیمت پایین',city:'کرج',since:1400,hue:225,size:.7,dims:{quality:3.6,delivery:3.4,packaging:3.5,support:3.1,returns:3.2,price:4.3},ship:{cost:50000,free:3000000,days:4},policy:{ret:3,war:'بدون گارانتی معتبر'},verified:.72,resp:.40,replyH:30},
+   {id:'s8',name:'کتاب‌سرا',tag:'کتاب، لوازم‌التحریر و کتاب‌خوان',city:'تهران',since:1393,hue:55,size:.5,dims:{quality:4.5,delivery:4.2,packaging:4.6,support:4.4,returns:4.0,price:3.9},ship:{cost:60000,free:1500000,days:2},policy:{ret:7,war:'ضمانت اصالت کالا'},verified:.93,resp:.7,replyH:8},
+   {id:'s9',name:'گلنار بیوتی',tag:'آرایشی، بهداشتی و عطر',city:'اصفهان',since:1397,hue:330,size:.65,dims:{quality:4.3,delivery:3.9,packaging:4.3,support:4.1,returns:3.8,price:4.1},ship:{cost:70000,free:2000000,days:2},policy:{ret:7,war:'تضمین اصالت'},verified:.9,resp:.6,replyH:10},
+   {id:'s10',name:'کودک‌ستان',tag:'اسباب‌بازی و لوازم کودک',city:'شیراز',since:1395,hue:95,size:.5,dims:{quality:4.4,delivery:4.0,packaging:4.5,support:4.7,returns:4.3,price:3.8},ship:{cost:75000,free:2500000,days:3},policy:{ret:14,war:'گارانتی ۶ ماهه'},verified:.92,resp:.85,replyH:4},
+   {id:'s11',name:'ابزار‌یار',tag:'ابزار و لوازم خودرو',city:'قم',since:1391,hue:20,size:.6,dims:{quality:4.0,delivery:3.6,packaging:3.5,support:3.5,returns:3.7,price:4.5},ship:{cost:120000,free:4000000,days:3},policy:{ret:7,war:'گارانتی ۱۲ ماهه'},verified:.85,resp:.45,replyH:18},
+   {id:'s12',name:'پارس‌گجت',tag:'گجت و لوازم دیجیتال',city:'تهران',since:1396,hue:250,size:1.1,dims:{quality:4.2,delivery:4.4,packaging:3.9,support:3.7,returns:3.9,price:4.4},ship:{cost:80000,free:3000000,days:1},policy:{ret:7,war:'گارانتی ۱۸ ماهه'},verified:.9,resp:.55,replyH:9},
+   {id:'s13',name:'سپیدخانه',tag:'لوازم خانه و کودک',city:'تبریز',since:1393,hue:65,size:.7,dims:{quality:4.2,delivery:3.9,packaging:4.2,support:4.2,returns:4.0,price:4.0},ship:{cost:90000,free:3500000,days:2},policy:{ret:10,war:'گارانتی ۱۲ ماهه'},verified:.91,resp:.7,replyH:7},
+   {id:'s14',name:'گل‌بهار',tag:'پوشاک و زیبایی بانوان',city:'رشت',since:1398,hue:310,size:.55,dims:{quality:4.1,delivery:3.8,packaging:4.4,support:4.3,returns:4.5,price:3.9},ship:{cost:60000,free:1800000,days:3},policy:{ret:21,war:'ضمانت تعویض'},verified:.93,resp:.8,replyH:5},
   ];
-  const SH={};shops.forEach(s=>SH[s.id]=s);
+  const PM={s1:.98,s2:.93,s3:1.03,s4:.99,s5:1.0,s6:1.04,s7:.92,s8:1.0,s9:.97,s10:1.02,s11:.96,s12:.95,s13:1.01,s14:1.03};
+  const SH={};shops.forEach(s=>{s.pm=PM[s.id];SH[s.id]=s});
 
   const products=[
    {id:'p1',name:'گوشی هوشمند نووا P50 با حافظه ۲۵۶ گیگابایت',short:'نووا P50',brand:'نووا',cat:'digital',base:21900000,h:200,icon:'phone',specs:['۶٫۷ اینچ AMOLED','باتری ۵۰۰۰ mAh','دوربین ۵۰ مگاپیکسل'],shops:['s1','s2','s4']},
@@ -42,22 +52,62 @@ function generateRaw(){
    {id:'p14',name:'کوله‌پشتی کوهنوردی ۴۰ لیتری',short:'کوله ۴۰ لیتری',brand:'آلپینو',cat:'sport',base:3300000,h:100,icon:'backpack',specs:['۴۰ لیتر','کاور بارانی','پشت تهویه‌دار'],shops:['s4','s5','s6','s7']},
    {id:'p15',name:'تشک یوگا ضدلغزش ۸ میلی‌متر',short:'تشک یوگا',brand:'زِن‌فیت',cat:'sport',base:980000,h:150,icon:'mat',specs:['ضخامت ۸ میلی‌متر','ضدلغزش','همراه کیف حمل'],shops:['s4','s6','s7']}
   ];
+  /* second wave of catalogue: compact rows -> full product objects */
+  const HUE={digital:215,home:30,fashion:330,sport:140,beauty:345,books:45,kids:95,auto:20};
+  [
+   ['p16','تلویزیون هوشمند ۵۰ اینچ 4K ویستا','ویستا ۵۰ اینچ','ویستا','digital',28900000,'tv',['۵۰ اینچ 4K','سیستم‌عامل هوشمند','HDR10'],['s1','s2','s4','s12']],
+   ['p17','دوربین عکاسی بدون‌آینه لنزا M3 با لنز کیت','لنزا M3','لنزا','digital',41500000,'camera',['سنسور ۲۴ مگاپیکسل','فیلم 4K','لنز کیت'],['s1','s4','s12']],
+   ['p18','کیبورد مکانیکی بی‌سیم کی‌وی ۷۵٪','کی‌وی ۷۵٪','کی‌وی','digital',3200000,'keyboard',['سوییچ قابل تعویض','بلوتوث و USB','نور RGB'],['s1','s2','s12']],
+   ['p19','کنسول بازی دستی پلی‌مو ۲۵۶ گیگ','پلی‌مو','پلی‌مو','digital',12800000,'gamepad',['نمایشگر ۷ اینچ','باتری ۸ ساعته','حافظه ۲۵۶ گیگ'],['s2','s4','s12']],
+   ['p20','پاوربانک ۲۰۰۰۰ میلی‌آمپر شارژ سریع انرژیکس','انرژیکس ۲۰۰۰۰','انرژیکس','digital',1650000,'bolt',['۲۰۰۰۰ mAh','شارژ سریع ۶۵ وات','۲ خروجی'],['s1','s2','s4','s7','s12']],
+   ['p21','تبلت آرتا ۱۱ اینچ ۱۲۸ گیگابایت','آرتا ۱۱','آرتا','digital',15800000,'laptop',['۱۱ اینچ 2K','رم ۸ گیگ','۴ اسپیکر'],['s1','s2','s4','s12']],
+   ['p22','اتو بخار ضدرسوب پرایما ۲۸۰۰ وات','اتو بخار پرایما','پرایما','home',2450000,'bolt',['۲۸۰۰ وات','کف سرامیکی','مخزن ۳۵۰ میل'],['s3','s4','s13','s7']],
+   ['p23','مخلوط‌کن ۱۵۰۰ وات بلندرپرو','بلندرپرو','بلندرپرو','home',4900000,'pot',['۱۵۰۰ وات','پارچ ۲ لیتری','۶ تیغه'],['s3','s4','s13']],
+   ['p24','چراغ مطالعه رومیزی هوشمند لومینا','لومینا','لومینا','home',1250000,'lamp',['۳ دمای رنگ','شارژی','کنترل لمسی'],['s3','s4','s13','s7']],
+   ['p25','دستگاه تصفیه هوا پیورایر با فیلتر HEPA','پیورایر','پیورایر','home',9400000,'sparkle',['فیلتر HEPA','تا ۴۰ متر مربع','حالت شب'],['s3','s13','s4']],
+   ['p26','کتری برقی استیل ۱٫۷ لیتری','کتری استیل','گرانیکا','home',1450000,'coffee',['۱٫۷ لیتر','قطع خودکار','بدنه استیل'],['s3','s4','s13','s7']],
+   ['p27','ست ظروف سرو سرامیکی ۱۲ پارچه','ست سرو ۱۲ پارچه','خانه‌آرا','home',5200000,'pot',['سرامیک مرغوب','قابل شست‌وشو در ماشین','۱۲ پارچه'],['s3','s13']],
+   ['p28','مانتو کتان تابستانه زنانه','مانتو کتان','رنگین‌تن','fashion',2350000,'shirt',['کتان نخی','۴ رنگ','سایز ۳۸ تا ۴۸'],['s5','s14','s4']],
+   ['p29','شلوار جین راسته مردانه','جین راسته','دنیم‌لند','fashion',1750000,'shirt',['پنبه ۹۸٪','راسته','۶ سایز'],['s4','s5','s7','s14']],
+   ['p30','کفش روزمره سبک واک‌مایت','واک‌مایت','واک‌مایت','fashion',3100000,'shoe',['زیره طبی','وزن ۲۸۰ گرم','ضدلغزش'],['s4','s5','s6','s7']],
+   ['p31','عینک آفتابی پلاریزه UV400','عینک پلاریزه','سان‌ویو','fashion',1480000,'eye',['لنز پلاریزه','محافظ UV400','قاب سبک'],['s4','s5','s14']],
+   ['p32','روسری نخی ساده','روسری نخی','گل‌بهار','fashion',690000,'shirt',['نخ ۱۰۰٪','۱۲ رنگ','۱۴۰×۱۴۰'],['s14','s5','s7']],
+   ['p33','کرم مرطوب‌کننده آبرسان ۵۰ میلی‌لیتر','کرم آبرسان','نیلوفر','beauty',780000,'cream',['هیالورونیک اسید','بدون پارابن','۵۰ میلی‌لیتر'],['s9','s14','s4','s7']],
+   ['p34','ادوپرفیوم زنانه گل‌های بهاری ۱۰۰ میلی‌لیتر','ادوپرفیوم بهاری','آرمان','beauty',3600000,'perfume',['رایحه گلی','ماندگاری ۸ ساعت','۱۰۰ میلی‌لیتر'],['s9','s14','s4']],
+   ['p35','سشوار حرفه‌ای ۲۲۰۰ وات هیراپرو','هیراپرو','هیراپرو','beauty',2750000,'bolt',['۲۲۰۰ وات','یون‌دهنده','۳ حالت حرارت'],['s9','s4','s7','s14']],
+   ['p36','ست مراقبت پوست ۴ مرحله‌ای','ست پوست ۴ مرحله','نیلوفر','beauty',2950000,'cream',['شوینده و تونر','سرم و کرم','برای پوست مختلط'],['s9','s14','s7']],
+   ['p37','ریش‌تراش شارژی مردانه ضدآب','ریش‌تراش شارژی','شیوپرو','beauty',2100000,'bolt',['ضدآب','۶۰ دقیقه کارکرد','سه تیغه'],['s9','s4','s12','s7']],
+   ['p38','رمان «شب‌های کتاب‌خانه» چاپ پنجم','شب‌های کتاب‌خانه','نشر نیلگون','books',320000,'book',['جلد شومیز','۳۴۴ صفحه','چاپ پنجم'],['s8','s4','s7']],
+   ['p39','دفتر یادداشت چرمی A5 با کاغذ ضدحساسیت','دفتر چرمی A5','کاغذین','books',540000,'book',['جلد چرم مصنوعی','۲۰۰ برگ','بسته‌شو'],['s8','s4','s7']],
+   ['p40','ست روان‌نویس ۱۲ رنگ','ست روان‌نویس ۱۲ رنگ','کاغذین','books',410000,'pen',['۱۲ رنگ','نوک ۰٫۵','جوهر ژلی'],['s8','s4','s7']],
+   ['p41','کتاب‌خوان الکترونیک ۶ اینچ ریدیفای','ریدیفای ۶ اینچ','ریدیفای','books',9200000,'book',['صفحه E-Ink','نور گرم','باتری ۴ هفته'],['s8','s1','s12']],
+   ['p42','ست بلوک ساختنی ۵۰۰ تکه','بلوک ۵۰۰ تکه','ساخت‌یار','kids',1150000,'toy',['۵۰۰ قطعه','بالای ۶ سال','جعبه نگهداری'],['s10','s4','s13','s7']],
+   ['p43','ماشین کنترلی آفرود شارژی','ماشین کنترلی','ساخت‌یار','kids',1950000,'car',['برد ۵۰ متر','باتری ۲ عددی','چهارچرخ‌محرک'],['s10','s4','s7']],
+   ['p44','عروسک پارچه‌ای ۳۰ سانتی‌متر','عروسک پارچه‌ای','کودک‌ستان','kids',480000,'toy',['الیاف ضدحساسیت','قابل شست‌وشو','۳۰ سانتی‌متر'],['s10','s13','s7']],
+   ['p45','صندلی غذای کودک تاشو چندحالته','صندلی غذای کودک','نی‌نی‌پلاس','kids',3400000,'box',['قابل تنظیم','تاشو','کمربند ایمنی'],['s10','s13','s4']],
+   ['p46','دریل شارژی ۱۸ ولت ابزارمکس با ۲ باتری','دریل شارژی ۱۸ ولت','ابزارمکس','auto',5600000,'drill',['۲ باتری','گشتاور ۵۰ نیوتن','کیف حمل'],['s11','s4','s7']],
+   ['p47','جعبه ابزار ۱۰۸ تکه کروم‌وانادیوم','جعبه ابزار ۱۰۸ تکه','ابزارمکس','auto',3300000,'drill',['۱۰۸ قطعه','کروم‌وانادیوم','قفل‌دار'],['s11','s4','s7','s6']],
+   ['p48','دوربین ثبت وقایع خودرو ۲K','دش‌کم ۲K','رانا‌ویژن','auto',3900000,'camera',['وضوح 2K','دید در شب','حسگر ضربه'],['s11','s12','s4']],
+   ['p49','کمپرسور باد فندکی ۱۲ ولت','کمپرسور فندکی','رانا‌ویژن','auto',1650000,'car',['۱۲ ولت','نمایشگر فشار','قطع خودکار'],['s11','s7','s4']],
+   ['p50','ست دمبل قابل تنظیم ۲۰ کیلویی','دمبل ۲۰ کیلو','زِن‌فیت','sport',2650000,'dumbbell',['۲۰ کیلوگرم','قابل تنظیم','پوشش ضدلغزش'],['s6','s4','s11']],
+   ['p51','قمقمه حرارتی استیل ۱ لیتری','قمقمه ۱ لیتری','آلپینو','sport',890000,'bottle',['استیل ۳۰۴','۲۴ ساعت گرما','۱ لیتر'],['s6','s4','s7']]
+  ].forEach(([id,name,short,brand,cat,base,icon,specs,sh])=>products.push({id,name,short,brand,cat,base,h:(HUE[cat]+Math.round(rr(-18,18))+360)%360,icon,specs,shops:sh}));
 
   /* offers + price history */
   let oid=1;
   products.forEach((p,pi)=>{
     p.offers=p.shops.map(sid=>{
       const s=SH[sid];
-      const price=Math.round(p.base*{s1:.98,s2:.93,s3:1.03,s4:.99,s5:1.0,s6:1.04,s7:.92}[sid]*rr(.96,1.06)/10000)*10000;
+      const price=Math.round(p.base*s.pm*rr(.96,1.06)/(p.base<1000000?1000:10000))*(p.base<1000000?1000:10000);
       const ship=price>=s.ship.free?0:s.ship.cost;
       const days=clamp(s.ship.days+(rnd()<.3?1:0)-(rnd()<.25?1:0),1,7);
       return {id:oid++,shop:sid,price,ship,days,stock:rnd()<.18?'تنها '+(1+Math.floor(rnd()*4))+' عدد':'موجود'};
     });
     const minTotal=Math.min(...p.offers.map(o=>o.price+o.ship));
     const mode=['low','avg','high'][pi%3],ph=rr(0,6),raw=[];
-    for(let i=0;i<30;i++){let f=1+.045*Math.sin(i/4.2+ph)+rr(-.014,.014);const t=Math.max(0,(i-24)/5);if(mode==='low')f*=1+.065*(1-t);else if(mode==='high')f*=1-.05*(1-t);raw.push(f)}
-    if(mode==='low'){for(let i=25;i<30;i++)raw[i]*=.93}
-    p.hist=raw.map(f=>Math.round(minTotal*f/raw[29]/10000)*10000);p.hist[29]=minTotal;
+    for(let i=0;i<90;i++){let f=1+.05*Math.sin(i/9+ph)+.02*Math.sin(i/3.1)+rr(-.014,.014)-.0004*(89-i);const t=Math.max(0,(i-84)/5);if(mode==='low')f*=1+.065*(1-t);else if(mode==='high')f*=1-.05*(1-t);raw.push(f)}
+    if(mode==='low'){for(let i=85;i<90;i++)raw[i]*=.93}
+    const hu=minTotal<1000000?1000:10000;p.hist=raw.map(f=>Math.round(minTotal*f/raw[89]/hu)*hu);p.hist[89]=minTotal;
   });
 
   /* reviews */
@@ -76,7 +126,7 @@ function generateRaw(){
   const TW={quality:.3,delivery:.25,packaging:.12,support:.12,returns:.09,price:.12};
   const reviews=[];let rid=1;
   shops.forEach(s=>{
-    const N=s.id==='s1'?96:s.id==='s7'?50:54,mine=products.filter(p=>p.shops.includes(s.id));
+    const N=s.id==='s1'?120:s.id==='s7'?60:Math.round(60+s.size*70),mine=products.filter(p=>p.shops.includes(s.id));
     for(let k=0;k<N;k++){
       const p=pick(mine),days=Math.floor(Math.pow(rnd(),1.2)*89),fake=rnd()<(1-s.verified)*.9;
       const r={id:'r'+(rid++),shop:s.id,prod:p.id,days,author:pick(FN)+' '+pick(LI)+'.',flag:false,flagWhy:'',verified:false,helpful:Math.floor(Math.pow(rnd(),3)*14),topics:[],text:'',rating:5,reply:null,replyH:0};

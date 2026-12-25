@@ -4,16 +4,25 @@
   "description": "ورانو: مقایسه هوشمند فروشگاه‌های آنلاین (سایت + API + پایگاه داده SQLite)",
   "private": true,
   "license": "UNLICENSED",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --no-warnings server/index.js",
     "build": "node scripts/build.js",
     "migrate": "node --no-warnings server/migrate.js",
     "seed": "node --no-warnings server/seed.js",
+    "init-admin": "node scripts/init-admin.js",
     "seed:force": "node --no-warnings server/seed.js --force",
     "rollup": "node --no-warnings server/rollup.js",
     "backup": "node --no-warnings scripts/backup.js",
     "test": "node --no-warnings test/api.test.js",
-    "test:e2e": "node test/e2e.js"
+    "test:e2e": "node test/e2e.js",
+    "test:register": "node test/e2e-register.js",
+    "stress": "node --no-warnings scripts/stress.js 5 --browser",
+    "test:pay": "node test/e2e-pay.js",
+    "test:routes": "node test/e2e-routes.js",
+    "test:algo": "node test/algo.test.js",
+    "test:images": "node test/e2e-images.js"
   }
 }

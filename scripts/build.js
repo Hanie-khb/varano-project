@@ -7,12 +7,12 @@ const path = require('path');
 const crypto = require('crypto');
 const root = path.join(__dirname, '..');
 const rd = f => fs.readFileSync(path.join(root, 'client', f), 'utf8');
-const css = rd('style.css') + '\n' + rd('extra.css') + '\n' + rd('responsive.css');
-const common = ['ui.js', 'shop.js', 'admin1.js', 'admin2.js', 'live.js', 'app.js'];
+const css = rd('style.css') + '\n' + rd('extra.css') + '\n' + rd('soft.css') + '\n' + rd('energy.css') + '\n' + rd('responsive.css');
+const common = ['ui.js', 'shop.js', 'admin1.js', 'admin2.js', 'live.js', 'pages.js', 'app.js'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap';
 
 // ---- live site
-const js = [rd('data-core.js'), ...common.map(rd), rd('boot-live.js')].join('\n;\n');
+const js = [rd('algo.js'), rd('data-core.js'), ...common.map(rd), rd('boot-live.js')].join('\n;\n');
 const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 8);
 fs.mkdirSync(path.join(root, 'web'), { recursive: true });
 fs.writeFileSync(path.join(root, 'web', 'app.css'), css);
@@ -42,8 +42,11 @@ fs.writeFileSync(path.join(root, 'web', 'index.html'), `<!doctype html>
 </html>
 `);
 
-// ---- offline single file demo
-const jsOff = [rd('data-core.js'), rd('data-gen.js'), ...common.map(rd), rd('boot-offline.js')].join('\n;\n');
+// ---- offline single file demo (artwork is inlined as data URIs so the file works on its own)
+require('./gen-images');
+const imgMap = {};
+for (const f of fs.readdirSync(path.join(root, 'web', 'img', 'p'))) if (f.endsWith('.svg')) imgMap[f.replace('.svg', '')] = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(root, 'web', 'img', 'p', f)).toString('base64');
+const jsOff = [rd('algo.js'), rd('data-core.js'), rd('data-gen.js'), ...common.map(rd), 'window.__IMGS=' + JSON.stringify(imgMap) + ';', rd('boot-offline.js')].join('\n;\n');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'varano-demo.html'), `<title>ورانو</title>
 <meta name="claude:viewport-fit-sides" content="cover">

@@ -20,6 +20,7 @@ function aCompetitors(s){
   const rows=pricePos(s),won=rows.filter(r=>r.vrank===1).length,cheapN=rows.filter(r=>r.rank===1).length;
   const overlap={};rows.forEach(r=>r.p.shops.forEach(x=>{if(x!==s.id)overlap[x]=(overlap[x]||0)+1}));
   const comps=Object.entries(overlap).sort((a,b)=>b[1]-a[1]||shopScore(SHOP[b[0]],PRESETS.balanced.w)-shopScore(SHOP[a[0]],PRESETS.balanced.w)).slice(0,4).map(([id,n])=>({s:SHOP[id],n}));
+  if(!comps.length)return '<div class="page-head"><div><h2>رقبا و جایگاه قیمت</h2></div></div><div class="empty">هنوز فروشگاه دیگری کالاهای مشترک با شما نمی‌فروشد؛ فعلاً رقیب مستقیمی ندارید.</div>';
   const avgC=TK.map(t=>Math.round(mean(comps.map(c=>c.s.dimS[t])))),best=comps.reduce((a,b)=>shopScore(b.s,PRESETS.balanced.w)>shopScore(a.s,PRESETS.balanced.w)?b:a,comps[0]);
   const sc=shopScore(s,PRESETS.balanced.w);
   return `<div class="page-head"><div><h2>رقبا و جایگاه قیمت</h2><div class="muted sm">رقبای مستقیم شما، فروشگاه‌هایی هستند که کالاهای مشترک می‌فروشند.</div></div></div>

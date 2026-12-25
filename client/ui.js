@@ -19,6 +19,7 @@ const IC={
  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+ home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/>',
  chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M13 16V7M18 16v-8"/>',
  message:'<path d="M4 5h16v11H9l-5 4z"/>',
@@ -62,10 +63,24 @@ const IC={
  shirt:'<path d="M8 3l-5 3 2.5 4L8 9v12h8V9l2.5 1L21 6l-5-3a4 4 0 0 1-8 0z"/>',
  bag:'<path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
  backpack:'<path d="M8 6a4 4 0 0 1 8 0"/><rect x="5" y="6" width="14" height="15" rx="4"/><path d="M9 14h6M9 11h6"/>',
- mat:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v8M11 8v8"/>'
+ mat:'<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v8M11 8v8"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>',
+ pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ cream:'<rect x="6" y="10" width="12" height="11" rx="2"/><path d="M8 10V7h8v3"/><path d="M10 7V4h4v3"/>',
+ perfume:'<rect x="6" y="11" width="12" height="10" rx="3"/><path d="M10 11V8h4v3"/><path d="M9 8V5h6v3"/><path d="M12 15v2"/>',
+ toy:'<rect x="3" y="12" width="8" height="8" rx="1.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><rect x="8" y="4" width="8" height="8" rx="1.5"/>',
+ drill:'<path d="M3 8h12a3 3 0 0 1 3 3v2H3z"/><path d="M18 10h3M18 12h3"/><path d="M7 13v7h4v-7"/>',
+ car:'<path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/><path d="M4 12h16"/>',
+ camera:'<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+ gamepad:'<rect x="2" y="8" width="20" height="10" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r=".8"/><circle cx="18" cy="14" r=".8"/>',
+ keyboard:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+ lamp:'<path d="M7 3h10l3 9H4z"/><path d="M12 12v8M8 21h8"/>',
+ dumbbell:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+ bottle:'<path d="M10 3h4v3l2 3v12H8V9l2-3z"/><path d="M8 14h8"/>'
 };
 const ico=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
-const tile=p=>`<div class="tile" style="--h:${p.h}">${ico(p.icon)}</div>`;
+const tile=p=>p.img?`<div class="tile has-img" style="--h:${p.h}"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></div>`:`<div class="tile" style="--h:${p.h}">${ico(p.icon)}</div>`;
 const avatar=(s,c='')=>`<div class="avatar ${c}" style="--h:${s.hue}">${s.name[0]}</div>`;
 const stars=r=>`<span class="stars" style="--p:${(r/5*100).toFixed(0)}%" role="img" aria-label="${rt(r)} از ۵"><i></i></span>`;
 const scoreTone=v=>v>=80?'good':v>=65?'brand':v>=50?'warn':'bad';
@@ -124,10 +139,10 @@ const state={
   w:{...PRESETS.balanced.w},preset:'balanced',
   basket:[{id:'p3',q:1},{id:'p6',q:1},{id:'p4',q:1}],alerts:{},compare:['s1','s2','s4'],
   q:'',cat:'all',minRating:0,freeShip:false,maxDays:0,sort:'varano',tab:'products',
-  sf:{sent:'all',topic:'all',sus:false},pf:{shop:'all'},
+  sf:{sent:'all',topic:'all',sus:false},pf:{shop:'all'},histR:90,
   adminShop:'s1',user:null,aiPlan:{},mod:null,tasks:{},replied:{},ai:{busy:false,round:0},rf:{f:'all',topic:'all',q:''},sim:{price:0,days:0,reply:0,free:false,neg:0}
 };
 let toastT;
-function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.innerHTML=`<div>${msg}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>{t.innerHTML=''},2800)}
+function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent='';const d=document.createElement('div');d.textContent=String(msg);t.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>{t.innerHTML=''},2800)}
 const ACT={},INP={};
 function setRegion(sel,html){const el=$(sel);if(!el)return;const start=CH.length;el.innerHTML=html;drawCharts(el)}

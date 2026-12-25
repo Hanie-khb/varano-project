@@ -1,5 +1,4 @@
 /* =====================  SHOPPER SIDE  ===================== */
-const VER={};SHOPS.forEach(s=>{const L=REV_SHOP[s.id].filter(r=>!r.flag);VER[s.id]=L.length?L.filter(r=>r.verified).length/L.length:0});
 const catName=id=>CATS.find(c=>c.id===id)?.name||'';
 const shopRank=(s,w=state.w)=>[...SHOPS].sort((a,b)=>shopScore(b,w)-shopScore(a,w)).findIndex(x=>x.id===s.id)+1;
 let curProd=null;
@@ -38,9 +37,9 @@ ACT.preset=b=>{state.preset=b.dataset.k;state.w={...PRESETS[b.dataset.k].w};refr
 INP.w=el=>{state.w[el.dataset.k]=+el.value;state.preset='custom';refreshPrefs()};
 
 function pcard(p){
-  const b=bestOffer(p,state.w),s=SHOP[b.o.shop],low=p.hist[29]<=Math.min(...p.hist)*1.005;
+  const b=bestOffer(p,state.w),s=SHOP[b.o.shop],low=ALGO.priceVerdict(p.hist).pctl<=.04;
   return `<a class="pcard" href="#product-${p.id}">${tile(p)}
-    <div class="row xs muted" style="min-height:24px"><span>${catName(p.cat)}</span>${low?'<span class="pill good">کمترین قیمت ۳۰ روز</span>':''}</div>
+    <div class="row xs muted" style="min-height:24px"><span>${catName(p.cat)}</span>${low?'<span class="pill good">کمترین قیمت ۹۰ روز</span>':''}</div>
     <h4>${p.name}</h4>
     <div class="spread"><div class="price"><small>از</small>${fa(Math.min(...p.offers.map(o=>o.price)))}<small>تومان</small></div></div>
     <div class="row sm muted">${stars(p.st.avg)}<span>${rt(p.st.avg)}</span><span>· ${fa(p.offers.length)} فروشگاه</span></div>
@@ -48,9 +47,9 @@ function pcard(p){
 }
 function scard(s){
   const sc=shopScore(s,state.w);
-  return `<a class="scard" href="#shop-${s.id}"><div class="row" style="flex-wrap:nowrap">${avatar(s)}<div class="grow"><h4>${s.name}</h4><div class="xs muted">${s.tag} · ${s.city}</div></div>${ring(sc,{size:52,sw:6,fs:15})}</div>
-    <div class="row sm muted">${stars(s.st.avg)}<b style="color:var(--fg)">${rt(s.st.avg)}</b><span>(${fa(s.st.n)} نظر)</span></div>
-    <div class="row" style="gap:6px"><span class="pill good">${ico('verified')} ${pct(VER[s.id])} تأییدشده</span><span class="pill">${ico('truck')} ${fa(s.ship.days)} روزه</span>${s.ship.free<=3000000?`<span class="pill brand">ارسال رایگان از ${fa(s.ship.free/1e6,{maximumFractionDigits:1})} م</span>`:''}</div></a>`;
+  return `<a class="scard" href="#shop-${s.id}"><div class="row" style="flex-wrap:nowrap">${avatar(s)}<div class="grow"><h4>${s.name} ${s.pro?'<span class="pill acc" title="فروشگاه حرفه‌ای ورانو">حرفه‌ای</span>':''}</h4><div class="xs muted">${s.tag} · ${s.city}</div></div>${ring(sc,{size:52,sw:6,fs:15})}</div>
+    <div class="row sm muted">${stars(s.st.avg)}<b style="color:var(--fg)">${rt(s.st.avg)}</b><span>(${fa(s.st.n)} نظر)</span>${s.lowConf?'<span class="pill warn">نظر کافی نیست</span>':''}</div>
+    <div class="row" style="gap:6px"><span class="pill good">${ico('verified')} ${pct(VER[s.id])} تأییدشده</span><span class="pill">${ico('truck')} ${fa(s.ship.days)} روزه</span>${s.ship.free<=3000000?`<span class="pill brand">ارسال رایگان از ${fa(s.ship.free/1e6,{maximumFractionDigits:1})} م</span>`:''}${(s.cats||[]).slice(0,2).map(c=>`<span class="pill">${esc(catName(c))}</span>`).join('')}</div></a>`;
 }
 function miniOffer(o,p,i){
   const s=SHOP[o.shop],sc=offerScore(o,p,state.w);
@@ -73,7 +72,7 @@ function prefPreviewHtml(){
 function vHome(){
   const pop=[...PRODUCTS].sort((a,b)=>b.offers.length-a.offers.length||b.st.n-a.st.n).slice(0,8);
   const topShops=[...SHOPS].sort((a,b)=>shopScore(b,state.w)-shopScore(a,state.w)).slice(0,4);
-  const drops=PRODUCTS.filter(p=>p.hist[29]<=Math.min(...p.hist)*1.005).slice(0,4);
+  const drops=PRODUCTS.filter(p=>['buy'].includes(ALGO.priceVerdict(p.hist).verdict)).slice(0,4);
   const fresh=REVIEWS.filter(r=>!r.flag&&r.verified&&r.text.length>45).slice(0,3);
   return `
   <section class="hero"><div>
@@ -81,9 +80,12 @@ function vHome(){
     <h1>قبل از خرید، <em>مقایسه</em> کن؛ ورانو بهترین فروشگاه را نشان می‌دهد</h1>
     <p>قیمت، هزینه ارسال، سرعت تحویل و رضایت واقعی خریداران را کنار هم ببین. نتیجه فقط «ارزان‌ترین» نیست؛ بهترین انتخاب برای اولویت‌های خودت است.</p>
     <form class="bigsearch" data-submit="search"><input id="heroq" type="search" placeholder="مثلاً: هدفون بی‌سیم، قهوه‌ساز، کوله‌پشتی…" value="${esc(state.q)}" aria-label="جستجو"><button class="btn pri" type="submit">${ico('search')} جستجو</button></form>
-    <div class="chips" style="margin-top:14px"><span class="muted sm" style="align-self:center">دسته‌ها:</span>${CATS.map(c=>c.name).map(t=>`<button class="chip" data-act="quick" data-k="${t}">${t}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:14px"><span class="muted sm" style="align-self:center">دسته‌ها:</span>${CATS.slice(0,6).map(c=>`<button class="chip" data-act="catgo" data-k="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>
+    <div class="sm muted" style="margin-top:14px">فروشگاه دارید؟ <a href="#register"><b>فروشگاه خود را در ورانو ثبت کنید</b></a></div>
   </div>
   <div class="card hero-card" id="heroCard">${heroCardHtml()}</div></section>
+
+  <section class="section"><div class="spread"><h2>دسته‌بندی‌ها</h2></div><div class="cats">${catCards()}</div></section>
 
   <section class="section">${prefsPanel()}<div id="prefPreview" style="margin-top:14px">${prefPreviewHtml()}</div></section>
 
@@ -96,7 +98,7 @@ function vHome(){
    ['scale','قیمت واقعی، نه قیمت ظاهری','هزینه ارسال، رایگان‌شدن ارسال و زمان تحویل را در «جمع نهایی» حساب می‌کنیم.'],
    ['verified','نظرات قابل‌اعتماد','نظرات خرید تأییدشده نشان داده می‌شود و نظرات مشکوک (تکراری، بدون خرید) از امتیاز حذف می‌شوند.'],
    ['target','امتیاز شخصی‌سازی‌شده','وزن قیمت، سرعت، کیفیت و خدمات را خودتان تعیین می‌کنید و رتبه‌بندی همان لحظه عوض می‌شود.'],
-   ['chart','تاریخچه قیمت و هشدار','ببینید قیمت در ۳۰ روز گذشته چه کرده و برای قیمت دلخواه هشدار بگیرید.'],
+   ['chart','تاریخچه قیمت و هشدار','ببینید قیمت در ۹۰ روز گذشته چه کرده و برای قیمت دلخواه هشدار بگیرید.'],
    ['cart','سبد هوشمند','چند کالا را با هم بسنجید؛ ورانو ارزان‌ترین ترکیب فروشگاه‌ها را با احتساب ارسال پیدا می‌کند.'],
    ['store','پنل مدیر فروشگاه','فروشگاه‌ها نظرات و رضایت مشتریان را تحلیل می‌کنند و برنامه رشد هوشمند می‌گیرند.']
   ].map(f=>`<div class="feat"><div class="ico">${ico(f[0])}</div><h3>${f[1]}</h3><p class="muted sm" style="margin:0">${f[2]}</p></div>`).join('')}</div></section>
@@ -142,30 +144,36 @@ function vSearch(){
 const catChips=()=>[{id:'all',name:'همه'},...CATS].map(c=>`<button class="chip ${state.cat===c.id?'on':''}" data-act="cat" data-k="${c.id}">${c.name}</button>`).join('');
 ACT.cat=b=>{state.cat=b.dataset.k;$('#catChips').innerHTML=catChips();renderResults()};
 ACT.stab=b=>{state.tab=b.dataset.k;render(true)};
+const CAT_HUE={digital:215,home:30,fashion:330,sport:140,beauty:345,books:45,kids:95,auto:20};
+function catCards(){return CATS.map(c=>{const n=PRODUCTS.filter(p=>p.cat===c.id).length,m=SHOPS.filter(s=>(s.cats||[]).includes(c.id)).length;return `<button class="catcard" style="--h:${CAT_HUE[c.id]??170}" data-act="catgo" data-k="${esc(c.id)}"><span class="ci">${ico(c.icon)}</span><b>${esc(c.name)}</b><span class="cs"><span>${fa(n)} کالا</span><span>${fa(m)} فروشگاه</span></span></button>`}).join('')}
+ACT.catgo=b=>{state.cat=b.dataset.k;state.q='';state.tab='products';if(curRoute()==='search')render(true);else location.hash='#search'};
 ACT.quick=b=>{state.q=b.dataset.k;state.tab='products';location.hash='#search'};
 INP.f=el=>{const k=el.dataset.k;state[k]=el.type==='checkbox'?el.checked:(k==='sort'?el.value:+el.value);renderResults()};
 INP.hq=el=>{state.q=el.value;if(['search','shops'].includes(curRoute()))renderResults()};
 
 /* ---------- PRODUCT ---------- */
 function offersHtml(p){
-  const L=p.offers.map(o=>({o,sc:offerScore(o,p,state.w)})).sort((a,b)=>b.sc-a.sc),fast=Math.min(...p.offers.map(o=>o.days));
+  const BEST=bestOffer(p,state.w),L=p.offers.map(o=>({o,sc:offerScore(o,p,state.w)})).sort((a,b)=>(b.o.id===BEST.o.id)-(a.o.id===BEST.o.id)||b.sc-a.sc),fast=Math.min(...p.offers.map(o=>o.days));
   return L.map((x,i)=>{
     const o=x.o,s=SHOP[o.shop],diff=(o.total-p.minTotal)/p.minTotal;
-    const tg=(i===0?`<span class="pill brand">${ico('verified')} پیشنهاد ورانو</span>`:'')+(o.total===p.minTotal?'<span class="pill good">ارزان‌ترین جمع</span>':'')+(o.days===fast?'<span class="pill info">سریع‌ترین</span>':'');
-    return `<div class="offer ${i===0?'top1':''}">
+    const tg=(o.id===BEST.o.id?`<span class="pill brand">${ico('verified')} پیشنهاد ورانو</span>`:'')+(o.total===p.minTotal?'<span class="pill good">ارزان‌ترین جمع</span>':'')+(o.days===fast?'<span class="pill info">سریع‌ترین</span>':'');
+    return `<div class="offer ${o.id===BEST.o.id?'top1':''}">
       <div class="row" style="flex-wrap:nowrap">${avatar(s)}<div class="grow"><div class="row" style="gap:6px"><a href="#shop-${s.id}" style="font-weight:800">${s.name}</a>${tg}</div>
-        <div class="row sm muted" style="gap:6px">${stars(s.st.avg)}<span>${rt(s.st.avg)} · ${fa(s.st.n)} نظر</span><span class="hide-sm">· ${pct(VER[s.id])} خرید تأییدشده</span></div></div></div>
+        <div class="row sm muted" style="gap:6px">${stars(s.st.avg)}<span>${rt(s.st.avg)} · ${fa(s.st.n)} نظر</span>${s.lowConf?'<span class="pill warn">نظر کافی نیست</span>':''}<span class="hide-sm">· ${pct(VER[s.id])} خرید تأییدشده</span></div></div></div>
       <div class="kv"><span>قیمت نهایی (با ارسال)</span><b style="font-size:17px">${money(o.total)}</b><span>کالا ${fa(o.price)} + ارسال ${o.ship?fa(o.ship):'رایگان'}${diff>.001?` · <b style="color:var(--bad)">+${pct(diff)}</b>`:''}</span></div>
       <div class="kv"><span>تحویل</span><b>${fa(o.days)} روز کاری</b><span>${o.ret} روز مرجوعی · ${o.war} · ${o.stock}</span></div>
       <div style="display:grid;justify-items:center;gap:2px">${ring(x.sc,{size:62,sw:7,fs:18})}<span class="xs muted">امتیاز ورانو</span></div>
       <div class="acts"><button class="btn pri sm" data-act="go" data-k="${s.name}" data-o="${o.id}">رفتن به فروشگاه</button><button class="btn sm" data-act="addb" data-k="${p.id}">${ico('plus')} سبد هوشمند</button></div></div>`}).join('');
 }
 function histInfo(p){
-  const h=p.hist,cur=h[29],avg=mean(h),mn=Math.min(...h),mx=Math.max(...h);
-  if(cur<=mn*1.005)return {cls:'good',t:`الان پایین‌ترین قیمت ۳۰ روز اخیر است (${pct(1-cur/avg)} زیر میانگین). زمان مناسبی برای خرید است.`};
-  if(cur>=avg*1.04)return {cls:'warn',t:`قیمت ${pct(cur/avg-1)} بالاتر از میانگین ۳۰ روز است. اگر عجله ندارید، هشدار قیمت فعال کنید.`};
-  return {cls:'info',t:'قیمت نزدیک به میانگین ۳۰ روز اخیر است؛ نوسان خاصی دیده نمی‌شود.'};
+  const R=state.histR===30?30:90,h=p.hist.slice(-R),v=ALGO.priceVerdict(h),nd=fa(R);
+  const lowPct=Math.round(v.pctl*100);
+  if(v.verdict==='buy')return {cls:'good',t:`قیمت امروز در ${fa(Math.max(1,Math.round(100-lowPct)))}٪ روزهای ${nd} روز اخیر گران‌تر بوده؛ یعنی نزدیک کف قیمت است و روند هم نزولی نیست. زمان مناسبی برای خرید است.`};
+  if(v.verdict==='buy-falling')return {cls:'info',t:`قیمت نزدیک کف ${nd} روز اخیر است ولی هنوز در حال کاهش است (حدود ${pct(Math.abs(v.slopePct))} در روز). اگر عجله ندارید، چند روز صبر کنید یا هشدار قیمت بگذارید.`};
+  if(v.verdict==='wait')return {cls:'warn',t:`قیمت امروز از ${fa(lowPct)}٪ روزهای ${nd} روز اخیر بالاتر است (${pct(Math.max(0,-v.belowAvg))} بالاتر از میانگین). بهتر است هشدار قیمت فعال کنید.`};
+  return {cls:'info',t:`قیمت در میانهٔ بازهٔ ${nd} روز اخیر است (از ${fa(lowPct)}٪ روزها بالاتر)؛ نوسان خاصی دیده نمی‌شود.`};
 }
+ACT.histr=b=>{state.histR=+b.dataset.k;render(true)};
 function prodReviewsHtml(p){
   let L=REV_PROD[p.id].filter(r=>!r.flag);if(state.pf.shop!=='all')L=L.filter(r=>r.shop===state.pf.shop);
   return `<div class="muted sm" style="margin-bottom:10px">${fa(L.length)} نظر</div><div class="stack">${L.slice(0,8).map(r=>reviewCard(r,{prod:false})).join('')||'<div class="empty">نظری ثبت نشده است.</div>'}</div>`;
@@ -174,7 +182,7 @@ function vProduct(id){
   const p=PROD[id];if(!p)return vNotFound();
   curProd=p;state.pf.shop='all';
   const st=p.st,hi=histInfo(p),cheapO=p.offers.find(o=>o.total===p.minTotal),inB=state.basket.some(b=>b.id===p.id);
-  const xl=Array(30).fill('');xl[0]=dateStr(29);xl[10]=dateStr(19);xl[20]=dateStr(9);xl[29]='امروز';
+  const HR=state.histR===30?30:90,hh=p.hist.slice(-HR),xl=Array(HR).fill('');xl[0]=dateStr(HR-1);xl[Math.round(HR/3)]=dateStr(HR-1-Math.round(HR/3));xl[Math.round(2*HR/3)]=dateStr(HR-1-Math.round(2*HR/3));xl[HR-1]='امروز';
   const al=state.alerts[p.id];
   return `<div class="crumbs"><a href="#home">ورانو</a>›<a href="#search">${catName(p.cat)}</a>›<span>${p.short}</span></div>
   <div class="card"><div class="phead">${tile(p)}<div class="stack" style="gap:14px">
@@ -188,9 +196,9 @@ function vProduct(id){
   <section class="section"><div class="spread"><div><h2>مقایسه ${fa(p.offers.length)} فروشگاه</h2><div class="muted sm">مرتب‌شده بر اساس امتیاز ورانو شما</div></div><div class="chips presetChips">${presetChips()}</div></div>
     <div class="stack" id="offers" style="margin-top:14px">${offersHtml(p)}</div></section>
 
-  <section class="section grid g-main"><div class="card"><div class="card-h"><h3>${ico('chart')} تاریخچه قیمت ۳۰ روز اخیر</h3><span class="pill ${hi.cls}">${hi.cls==='good'?'زمان مناسب خرید':hi.cls==='warn'?'کمی گران':'عادی'}</span></div>
-      ${cx(w=>lineChart(w,{series:[{v:p.hist,c:'var(--c1)'}],h:230,fmt:fmtM,xl}),230)}
-      <div class="row sm" style="margin-top:10px;gap:20px"><span class="muted">کمترین: <b style="color:var(--fg)">${fa(Math.min(...p.hist))}</b></span><span class="muted">بیشترین: <b style="color:var(--fg)">${fa(Math.max(...p.hist))}</b></span><span class="muted">میانگین: <b style="color:var(--fg)">${fa(Math.round(mean(p.hist)))}</b></span></div>
+  <section class="section grid g-main"><div class="card"><div class="card-h"><h3>${ico('chart')} تاریخچه قیمت ${fa(HR)} روز اخیر</h3><span class="seg2" role="group" aria-label="بازه">${[30,90].map(k=>`<button class="btn sm ${HR===k?'pri':'ghost'}" data-act="histr" data-k="${k}">${fa(k)} روز</button>`).join('')}</span><span class="pill ${hi.cls}">${hi.cls==='good'?'زمان مناسب خرید':hi.cls==='warn'?'کمی گران':'عادی'}</span></div>
+      ${cx(w=>lineChart(w,{series:[{v:hh,c:'var(--c1)'}],h:230,fmt:fmtM,xl}),230)}
+      <div class="row sm" style="margin-top:10px;gap:20px"><span class="muted">کمترین: <b style="color:var(--fg)">${fa(Math.min(...hh))}</b></span><span class="muted">بیشترین: <b style="color:var(--fg)">${fa(Math.max(...hh))}</b></span><span class="muted">میانگین: <b style="color:var(--fg)">${fa(Math.round(mean(hh)))}</b></span></div>
       <div class="pill ${hi.cls}" style="margin-top:12px;white-space:normal;border-radius:12px;padding:8px 14px;line-height:1.8">${ico(hi.cls==='good'?'check':'info')} ${hi.t}</div></div>
     <div class="card" id="alertCard"><div class="card-h"><h3>${ico('bell')} هشدار قیمت</h3></div>
       <p class="muted sm" style="margin-top:-6px">وقتی جمع نهایی به قیمت دلخواه شما رسید خبر می‌دهیم.</p>
@@ -229,8 +237,8 @@ function vShop(id){
   state.sf={sent:'all',topic:'all',sus:false};
   const st=s.st,mine=PRODUCTS.filter(p=>p.shops.includes(s.id));
   return `<div class="crumbs"><a href="#home">ورانو</a>›<a href="#shops">فروشگاه‌ها</a>›<span>${s.name}</span></div>
-  <div class="card"><div class="shead">${avatar(s,'lg')}<div class="stack" style="gap:8px"><h1 style="font-size:26px">${s.name}</h1><div class="muted">${s.tag} · ${s.city} · فعال از ${fa(s.since)}</div>
-    <div class="row">${stars(st.avg)}<b>${rt(st.avg)}</b><span class="muted sm">${fa(st.n)} نظر معتبر · ${pct(st.sat)} راضی</span></div>
+  <div class="card"><div class="shead">${avatar(s,'lg')}<div class="stack" style="gap:8px"><h1 style="font-size:26px">${s.name} ${s.pro?'<span class="pill acc" style="font-size:13px;vertical-align:middle" title="این فروشگاه اشتراک حرفه‌ای ورانو دارد">فروشگاه حرفه‌ای</span>':''}</h1><div class="muted">${s.tag} · ${s.city} · فعال از ${fa(s.since)}</div>
+    <div class="row">${stars(st.avg)}<b>${rt(st.avg)}</b><span class="muted sm">${fa(st.n)} نظر معتبر · ${pct(st.sat)} راضی</span>${s.lowConf?`<span class="pill warn" title="امتیاز این فروشگاه با تعداد نظر کم، به میانگین بازار نزدیک‌تر می‌شود">نظر کافی نیست (کمتر از ${fa(MIN_REV)} نظر)</span>`:''}</div>
     <div class="row" style="gap:6px"><span class="pill good">${ico('verified')} ${pct(VER[s.id])} خرید تأییدشده</span>${st.flagged?`<span class="pill warn">${ico('flag')} ${fa(st.flagged)} نظر مشکوک حذف شد</span>`:''}<span class="pill info">پاسخ‌دهی ${pct(s.resp)}</span></div></div>
     <div id="shScore" data-s="${s.id}">${shopScoreHtml(s)}</div></div>
     <div class="row" style="margin-top:16px"><button class="btn" data-act="cmp" data-k="${s.id}">${ico('scale')} افزودن به مقایسه</button>${META.demo?`<a class="btn ghost" href="#admin-overview" data-act="adminAs" data-k="${s.id}">${ico('dash')} نمایش پنل مدیر این فروشگاه</a>`:''}</div></div>
@@ -326,5 +334,5 @@ ACT.qty=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);it.q=clamp(it.q+ +
 ACT.rmb=b=>{state.basket=state.basket.filter(x=>x.id!==b.dataset.k);saveBasket();render(true)};
 ACT.addsel=()=>{const v=$('#addSel')?.value;if(!v)return;state.basket.push({id:v,q:1});saveBasket();render(true)};
 function vBasketRefresh(){renderBasket()}
-function updBasketBadge(){const n=sum(state.basket.map(b=>b.q)),el=$('#cartCnt');if(el){el.textContent=fa(n);el.hidden=!n}}
+function updBasketBadge(){const n=sum(state.basket.map(b=>b.q));document.querySelectorAll('.cartCnt').forEach(el=>{el.textContent=fa(n);el.hidden=!n})}
 function vNotFound(){return '<div class="empty">این صفحه پیدا نشد. <a href="#home" style="color:var(--brand);font-weight:700">بازگشت به خانه</a></div>'}

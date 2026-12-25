@@ -18,8 +18,9 @@ const TOPICS={
   price:{n:'منصفانه‌بودن قیمت',s:'قیمت',ico:'tag'}
 };
 const TK=Object.keys(TOPICS);
-const SHOPS=[],SHOP={},PRODUCTS=[],PROD={},REVIEWS=[],REV_SHOP={},REV_PROD={},ST={},MKT={},MKT_SAT={};
+const SHOPS=[],SHOP={},PRODUCTS=[],PROD={},REVIEWS=[],REV_SHOP={},REV_PROD={},ST={},MKT={},MKT_SAT={},VER={};
 
+const MIN_REV=15,SHRINK_K=8;   // K is in weighted mentions (recent+verified count ~1, old ones less)
 function statsOf(list){
   const L=list.filter(r=>!r.flag),n=L.length,dist=[0,0,0,0,0,0];
   L.forEach(r=>dist[r.rating]++);
@@ -43,24 +44,38 @@ function attachMetrics(m){
 }
 function initData(raw){
   CATS.length=0;SHOPS.length=0;PRODUCTS.length=0;REVIEWS.length=0;
-  [SHOP,PROD,REV_SHOP,REV_PROD,ST,MKT,MKT_SAT].forEach(o=>{for(const k in o)delete o[k]});
+  [SHOP,PROD,REV_SHOP,REV_PROD,ST,MKT,MKT_SAT,VER].forEach(o=>{for(const k in o)delete o[k]});
   raw.categories.forEach(c=>CATS.push(c));
-  raw.shops.forEach(s=>{SHOPS.push(s);SHOP[s.id]=s});
+  const clean=x=>String(x==null?'':x).replace(/[<>"]/g,'');   // defence in depth: the server already refuses these
+  raw.shops.forEach(s=>{['name','tag','city'].forEach(k=>{s[k]=clean(s[k])});if(s.policy)s.policy.war=clean(s.policy.war);if(!/^https?:\/\//i.test(s.url||''))s.url='';SHOPS.push(s);SHOP[s.id]=s});
   raw.products.forEach(p=>{
+    ['name','short','brand'].forEach(k=>{p[k]=clean(p[k])});if(Array.isArray(p.specs))p.specs=p.specs.map(clean);
     p.offers.forEach(o=>{const s=SHOP[o.shop];o.total=o.price+o.ship;o.war=s.policy.war;o.ret=s.policy.ret});
     p.shops=p.offers.map(o=>o.shop);
     p.minTotal=Math.min(...p.offers.map(o=>o.total));p.maxTotal=Math.max(...p.offers.map(o=>o.total));
     PRODUCTS.push(p);PROD[p.id]=p});
+  SHOPS.forEach(s=>{if(!s.cats)s.cats=[...new Set(PRODUCTS.filter(p=>p.shops.includes(s.id)).map(p=>p.cat))]});
   [...raw.reviews].sort((a,b)=>a.days-b.days).forEach(r=>REVIEWS.push(r));
-  SHOPS.forEach(s=>REV_SHOP[s.id]=REVIEWS.filter(r=>r.shop===s.id));
+  SHOPS.forEach(s=>{REV_SHOP[s.id]=REVIEWS.filter(r=>r.shop===s.id);const L=REV_SHOP[s.id].filter(r=>!r.flag);VER[s.id]=L.length?L.filter(r=>r.verified).length/L.length:0});
   PRODUCTS.forEach(p=>REV_PROD[p.id]=REVIEWS.filter(r=>r.prod===p.id));
+  SHOPS.forEach(s=>{const st=statsOf(REV_SHOP[s.id]);ST[s.id]=st;s.st=st;s.dimS={};s.lowConf=st.n<MIN_REV});
+  /* 1) mark suspicious bursts, 2) weight every review by recency x verification x suspicion */
+  SHOPS.forEach(s=>ALGO.markBursts(REV_SHOP[s.id]));
+  const allW=REVIEWS.filter(r=>!r.flag),swAll=sum(allW.map(ALGO.reviewWeight))||1;
+  const prior={avg:sum(allW.map(r=>ALGO.reviewWeight(r)*r.rating))/swAll,pos:sum(allW.map(r=>ALGO.reviewWeight(r)*(r.rating>=4?1:0)))/swAll};
+  const WT={};   // weighted topic mentions per shop: {m,p}
+  SHOPS.forEach(s=>{const o={};TK.forEach(t=>o[t]={m:0,p:0});REV_SHOP[s.id].forEach(r=>{const w=ALGO.reviewWeight(r);if(!w)return;r.topics.forEach(x=>{if(o[x.t]){o[x.t].m+=w;if(x.pos)o[x.t].p+=w}})});WT[s.id]=o});
+  /* platform mean per topic (pooled, weighted): the prior small shops are pulled toward */
+  TK.forEach(t=>{const m=sum(SHOPS.map(s=>WT[s.id][t].m)),p=sum(SHOPS.map(s=>WT[s.id][t].p));MKT_SAT[t]=m?p/m:null});
   SHOPS.forEach(s=>{
-    const st=statsOf(REV_SHOP[s.id]);ST[s.id]=st;s.st=st;s.dimS={};
-    TK.forEach(t=>{const base=s.dims[t]/5*100,rv=st.topics[t].sat;s.dimS[t]=Math.round(rv==null?base:.6*base+.4*rv*100)});
+    s.trust=ALGO.trustStats(REV_SHOP[s.id],prior);
+    TK.forEach(t=>{
+      const base=s.dims[t]/5*100,x=WT[s.id][t],pri=MKT_SAT[t]==null?.8:MKT_SAT[t];
+      s.dimS[t]=Math.round(.6*base+.4*ALGO.shrunkShare(x.p,x.m,pri,SHRINK_K)*100);
+    });
   });
   PRODUCTS.forEach(p=>{p.st=statsOf(REV_PROD[p.id])});
   TK.forEach(t=>MKT[t]=Math.round(mean(SHOPS.map(s=>s.dimS[t]))));
-  TK.forEach(t=>MKT_SAT[t]=mean(SHOPS.map(s=>ST[s.id].topics[t].sat).filter(v=>v!=null)));
   attachMetrics(raw.metrics);
 }
 
@@ -77,10 +92,14 @@ function serviceScore(s){return mean([s.dimS.support,s.dimS.returns,s.dimS.packa
 function shopScore(s,w){const n=normW(w);return Math.round(n.price*s.dimS.price+n.speed*s.dimS.delivery+n.quality*s.dimS.quality+n.service*serviceScore(s))}
 function offerParts(o,p){
   const s=SHOP[o.shop];
-  return {price:100*Math.max(0,1-(o.total-p.minTotal)/(p.minTotal*.22)),speed:100*Math.max(0,1-(o.days-1)/5),quality:s.dimS.quality,service:serviceScore(s)};
+  return {price:ALGO.priceScore(o.total,p.offers.map(x=>x.total)),speed:ALGO.speedScore(o.days),quality:s.dimS.quality,service:serviceScore(s)};
 }
 function offerScore(o,p,w){const n=normW(w),x=offerParts(o,p);return Math.round(n.price*x.price+n.speed*x.speed+n.quality*x.quality+n.service*x.service)}
-function bestOffer(p,w){let b=null,bs=-1;p.offers.forEach(o=>{const sc=offerScore(o,p,w);if(sc>bs){bs=sc;b=o}});return {o:b,score:bs}}
+function bestOffer(p,w){
+  /* shops with too few reviews are never the headline recommendation unless nobody else sells the product */
+  const sure=p.offers.filter(o=>!SHOP[o.shop].lowConf),pool=sure.length?sure:p.offers;
+  let b=null,bs=-1;pool.forEach(o=>{const sc=offerScore(o,p,w);if(sc>bs){bs=sc;b=o}});return {o:b,score:bs}
+}
 
 /* ---------- dates ---------- */
 let NOW=Date.now();

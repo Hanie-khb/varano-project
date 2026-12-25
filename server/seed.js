@@ -1,5 +1,5 @@
 'use strict';
-/* Fills the database with the fictional sample data (7 shops, 15 products, ~400 reviews)
+/* Fills the database with the fictional sample data (14 shops, 51 products, ~1500 reviews)
    and creates login accounts. Usage:
      node server/seed.js            # only if the database is empty
      node server/seed.js --force    # wipe sample tables first
@@ -13,7 +13,7 @@ const { hashPassword, randomPassword } = require('./auth');
 
 function loadRaw() {
   const dir = path.join(__dirname, '..', 'client');
-  const code = ['data-core.js', 'data-gen.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\n;generateRaw()';
+  const code = ['algo.js', 'data-core.js', 'data-gen.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n') + '\n;generateRaw()';
   return JSON.parse(JSON.stringify(vm.runInContext(code, vm.createContext({}))));
 }
 
@@ -38,7 +38,7 @@ async function seed(db, { force = false, users = true, log = console.log } = {})
 
   tx(db, () => {
     if (has) for (const t of ['audit_log', 'ai_plans', 'plan_steps', 'shop_hour_heat', 'shop_weekly_metrics', 'outbound_clicks', 'price_alerts',
-      'review_disputes', 'review_replies', 'review_topics', 'reviews', 'sessions', 'users', 'price_snapshots', 'offer_price_log', 'offers', 'products', 'shops', 'categories'])
+      'shop_categories', 'review_disputes', 'review_replies', 'review_topics', 'reviews', 'sessions', 'users', 'price_snapshots', 'offer_price_log', 'offers', 'products', 'shops', 'categories'])
       db.exec('DELETE FROM ' + t);
 
     const iCat = db.prepare('INSERT INTO categories (id,name,icon,sort) VALUES (?,?,?,?)');
@@ -49,14 +49,15 @@ async function seed(db, { force = false, users = true, log = console.log } = {})
     raw.shops.forEach(s => iShop.run(s.id, s.name, s.tag, s.city, s.since, s.hue, s.size, s.ship.cost, s.ship.free, s.ship.days, s.policy.ret, s.policy.war, s.resp, s.replyH, s.verified, s.aov || 0,
       s.dims.quality, s.dims.delivery, s.dims.packaging, s.dims.support, s.dims.returns, s.dims.price));
 
-    const iProd = db.prepare('INSERT INTO products (id,name,short_name,brand,category_id,base_price,hue,icon,specs) VALUES (?,?,?,?,?,?,?,?,?)');
+    const iProd = db.prepare('INSERT INTO products (id,name,short_name,brand,category_id,base_price,hue,icon,specs,image_url) VALUES (?,?,?,?,?,?,?,?,?,?)');
     const iOff = db.prepare('INSERT INTO offers (id,shop_id,product_id,price,ship_cost,days,stock_label,in_stock) VALUES (?,?,?,?,?,?,?,1)');
     const iSnap = db.prepare('INSERT INTO price_snapshots (product_id,date,min_total) VALUES (?,?,?)');
     raw.products.forEach(p => {
-      iProd.run(p.id, p.name, p.short, p.brand, p.cat, p.base, p.h, p.icon, JSON.stringify(p.specs));
+      iProd.run(p.id, p.name, p.short, p.brand, p.cat, p.base, p.h, p.icon, JSON.stringify(p.specs), '/img/p/' + p.id + '.svg');
       p.offers.forEach(o => iOff.run(o.id, o.shop, p.id, o.price, o.ship, o.days, o.stock));
-      p.hist.forEach((v, i) => iSnap.run(p.id, day(now - (29 - i) * DAY), v));
+      p.hist.forEach((v, i) => iSnap.run(p.id, day(now - (89 - i) * DAY), v));
     });
+    db.exec('INSERT OR IGNORE INTO shop_categories (shop_id,category_id) SELECT DISTINCT o.shop_id, p.category_id FROM offers o JOIN products p ON p.id=o.product_id');
 
     const iRev = db.prepare('INSERT INTO reviews (id,shop_id,product_id,author_name,rating,body,verified,status,flagged,flag_reason,helpful,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
     const iTop = db.prepare('INSERT INTO review_topics (review_id,topic,positive) VALUES (?,?,?)');
