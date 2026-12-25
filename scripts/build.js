@@ -24,7 +24,7 @@ fs.writeFileSync(path.join(root, 'web', 'index.html'), `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ورانو | مقایسه هوشمند فروشگاه‌های آنلاین</title>
 <meta name="description" content="ورانو قیمت، هزینه ارسال، سرعت تحویل و رضایت واقعی خریداران را کنار هم می‌گذارد تا بهترین فروشگاه را برای خرید آنلاین پیدا کنید.">
-<meta name="theme-color" content="#2B72BD">
+<meta name="theme-color" content="#C2512A">
 <meta property="og:title" content="ورانو | مقایسه هوشمند فروشگاه‌های آنلاین">
 <meta property="og:description" content="بهترین فروشگاه را از نظر قیمت، کیفیت و خدمات پیدا کنید.">
 <meta property="og:type" content="website">

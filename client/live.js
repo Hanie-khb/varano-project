@@ -18,11 +18,11 @@ async function api(path,opt={}){
 const FORMS={};
 const bannerHtml=(title,text)=>`<div class="banner" role="note">${ico('info')}<div><b>${title}</b><div class="sm">${text}</div></div></div>`;
 function notice(){
-  if(META.offline)return NOTICE_OFFLINE;
-  if(META.demo)return bannerHtml('نسخه نمایشی','داده‌ها (فروشگاه‌ها، قیمت‌ها و نظرات) نمونه و ساختگی‌اند و از پایگاه داده خوانده می‌شوند. در حالت دمو تغییرات (پاسخ‌ها، تیک وظایف) ذخیره نمی‌شود.');
+  if(META.offline)return '';
+  if(META.demo)return '';
   return '';
 }
-const modeBadge=()=>`<div class="card tight xs muted" style="line-height:1.8">${ico(META.offline?'dboff':'check')} ${META.offline?'بدون پایگاه داده · داده‌ها ساختگی':META.demo?'پایگاه داده متصل · حالت دمو':'پایگاه داده متصل'}</div>`;
+const modeBadge=()=>'';
 function adminTabs(){
   if(!needLogin())return ADMIN_TABS;
   const t=ADMIN_TABS.filter(x=>x[0]!=='about');
@@ -86,10 +86,10 @@ function reviewForm(p){
   <div class="grid g3">${TK.map(t=>sel(t,TOPICS[t].n)).join('')}</div>
   <label class="f">متن نظر<textarea name="text" rows="3" required minlength="10" maxlength="1200" placeholder="تجربه خود را بنویسید…"></textarea></label>
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
-  <div class="row"><button class="btn pri" type="submit">ارسال نظر</button><span class="xs muted">${META.offline?'در نسخه نمایشی ذخیره نمی‌شود.':'نظر شما پس از بررسی منتشر می‌شود.'}</span></div></form></div></section>`;
+  <div class="row"><button class="btn pri" type="submit">ارسال نظر</button><span class="xs muted">${META.offline?'در این نسخه ذخیره نمی‌شود.':'نظر شما پس از بررسی منتشر می‌شود.'}</span></div></form></div></section>`;
 }
 FORMS.review=async f=>{
-  if(!LIVE()){toast('در نسخه نمایشی ثبت نظر ذخیره نمی‌شود.');return}
+  if(!LIVE()){toast('در این نسخه ثبت نظر ذخیره نمی‌شود.');return}
   const d=new FormData(f),topics={};TK.forEach(t=>{const v=d.get('t-'+t);if(v==='1'||v==='0')topics[t]=+v});
   try{await api('/reviews',{method:'POST',body:{shopId:d.get('shop'),productId:f.dataset.p,rating:+d.get('rating'),text:d.get('text'),authorName:d.get('name'),topics,website:d.get('website')}});f.reset();toast('نظر شما ثبت شد و پس از بررسی منتشر می‌شود.')}
   catch(e){toast(e.message)}
@@ -97,7 +97,7 @@ FORMS.review=async f=>{
 
 /* ---------- AI plan ---------- */
 function planNote(){
-  if(META.offline||META.demo)return 'این بخش در نسخه نمایشی با قالب‌های از پیش‌نوشته و عددهای واقعیِ همین داده‌ی ساختگی ساخته می‌شود. محل اتصال API هوش مصنوعی روی سرور آماده است.';
+  if(META.offline||META.demo)return 'برنامه با قالب‌های آماده و عددهای همین فروشگاه ساخته می‌شود.';
   return state.aiPlan[state.adminShop]?'این برنامه با هوش مصنوعی از روی آمار فروشگاه شما ساخته شده است.':'برنامه فعلی از قاعده‌های داخلی ساخته شده است. با «تحلیل دوباره» از هوش مصنوعی کمک بگیرید (نیازمند تنظیم کلید API روی سرور).';
 }
 function planContext(s){
@@ -193,7 +193,7 @@ ACT.oadd=async()=>{
 function vRegister(){
   const num=(id,l,v,ph)=>`<label class="f">${l}<input type="number" name="${id}" min="0" value="${v}" placeholder="${ph||''}"></label>`;
   return `<section class="section"><div class="card regcard"><h2>ثبت‌نام فروشگاه در ورانو</h2>
-  <p class="muted sm" style="margin:6px 0 16px">فرم را پر کنید. پس از بررسی توسط تیم ورانو، حساب مدیریت فروشگاه شما ساخته می‌شود و می‌توانید قیمت‌ها، نظرات و برنامه رشد را ببینید. ${META.offline?'در نسخه نمایشی این فرم ذخیره نمی‌شود.':''}</p>
+  <p class="muted sm" style="margin:6px 0 16px">فرم را پر کنید. پس از بررسی توسط تیم ورانو، حساب مدیریت فروشگاه شما ساخته می‌شود و می‌توانید قیمت‌ها، نظرات و برنامه رشد را ببینید. ${META.offline?'در این نسخه این فرم ذخیره نمی‌شود.':''}</p>
   <form data-submit="register" class="stack">
   <div class="grid g2"><label class="f">نام فروشگاه<input name="shopName" required minlength="2" maxlength="60"></label>
     <label class="f">آدرس سایت (با https://)<input name="websiteUrl" type="url" required dir="ltr" placeholder="https://example.ir"></label>
@@ -210,7 +210,7 @@ function vRegister(){
   <div class="row"><button class="btn pri" type="submit">ارسال درخواست</button><span class="xs muted">اطلاعات شما فقط برای بررسی درخواست استفاده می‌شود.</span></div></form></div></section>`;
 }
 FORMS.register=async f=>{
-  if(!LIVE()){toast('در نسخه نمایشی ثبت‌نام ذخیره نمی‌شود.');return}
+  if(!LIVE()){toast('در این نسخه ثبت‌نام ذخیره نمی‌شود.');return}
   const d=new FormData(f),n=k=>d.get(k)===''?undefined:+d.get(k);
   try{
     await api('/shops/apply',{method:'POST',body:{shopName:d.get('shopName'),websiteUrl:d.get('websiteUrl'),city:d.get('city'),contactName:d.get('contactName'),email:d.get('email'),phone:d.get('phone')||undefined,

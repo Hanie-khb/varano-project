@@ -77,15 +77,15 @@ const back = (t, ok) => `${t.callback_url}${t.callback_url.includes('?') ? '&' :
 function shell(title, body) {
   return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} | درگاه آزمایشی</title>
 <style>
-:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#f3f8fd;color:#1c2b3a;display:grid;place-items:start center;min-height:100vh;padding:0 0 40px}
-.warn{width:100%;background:#d3ee86;color:#33430c;text-align:center;font-weight:800;padding:10px 12px;font-size:14px;line-height:1.7}
-.card{margin:24px 16px 0;width:min(440px,calc(100% - 32px));background:#fff;border:2px solid #d6e4f2;border-radius:20px;padding:24px;box-shadow:0 18px 34px -22px rgba(43,114,189,.3)}
-h1{margin:0 0 14px;font-size:20px}.amt{display:flex;justify-content:space-between;align-items:center;background:#f2fad6;border-radius:14px;padding:14px 16px;margin-bottom:10px}.amt b{font-size:22px;color:#1e5a9c}
-.muted{color:#475b70;font-size:13px}.err{background:#fde4e2;color:#b3261e;border-radius:10px;padding:10px 12px;font-weight:700}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 0}input{width:100%;margin-top:6px;padding:12px;border:2px solid #bcd0e4;border-radius:12px;font:inherit;font-size:16px;background:#fff}
-input:focus{outline:none;border-color:#2b72bd;box-shadow:0 0 0 4px rgba(43,114,189,.2)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:10px;margin-top:18px}
-.btn{display:inline-block;text-align:center;padding:12px 18px;border:2px solid #bcd0e4;border-radius:12px;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#1c2b3a;text-decoration:none}.btn.pri{flex:1;background:#2b72bd;border-color:#2b72bd;color:#fff}
-details{margin-top:18px;font-size:13px}summary{cursor:pointer;font-weight:700}code{background:#e9f2fb;padding:2px 6px;border-radius:6px}
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:#fbf6f0;color:#2e2118;display:grid;place-items:start center;min-height:100vh;padding:0 0 40px}
+.warn{width:100%;background:#f8dda6;color:#5a3a06;text-align:center;font-weight:800;padding:10px 12px;font-size:14px;line-height:1.7}
+.card{margin:24px 16px 0;width:min(440px,calc(100% - 32px));background:#fff;border:2px solid #ebdcc9;border-radius:20px;padding:24px;box-shadow:0 18px 34px -22px rgba(194,81,42,.3)}
+h1{margin:0 0 14px;font-size:20px}.amt{display:flex;justify-content:space-between;align-items:center;background:#fdf2da;border-radius:14px;padding:14px 16px;margin-bottom:10px}.amt b{font-size:22px;color:#9e3e1c}
+.muted{color:#6b5646;font-size:13px}.err{background:#fde4e2;color:#b3261e;border-radius:10px;padding:10px 12px;font-weight:700}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 0}input{width:100%;margin-top:6px;padding:12px;border:2px solid #dcc7b0;border-radius:12px;font:inherit;font-size:16px;background:#fff}
+input:focus{outline:none;border-color:#c2512a;box-shadow:0 0 0 4px rgba(194,81,42,.2)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:10px;margin-top:18px}
+.btn{display:inline-block;text-align:center;padding:12px 18px;border:2px solid #dcc7b0;border-radius:12px;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#2e2118;text-decoration:none}.btn.pri{flex:1;background:#c2512a;border-color:#c2512a;color:#fff}
+details{margin-top:18px;font-size:13px}summary{cursor:pointer;font-weight:700}code{background:#f6ebdd;padding:2px 6px;border-radius:6px}
 </style></head><body><div class="warn">⚠ درگاه آزمایشی (Sandbox) — این صفحه بانک واقعی نیست و هیچ پولی کسر نمی‌شود. کارت واقعی وارد نکنید.</div>
 <main class="card"><h1>${esc(title)}</h1>${body}</main></body></html>`;
 }

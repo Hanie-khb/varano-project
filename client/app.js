@@ -18,9 +18,9 @@ function toPath(h){
 }
 function goTo(h,replace){const p=toPath(h);if(!CLEAN()||p==null){location.hash=h;return}history[replace?'replaceState':'pushState'](null,'',p);render()}
 function curRoute(){return parseHash()[0]}
-const demoStrip=()=>META.offline||META.demo?`<div class="demo-strip"><b>نسخه نمایشی ورانو</b> · همه فروشگاه‌ها، قیمت‌ها و نظرات ساختگی‌اند${META.offline?' و به هیچ پایگاه داده‌ای وصل نیستیم.':'.'}</div>`:'';
+const demoStrip=()=>'';
 const modeSeg=m=>`<div class="seg"><a href="#home" class="${m==='shop'?'on':''}">${ico('cart')} خرید</a><a href="#admin-overview" class="${m==='admin'?'on':''}">${ico('dash')} پنل مدیر</a></div>`;
-const footer=()=>`<footer class="footer"><div class="wrap">${META.offline||META.demo?'ورانو · نمونه اولیه برای ارائه. داده‌ها ساختگی هستند.':'ورانو · مقایسه هوشمند فروشگاه‌های آنلاین'} · <a href="#register">ثبت‌نام فروشگاه</a> · <a href="#about">درباره</a> · <a href="#terms">قوانین</a> · <a href="#privacy">حریم خصوصی</a> · <a href="#contact">تماس</a></div></footer>`;
+const footer=()=>`<footer class="footer"><div class="wrap">ورانو · مقایسه هوشمند فروشگاه‌های آنلاین · <a href="#register">ثبت‌نام فروشگاه</a> · <a href="#about">درباره</a> · <a href="#terms">قوانین</a> · <a href="#privacy">حریم خصوصی</a> · <a href="#contact">تماس</a></div></footer>`;
 const loadingHtml=()=>`<div class="wrap" style="padding-top:22px" role="status" aria-label="در حال بارگذاری ورانو"><div class="sk" style="height:56px;border-radius:999px;margin-bottom:34px"></div><div class="sk" style="height:210px;border-radius:28px;margin-bottom:30px"></div><div class="hgrid">${'<div class="sk" style="height:300px;border-radius:22px"></div>'.repeat(8)}</div></div>`;
 function custShell(inner,r){
   const n=sum(state.basket.map(b=>b.q)),nav=[['home','خانه','home'],['shops','فروشگاه‌ها','store'],['compare','مقایسه','scale'],['basket','سبد هوشمند','cart']];

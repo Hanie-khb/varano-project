@@ -611,7 +611,7 @@ ${p.provider === 'sandbox' ? '<div class="note">این فاکتور از درگ�
     const p = q('SELECT id,image_url,created_by_shop FROM products WHERE id=?').get(pid);
     if (!p) throw new HttpError(404, 'کالا پیدا نشد');
     const u = canEditProduct(ctx, p);
-    if (p.image_url && p.image_url.startsWith('/uploads/')) fs.rm(path.join(uploadDir, path.basename(p.image_url)), () => {});
+    if (p.image_url && p.image_url.startsWith('/uploads/')) try { fs.rmSync(path.join(uploadDir, path.basename(p.image_url)), { force: true }); } catch {}
     q('UPDATE products SET image_url=NULL WHERE id=?').run(pid);
     audit(u, 'product_image_remove', 'product', pid); bump();
     return { ok: true };

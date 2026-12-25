@@ -206,7 +206,7 @@ function vProduct(id){
       ${LIVE()?`<label class="f" style="margin-top:10px">ایمیل شما<input type="email" id="alertEmail" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>`:''}
       <button class="btn pri" style="width:100%;margin-top:12px" data-act="alert" data-k="${p.id}">${al?'به‌روزرسانی هشدار':'فعال‌سازی هشدار'}</button>
       ${al?`<div class="pill good" style="margin-top:10px">${ico('check')} هشدار فعال: ${fa(al)} تومان</div>`:''}
-      ${LIVE()?'':`<p class="xs muted" style="margin:12px 0 0">${ico('info')} در نسخه نمایشی، اعلان واقعی ارسال نمی‌شود.</p>`}</div></section>
+      ${LIVE()?'':`<p class="xs muted" style="margin:12px 0 0">${ico('info')} اعلان قیمت در این نسخه ارسال نمی‌شود.</p>`}</div></section>
 
   <section class="section"><h2 style="margin-bottom:14px">نظرات خریداران درباره این کالا</h2>
     <div class="grid g-side" style="grid-template-columns:minmax(0,1fr) 320px"><div><div class="row" style="margin-bottom:12px"><label class="f" style="min-width:220px">فیلتر فروشگاه<select data-in="pf"><option value="all">همه فروشگاه‌ها</option>${p.shops.map(s=>`<option value="${s}">${SHOP[s].name}</option>`).join('')}</select></label></div><div id="pRev">${prodReviewsHtml(p)}</div></div>
@@ -219,7 +219,7 @@ function vProduct(id){
   <section class="section"><h2 style="margin-bottom:14px">کالاهای مشابه</h2><div class="hgrid">${PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4).map(pcard).join('')}</div></section>`;
 }
 INP.pf=el=>{state.pf.shop=el.value;setRegion('#pRev',prodReviewsHtml(curProd))};
-ACT.go=async b=>{if(!LIVE()||!b.dataset.o){toast(`در نسخه واقعی به وب‌سایت «${b.dataset.k}» منتقل می‌شوید (دمو).`);return}try{const r=await api('/click',{method:'POST',body:{offerId:+b.dataset.o}});if(r.url)window.open(r.url,'_blank','noopener');else toast(`وب‌سایت «${b.dataset.k}» هنوز ثبت نشده است.`)}catch(e){toast(e.message)}};
+ACT.go=async b=>{if(!LIVE()||!b.dataset.o){toast(`در نسخه واقعی به وب‌سایت «${b.dataset.k}» منتقل می‌شوید.`);return}try{const r=await api('/click',{method:'POST',body:{offerId:+b.dataset.o}});if(r.url)window.open(r.url,'_blank','noopener');else toast(`وب‌سایت «${b.dataset.k}» هنوز ثبت نشده است.`)}catch(e){toast(e.message)}};
 ACT.addb=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);if(it)it.q++;else state.basket.push({id:b.dataset.k,q:1});saveBasket();updBasketBadge();toast(`${PROD[b.dataset.k].short} به سبد هوشمند اضافه شد.`);if(curRoute()==='basket')renderBasket()};
 ACT.alert=async b=>{const v=+$('#alertVal').value;if(!v){toast('یک قیمت معتبر وارد کنید.');return}if(LIVE()){const em=$('#alertEmail')?.value.trim();if(!em){toast('ایمیل خود را وارد کنید.');return}try{await api('/alerts',{method:'POST',body:{productId:b.dataset.k,email:em,targetTotal:v}})}catch(e){toast(e.message);return}}state.alerts[b.dataset.k]=v;render(true);toast('هشدار قیمت فعال شد.')};
 ACT.scrollto=(b,e)=>{e.preventDefault();$('#'+b.dataset.k)?.scrollIntoView({behavior:'smooth',block:'center'})};

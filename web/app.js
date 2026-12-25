@@ -547,7 +547,7 @@ function vProduct(id){
       ${LIVE()?`<label class="f" style="margin-top:10px">ایمیل شما<input type="email" id="alertEmail" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>`:''}
       <button class="btn pri" style="width:100%;margin-top:12px" data-act="alert" data-k="${p.id}">${al?'به‌روزرسانی هشدار':'فعال‌سازی هشدار'}</button>
       ${al?`<div class="pill good" style="margin-top:10px">${ico('check')} هشدار فعال: ${fa(al)} تومان</div>`:''}
-      ${LIVE()?'':`<p class="xs muted" style="margin:12px 0 0">${ico('info')} در نسخه نمایشی، اعلان واقعی ارسال نمی‌شود.</p>`}</div></section>
+      ${LIVE()?'':`<p class="xs muted" style="margin:12px 0 0">${ico('info')} اعلان قیمت در این نسخه ارسال نمی‌شود.</p>`}</div></section>
 
   <section class="section"><h2 style="margin-bottom:14px">نظرات خریداران درباره این کالا</h2>
     <div class="grid g-side" style="grid-template-columns:minmax(0,1fr) 320px"><div><div class="row" style="margin-bottom:12px"><label class="f" style="min-width:220px">فیلتر فروشگاه<select data-in="pf"><option value="all">همه فروشگاه‌ها</option>${p.shops.map(s=>`<option value="${s}">${SHOP[s].name}</option>`).join('')}</select></label></div><div id="pRev">${prodReviewsHtml(p)}</div></div>
@@ -560,7 +560,7 @@ function vProduct(id){
   <section class="section"><h2 style="margin-bottom:14px">کالاهای مشابه</h2><div class="hgrid">${PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4).map(pcard).join('')}</div></section>`;
 }
 INP.pf=el=>{state.pf.shop=el.value;setRegion('#pRev',prodReviewsHtml(curProd))};
-ACT.go=async b=>{if(!LIVE()||!b.dataset.o){toast(`در نسخه واقعی به وب‌سایت «${b.dataset.k}» منتقل می‌شوید (دمو).`);return}try{const r=await api('/click',{method:'POST',body:{offerId:+b.dataset.o}});if(r.url)window.open(r.url,'_blank','noopener');else toast(`وب‌سایت «${b.dataset.k}» هنوز ثبت نشده است.`)}catch(e){toast(e.message)}};
+ACT.go=async b=>{if(!LIVE()||!b.dataset.o){toast(`در نسخه واقعی به وب‌سایت «${b.dataset.k}» منتقل می‌شوید.`);return}try{const r=await api('/click',{method:'POST',body:{offerId:+b.dataset.o}});if(r.url)window.open(r.url,'_blank','noopener');else toast(`وب‌سایت «${b.dataset.k}» هنوز ثبت نشده است.`)}catch(e){toast(e.message)}};
 ACT.addb=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);if(it)it.q++;else state.basket.push({id:b.dataset.k,q:1});saveBasket();updBasketBadge();toast(`${PROD[b.dataset.k].short} به سبد هوشمند اضافه شد.`);if(curRoute()==='basket')renderBasket()};
 ACT.alert=async b=>{const v=+$('#alertVal').value;if(!v){toast('یک قیمت معتبر وارد کنید.');return}if(LIVE()){const em=$('#alertEmail')?.value.trim();if(!em){toast('ایمیل خود را وارد کنید.');return}try{await api('/alerts',{method:'POST',body:{productId:b.dataset.k,email:em,targetTotal:v}})}catch(e){toast(e.message);return}}state.alerts[b.dataset.k]=v;render(true);toast('هشدار قیمت فعال شد.')};
 ACT.scrollto=(b,e)=>{e.preventDefault();$('#'+b.dataset.k)?.scrollIntoView({behavior:'smooth',block:'center'})};
@@ -976,11 +976,11 @@ async function api(path,opt={}){
 const FORMS={};
 const bannerHtml=(title,text)=>`<div class="banner" role="note">${ico('info')}<div><b>${title}</b><div class="sm">${text}</div></div></div>`;
 function notice(){
-  if(META.offline)return NOTICE_OFFLINE;
-  if(META.demo)return bannerHtml('نسخه نمایشی','داده‌ها (فروشگاه‌ها، قیمت‌ها و نظرات) نمونه و ساختگی‌اند و از پایگاه داده خوانده می‌شوند. در حالت دمو تغییرات (پاسخ‌ها، تیک وظایف) ذخیره نمی‌شود.');
+  if(META.offline)return '';
+  if(META.demo)return '';
   return '';
 }
-const modeBadge=()=>`<div class="card tight xs muted" style="line-height:1.8">${ico(META.offline?'dboff':'check')} ${META.offline?'بدون پایگاه داده · داده‌ها ساختگی':META.demo?'پایگاه داده متصل · حالت دمو':'پایگاه داده متصل'}</div>`;
+const modeBadge=()=>'';
 function adminTabs(){
   if(!needLogin())return ADMIN_TABS;
   const t=ADMIN_TABS.filter(x=>x[0]!=='about');
@@ -1044,10 +1044,10 @@ function reviewForm(p){
   <div class="grid g3">${TK.map(t=>sel(t,TOPICS[t].n)).join('')}</div>
   <label class="f">متن نظر<textarea name="text" rows="3" required minlength="10" maxlength="1200" placeholder="تجربه خود را بنویسید…"></textarea></label>
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
-  <div class="row"><button class="btn pri" type="submit">ارسال نظر</button><span class="xs muted">${META.offline?'در نسخه نمایشی ذخیره نمی‌شود.':'نظر شما پس از بررسی منتشر می‌شود.'}</span></div></form></div></section>`;
+  <div class="row"><button class="btn pri" type="submit">ارسال نظر</button><span class="xs muted">${META.offline?'در این نسخه ذخیره نمی‌شود.':'نظر شما پس از بررسی منتشر می‌شود.'}</span></div></form></div></section>`;
 }
 FORMS.review=async f=>{
-  if(!LIVE()){toast('در نسخه نمایشی ثبت نظر ذخیره نمی‌شود.');return}
+  if(!LIVE()){toast('در این نسخه ثبت نظر ذخیره نمی‌شود.');return}
   const d=new FormData(f),topics={};TK.forEach(t=>{const v=d.get('t-'+t);if(v==='1'||v==='0')topics[t]=+v});
   try{await api('/reviews',{method:'POST',body:{shopId:d.get('shop'),productId:f.dataset.p,rating:+d.get('rating'),text:d.get('text'),authorName:d.get('name'),topics,website:d.get('website')}});f.reset();toast('نظر شما ثبت شد و پس از بررسی منتشر می‌شود.')}
   catch(e){toast(e.message)}
@@ -1055,7 +1055,7 @@ FORMS.review=async f=>{
 
 /* ---------- AI plan ---------- */
 function planNote(){
-  if(META.offline||META.demo)return 'این بخش در نسخه نمایشی با قالب‌های از پیش‌نوشته و عددهای واقعیِ همین داده‌ی ساختگی ساخته می‌شود. محل اتصال API هوش مصنوعی روی سرور آماده است.';
+  if(META.offline||META.demo)return 'برنامه با قالب‌های آماده و عددهای همین فروشگاه ساخته می‌شود.';
   return state.aiPlan[state.adminShop]?'این برنامه با هوش مصنوعی از روی آمار فروشگاه شما ساخته شده است.':'برنامه فعلی از قاعده‌های داخلی ساخته شده است. با «تحلیل دوباره» از هوش مصنوعی کمک بگیرید (نیازمند تنظیم کلید API روی سرور).';
 }
 function planContext(s){
@@ -1151,7 +1151,7 @@ ACT.oadd=async()=>{
 function vRegister(){
   const num=(id,l,v,ph)=>`<label class="f">${l}<input type="number" name="${id}" min="0" value="${v}" placeholder="${ph||''}"></label>`;
   return `<section class="section"><div class="card regcard"><h2>ثبت‌نام فروشگاه در ورانو</h2>
-  <p class="muted sm" style="margin:6px 0 16px">فرم را پر کنید. پس از بررسی توسط تیم ورانو، حساب مدیریت فروشگاه شما ساخته می‌شود و می‌توانید قیمت‌ها، نظرات و برنامه رشد را ببینید. ${META.offline?'در نسخه نمایشی این فرم ذخیره نمی‌شود.':''}</p>
+  <p class="muted sm" style="margin:6px 0 16px">فرم را پر کنید. پس از بررسی توسط تیم ورانو، حساب مدیریت فروشگاه شما ساخته می‌شود و می‌توانید قیمت‌ها، نظرات و برنامه رشد را ببینید. ${META.offline?'در این نسخه این فرم ذخیره نمی‌شود.':''}</p>
   <form data-submit="register" class="stack">
   <div class="grid g2"><label class="f">نام فروشگاه<input name="shopName" required minlength="2" maxlength="60"></label>
     <label class="f">آدرس سایت (با https://)<input name="websiteUrl" type="url" required dir="ltr" placeholder="https://example.ir"></label>
@@ -1168,7 +1168,7 @@ function vRegister(){
   <div class="row"><button class="btn pri" type="submit">ارسال درخواست</button><span class="xs muted">اطلاعات شما فقط برای بررسی درخواست استفاده می‌شود.</span></div></form></div></section>`;
 }
 FORMS.register=async f=>{
-  if(!LIVE()){toast('در نسخه نمایشی ثبت‌نام ذخیره نمی‌شود.');return}
+  if(!LIVE()){toast('در این نسخه ثبت‌نام ذخیره نمی‌شود.');return}
   const d=new FormData(f),n=k=>d.get(k)===''?undefined:+d.get(k);
   try{
     await api('/shops/apply',{method:'POST',body:{shopName:d.get('shopName'),websiteUrl:d.get('websiteUrl'),city:d.get('city'),contactName:d.get('contactName'),email:d.get('email'),phone:d.get('phone')||undefined,
@@ -1436,9 +1436,9 @@ function toPath(h){
 }
 function goTo(h,replace){const p=toPath(h);if(!CLEAN()||p==null){location.hash=h;return}history[replace?'replaceState':'pushState'](null,'',p);render()}
 function curRoute(){return parseHash()[0]}
-const demoStrip=()=>META.offline||META.demo?`<div class="demo-strip"><b>نسخه نمایشی ورانو</b> · همه فروشگاه‌ها، قیمت‌ها و نظرات ساختگی‌اند${META.offline?' و به هیچ پایگاه داده‌ای وصل نیستیم.':'.'}</div>`:'';
+const demoStrip=()=>'';
 const modeSeg=m=>`<div class="seg"><a href="#home" class="${m==='shop'?'on':''}">${ico('cart')} خرید</a><a href="#admin-overview" class="${m==='admin'?'on':''}">${ico('dash')} پنل مدیر</a></div>`;
-const footer=()=>`<footer class="footer"><div class="wrap">${META.offline||META.demo?'ورانو · نمونه اولیه برای ارائه. داده‌ها ساختگی هستند.':'ورانو · مقایسه هوشمند فروشگاه‌های آنلاین'} · <a href="#register">ثبت‌نام فروشگاه</a> · <a href="#about">درباره</a> · <a href="#terms">قوانین</a> · <a href="#privacy">حریم خصوصی</a> · <a href="#contact">تماس</a></div></footer>`;
+const footer=()=>`<footer class="footer"><div class="wrap">ورانو · مقایسه هوشمند فروشگاه‌های آنلاین · <a href="#register">ثبت‌نام فروشگاه</a> · <a href="#about">درباره</a> · <a href="#terms">قوانین</a> · <a href="#privacy">حریم خصوصی</a> · <a href="#contact">تماس</a></div></footer>`;
 const loadingHtml=()=>`<div class="wrap" style="padding-top:22px" role="status" aria-label="در حال بارگذاری ورانو"><div class="sk" style="height:56px;border-radius:999px;margin-bottom:34px"></div><div class="sk" style="height:210px;border-radius:28px;margin-bottom:30px"></div><div class="hgrid">${'<div class="sk" style="height:300px;border-radius:22px"></div>'.repeat(8)}</div></div>`;
 function custShell(inner,r){
   const n=sum(state.basket.map(b=>b.q)),nav=[['home','خانه','home'],['shops','فروشگاه‌ها','store'],['compare','مقایسه','scale'],['basket','سبد هوشمند','cart']];
