@@ -1,308 +1,14 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>ورانو</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800&display=swap">
-<style>
-/* Layout concept: RTL Persian marketplace-compare shell. Shopper side = airy content pages; admin side = dense dashboard with sidebar. */
-:root{
-  --bg:#F1F4F1; --surface:#FFFFFF; --surface-2:#E8EDE9; --line:#D6DDD7; --line-strong:#BCC8C0;
-  --fg:#12201D; --muted:#566762; --faint:#7C8C87;
-  --brand:#0A6B5E; --brand-strong:#064B42; --brand-soft:#D5EDE7; --on-brand:#FFFFFF;
-  --accent:#E3A000; --accent-soft:#FAEFCD; --on-accent:#2B1D00;
-  --good:#1B8A4B; --good-soft:#DDF3E5; --warn:#B36A00; --warn-soft:#FBEBD0; --bad:#C23B3B; --bad-soft:#F8DEDE; --info:#2A62C9; --info-soft:#DFE8F8;
-  --c1:#0A6B5E; --c2:#E3A000; --c3:#5B4BC4;
-  --tl:40%; --shadow:0 1px 2px rgba(18,32,29,.06),0 10px 24px -12px rgba(18,32,29,.18);
-  --font-ui:'Vazirmatn',Tahoma,system-ui,sans-serif; --font-display:'Lalezar','Vazirmatn',Tahoma,sans-serif;
-  --r:14px; --r-sm:9px;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0B1311; --surface:#121D1A; --surface-2:#1A2824; --line:#25362F; --line-strong:#35493F;
-  --fg:#E6EEEB; --muted:#9AAFA8; --faint:#76897F;
-  --brand:#3DC4AC; --brand-strong:#7EDCCB; --brand-soft:#12342E; --on-brand:#06241F;
-  --accent:#F2B724; --accent-soft:#3A2F10; --on-accent:#2B1D00;
-  --good:#4BC77F; --good-soft:#12301F; --warn:#F0A63A; --warn-soft:#38290E; --bad:#F07A7A; --bad-soft:#3B1717; --info:#7AA5F5; --info-soft:#14264A;
-  --c1:#3DC4AC; --c2:#F2B724; --c3:#9C8FF5; --tl:68%; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -12px rgba(0,0,0,.6); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0B1311; --surface:#121D1A; --surface-2:#1A2824; --line:#25362F; --line-strong:#35493F;
-  --fg:#E6EEEB; --muted:#9AAFA8; --faint:#76897F;
-  --brand:#3DC4AC; --brand-strong:#7EDCCB; --brand-soft:#12342E; --on-brand:#06241F;
-  --accent:#F2B724; --accent-soft:#3A2F10; --on-accent:#2B1D00;
-  --good:#4BC77F; --good-soft:#12301F; --warn:#F0A63A; --warn-soft:#38290E; --bad:#F07A7A; --bad-soft:#3B1717; --info:#7AA5F5; --info-soft:#14264A;
-  --c1:#3DC4AC; --c2:#F2B724; --c3:#9C8FF5; --tl:68%; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 24px -12px rgba(0,0,0,.6); color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:15px;line-height:1.75;direction:rtl;
-  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1220px;margin-inline:auto}
-.ltr{direction:ltr;unicode-bidi:isolate}
-.num{font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)} .faint{color:var(--faint)}
-.sm{font-size:13px} .xs{font-size:12px}
-h1,h2,h3,h4{margin:0;line-height:1.4;text-wrap:balance}
-h2{font-size:21px;font-weight:800} h3{font-size:16.5px;font-weight:700} h4{font-size:14.5px;font-weight:700}
-svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
-
-/* ---------- header ---------- */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));
-  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-.top-in{max-width:1220px;margin-inline:auto;display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-size:28px;line-height:1;color:var(--brand-strong)}
-.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:var(--on-brand)}
-.logo small{font-family:var(--font-ui);font-size:11px;color:var(--muted);display:block;margin-top:2px}
-.hsearch{flex:1 1 280px;min-width:0;position:relative}
-.hsearch input[type=search]{width:100%;height:44px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);padding-inline:44px 14px}
-.hsearch svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center;position:relative}
-.nav a:hover{background:var(--surface-2);color:var(--fg)}
-.nav a.on{background:var(--brand-soft);color:var(--brand-strong)}
-.nav .cnt{background:var(--accent);color:var(--on-accent);border-radius:99px;font-size:11px;min-width:19px;height:19px;display:grid;place-items:center;font-weight:800;padding-inline:5px}
-.seg{display:inline-flex;background:var(--surface-2);border-radius:12px;padding:3px;gap:2px}
-.seg a,.seg button{border:0;background:none;padding:6px 13px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
-.seg .on{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
-.iconbtn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted)}
-.iconbtn:hover{color:var(--fg);border-color:var(--line-strong)}
-.demo-strip{background:var(--accent-soft);color:var(--fg);font-size:12.5px;text-align:center;padding:5px 12px;border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
-.demo-strip b{color:var(--warn)}
-
-main{padding-block:26px 70px;min-height:70vh}
-.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.crumbs{font-size:13px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.crumbs a:hover{color:var(--brand)}
-
-/* ---------- primitives ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;padding-inline:18px;border-radius:11px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:14px;white-space:nowrap;transition:.15s}
-.btn:hover{border-color:var(--brand);color:var(--brand-strong)}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
-.btn.pri:hover{background:var(--brand-strong);color:var(--on-brand)}
-.btn.sm{height:34px;padding-inline:12px;font-size:13px;border-radius:9px}
-.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
-.btn.ghost:hover{background:var(--surface-2);color:var(--fg)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:13px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);font-size:13px;font-weight:600;color:var(--muted);transition:.15s}
-.chip:hover{color:var(--fg);border-color:var(--brand)}
-.chip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
-.card.flat{box-shadow:none}
-.card.tight{padding:14px}
-.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.card-h h3{display:flex;gap:8px;align-items:center}
-.card-h h3 svg{color:var(--brand)}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g-main{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
-.g-side{grid-template-columns:minmax(0,1fr) 320px}
-@media (max-width:1020px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main,.g-side{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.grow{flex:1;min-width:0}
-.stack{display:grid;gap:12px}
-.sep{height:1px;background:var(--line);margin-block:14px;border:0}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted);white-space:nowrap;line-height:1.9}
-.pill.good{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.info{background:var(--info-soft);color:var(--info)} .pill.brand{background:var(--brand-soft);color:var(--brand-strong)} .pill.acc{background:var(--accent-soft);color:var(--warn)}
-.delta{font-size:12px;font-weight:700;display:inline-flex;gap:3px;align-items:center}
-.delta.up{color:var(--good)} .delta.down{color:var(--bad)} .delta.flat{color:var(--muted)}
-.stars{position:relative;display:inline-block;letter-spacing:2px;font-size:15px;line-height:1;color:var(--line-strong);font-family:system-ui,sans-serif}
-.stars::before{content:'★★★★★'}
-.stars i{position:absolute;inset:0 0 0 auto;width:var(--p);overflow:hidden;color:var(--accent);font-style:normal;white-space:nowrap}
-.stars i::before{content:'★★★★★'}
-.bar{height:8px;border-radius:99px;background:var(--surface-2);position:relative;overflow:hidden}
-.bar>i{position:absolute;inset:0 0 0 auto;width:var(--v);border-radius:99px;background:var(--brand)}
-.bar.good>i{background:var(--good)} .bar.warn>i{background:var(--warn)} .bar.bad>i{background:var(--bad)} .bar.acc>i{background:var(--accent)}
-.bar.thick{height:12px}
-.mkbar{position:relative}
-.mkbar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg);inset-inline-end:var(--m);border-radius:2px;opacity:.7}
-input[type=text],input[type=search],input[type=number],select,textarea{width:100%;height:42px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);padding-inline:12px}
-textarea{height:auto;padding-block:10px;resize:vertical;line-height:1.8}
-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:16px 18px,21px 18px;background-size:5px 5px;background-repeat:no-repeat;padding-inline-start:36px}
-input[type=range]{width:100%;accent-color:var(--brand);height:24px}
-label.f{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
-.check{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
-.check input{width:18px;height:18px;accent-color:var(--brand)}
-.empty{padding:40px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line-strong);border-radius:var(--r)}
-.toast{position:fixed;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:50}
-.toast div{background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow);max-width:min(92vw,460px);animation:rise .25s ease}
-@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
-
-/* ---------- product art ---------- */
-.tile{--h:170;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;
-  background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,hsl(var(--h) 60% 55%) 22%,var(--surface)),color-mix(in srgb,hsl(var(--h) 55% 45%) 14%,var(--surface-2)));color:hsl(var(--h) 52% var(--tl))}
-.tile svg{width:46%;height:46%;stroke-width:1.4}
-.avatar{--h:170;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-family:var(--font-display);font-size:26px;flex:none;
-  background:color-mix(in srgb,hsl(var(--h) 60% 50%) 18%,var(--surface));color:hsl(var(--h) 55% var(--tl));border:1px solid color-mix(in srgb,hsl(var(--h) 55% 50%) 35%,var(--line))}
-.avatar.sm{width:34px;height:34px;border-radius:10px;font-size:17px}
-.avatar.lg{width:78px;height:78px;border-radius:22px;font-size:38px}
-
-/* ---------- home ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center;padding-block:14px 30px}
-@media (max-width:900px){.hero{grid-template-columns:1fr}}
-.hero h1{font-family:var(--font-display);font-size:clamp(34px,5.2vw,56px);line-height:1.25;font-weight:400;color:var(--brand-strong)}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent-soft) 62%);padding-inline:4px}
-.hero p{color:var(--muted);font-size:16.5px;max-width:52ch;margin:14px 0 20px}
-.bigsearch{display:flex;gap:8px;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:7px;box-shadow:var(--shadow)}
-.bigsearch input{border:0;height:46px;background:none;font-size:16px;flex:1;min-width:0}
-.bigsearch input:focus{outline:none}
-.bigsearch .btn{height:46px}
-.hero-card{padding:18px}
-.mini-offer{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line)}
-.mini-offer.best{border-color:var(--brand);background:var(--brand-soft)}
-.section{margin-top:40px}
-.section>.spread{margin-bottom:14px}
-.pcard{display:grid;gap:10px;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);transition:.18s;box-shadow:var(--shadow)}
-.pcard:hover{transform:translateY(-3px);border-color:var(--brand)}
-.pcard h4{font-size:14.5px;font-weight:700;min-height:3.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.65}
-.price{font-weight:800;font-size:17px}
-.price small{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:4px}
-.scard{display:grid;gap:12px;padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:.18s}
-.scard:hover{border-color:var(--brand);transform:translateY(-3px)}
-.ring{position:relative;display:grid;place-items:center;flex:none}
-.ring b{position:absolute;font-size:var(--fs,20px);font-weight:800}
-.ring svg{display:block}
-.prefs .row{gap:14px}
-.slider{display:grid;grid-template-columns:96px 1fr 38px;gap:10px;align-items:center;font-size:13.5px}
-.slider output{text-align:end;font-weight:700;color:var(--brand-strong)}
-.feat{display:grid;gap:8px;padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
-.feat .ico{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-strong);display:grid;place-items:center}
-
-/* ---------- search ---------- */
-.filters{position:sticky;top:calc(var(--hh,130px) + 10px);display:grid;gap:16px;align-self:start}
-.g-filter{grid-template-columns:270px minmax(0,1fr);align-items:start}
-@media (max-width:900px){.g-filter{grid-template-columns:1fr}.filters{position:static}}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
-.tabs a,.tabs button{padding:10px 16px;border:0;background:none;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
-.tabs .on{color:var(--brand-strong);border-bottom-color:var(--brand)}
-
-/* ---------- product / offers ---------- */
-.offer{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 110px auto;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.offer.top1{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-.offer .acts{display:grid;gap:6px}
-@media (max-width:900px){.offer{grid-template-columns:1fr 1fr}.offer .acts{grid-column:1/-1;grid-template-columns:1fr 1fr}.offer>:first-child{grid-column:1/-1}}
-.kv{display:grid;gap:2px}
-.kv span{font-size:12px;color:var(--muted)}
-.kv b{font-weight:700}
-.review{display:grid;gap:8px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.review.flag{background:repeating-linear-gradient(-45deg,var(--surface),var(--surface) 10px,var(--warn-soft) 10px,var(--warn-soft) 11px)}
-.review .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
-.reply{background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:13.5px;border-inline-start:3px solid var(--brand)}
-.tag{font-size:12px;font-weight:600;padding:1px 9px;border-radius:7px;background:var(--surface-2);color:var(--muted)}
-.tag.p{background:var(--good-soft);color:var(--good)} .tag.n{background:var(--bad-soft);color:var(--bad)}
-.chartbox{width:100%;min-height:40px}
-.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{font-family:var(--font-ui);fill:var(--muted);font-size:11.5px}
-.rtable{width:100%;border-collapse:collapse;font-size:14px}
-.rtable th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.rtable td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
-.rtable tr:last-child td{border-bottom:0}
-.scroll-x{overflow-x:auto}
-
-/* ---------- basket ---------- */
-.bitem{display:grid;grid-template-columns:64px 1fr auto auto;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-@media (max-width:620px){.bitem{grid-template-columns:56px 1fr}.bitem>:nth-child(n+3){grid-column:2}}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
-.qty button{width:34px;height:34px;border:0;background:var(--surface-2);display:grid;place-items:center}
-.qty span{min-width:34px;text-align:center;font-weight:700}
-.plan-opt{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--surface);display:grid;gap:12px}
-.plan-opt.best{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-
-/* ---------- admin ---------- */
-.admin{display:grid;grid-template-columns:248px minmax(0,1fr);gap:24px;align-items:start}
-@media (max-width:980px){.admin{grid-template-columns:1fr;gap:14px}}
-.side{position:sticky;top:calc(var(--hh,70px) + 14px);display:grid;gap:14px}
-@media (max-width:980px){.side{position:static}}
-.side nav{display:grid;gap:3px}
-@media (max-width:980px){.side nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.side nav a{flex:none}}
-.side nav a{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:11px;font-weight:600;color:var(--muted)}
-.side nav a:hover{background:var(--surface-2);color:var(--fg)}
-.side nav a.on{background:var(--brand);color:var(--on-brand)}
-.side nav a .cnt{margin-inline-start:auto;font-size:11px;font-weight:800;background:var(--bad);color:#fff;border-radius:99px;padding:0 7px;line-height:19px}
-.banner{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-radius:14px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);margin-bottom:18px}
-.banner svg{color:var(--warn);width:24px;height:24px;margin-top:3px}
-.banner b{color:var(--warn)}
-.kpi{display:grid;gap:6px;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.kpi .v{font-size:27px;font-weight:800;line-height:1.2}
-.kpi .l{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
-.kpi svg.spark{width:100%;height:30px}
-.alert{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);align-items:center;background:var(--surface)}
-.alert .dot{width:36px;height:36px;border-radius:11px;display:grid;place-items:center}
-.alert.bad .dot{background:var(--bad-soft);color:var(--bad)} .alert.warn .dot{background:var(--warn-soft);color:var(--warn)} .alert.good .dot{background:var(--good-soft);color:var(--good)} .alert.info .dot{background:var(--info-soft);color:var(--info)}
-.heat{display:grid;grid-template-columns:54px repeat(12,minmax(0,1fr));gap:3px;font-size:11px}
-.heat .c{aspect-ratio:1.5;border-radius:5px;background:color-mix(in srgb,var(--brand) calc(var(--a)*100%),var(--surface-2))}
-.heat .l{display:flex;align-items:center;color:var(--muted)}
-.hm{display:grid;gap:4px;font-size:12.5px}
-.hm .r{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(6,minmax(44px,1fr));gap:4px;align-items:center}
-.hm .c{height:34px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:12px;background:color-mix(in srgb,var(--cc) calc(var(--a)*70% + 8%),var(--surface))}
-.funnel{display:grid;gap:8px}
-.funnel .st{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13.5px}
-.funnel .bar{height:26px;border-radius:8px}
-.funnel .bar>i{border-radius:8px}
-.plan{display:grid;gap:12px;padding:18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--pc,var(--brand))}
-.plan.done{opacity:.6}
-.plan .steps{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none}
-.impact{display:flex;gap:3px}
-.impact i{width:18px;height:8px;border-radius:3px;background:var(--surface-2)}
-.impact i.on{background:var(--good)}
-.thinking{display:grid;gap:10px;padding:26px;text-align:center;justify-items:center}
-.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--brand-soft);border-top-color:var(--brand);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
-@media (max-width:760px){.arch{grid-template-columns:1fr 1fr}}
-.arch>div{border:1px dashed var(--line-strong);border-radius:12px;padding:12px;font-size:13px;background:var(--surface)}
-.arch>div.live{border:1px solid var(--brand);background:var(--brand-soft)}
-.arch>div.off{opacity:.75}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.phead{display:grid;grid-template-columns:210px minmax(0,1fr);gap:26px;align-items:start}
-@media (max-width:700px){.phead{grid-template-columns:1fr}.phead .tile{max-width:200px}}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.cmp td:first-child,.cmp th:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1}
-.cmp td.best{background:var(--good-soft);font-weight:800}
-.cmp td{text-align:center}.cmp th{text-align:center}
-.cmp td:first-child{text-align:start;color:var(--muted);font-weight:600;white-space:nowrap}
-.shead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
-@media (max-width:720px){.shead{grid-template-columns:auto minmax(0,1fr)}.shead>:last-child{grid-column:1/-1}}
-.dimrow{display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px}
-.big{font-size:44px;font-weight:800;line-height:1.1}
-.dist{display:grid;grid-template-columns:22px 1fr 34px;gap:8px;align-items:center;font-size:13px}
-.compose{display:grid;gap:8px;margin-top:6px}
-.quote{border-inline-start:3px solid var(--line-strong);padding-inline-start:12px;font-size:13.5px;color:var(--muted)}
-.footer{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:13px}
-.legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
-.chartbox svg{direction:ltr}
-.tbl-card{padding:0;overflow:hidden}
-.tbl-card .rtable th,.tbl-card .rtable td{padding-inline:16px}
-.hide-sm{display:initial}
-@media (max-width:700px){.hide-sm{display:none}}
-</style><div id="app"></div><script>
 'use strict';
-/* =====================================================================
-   VARANO DEMO DATA — everything below is fake and generated in the browser.
-   No database, no network. A seeded RNG makes every load identical.
-   ===================================================================== */
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const rnd=mulberry32(1405);
-const rr=(a,b)=>a+rnd()*(b-a);
-const pick=a=>a[Math.floor(rnd()*a.length)];
+/* =====================  DATA CORE (shared by demo + live)  =====================
+   Containers are filled by initData(raw). `raw` comes from /api/bootstrap (live)
+   or from generateRaw() (offline demo). All statistics are derived here. */
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const sum=a=>a.reduce((s,x)=>s+x,0);
 const mean=a=>a.length?sum(a)/a.length:0;
 const DAY=864e5;
-function wpick(w){const t=sum(Object.values(w));let r=rnd()*t;for(const k in w){r-=w[k];if(r<=0)return k}return Object.keys(w)[0]}
+let META={demo:true,offline:true,siteName:'ورانو'};
 
-const CATS=[
-  {id:'digital',name:'دیجیتال',icon:'phone'},
-  {id:'home',name:'خانه و آشپزخانه',icon:'coffee'},
-  {id:'fashion',name:'مد و پوشاک',icon:'shirt'},
-  {id:'sport',name:'ورزش و سفر',icon:'backpack'}
-];
+const CATS=[];
 const TOPICS={
   quality:{n:'کیفیت کالا',s:'کیفیت',ico:'shield'},
   delivery:{n:'سرعت ارسال',s:'ارسال',ico:'truck'},
@@ -312,123 +18,8 @@ const TOPICS={
   price:{n:'منصفانه‌بودن قیمت',s:'قیمت',ico:'tag'}
 };
 const TK=Object.keys(TOPICS);
+const SHOPS=[],SHOP={},PRODUCTS=[],PROD={},REVIEWS=[],REV_SHOP={},REV_PROD={},ST={},MKT={},MKT_SAT={};
 
-/* ---------- fictional shops ---------- */
-const SHOPS=[
- {id:'s1',name:'تک‌نیو',tag:'لوازم دیجیتال و گجت',city:'تهران',since:1396,hue:172,size:1.0,
-  dims:{quality:4.6,delivery:4.0,packaging:3.7,support:4.3,returns:4.4,price:4.4},ship:{cost:90000,free:3000000,days:2},policy:{ret:14,war:'گارانتی ۱۸ ماهه'},verified:.94,resp:.78,replyH:6},
- {id:'s2',name:'آوای دیجیتال',tag:'ارزان‌ترین گجت‌ها',city:'اصفهان',since:1398,hue:210,size:.8,
-  dims:{quality:4.1,delivery:4.3,packaging:4.0,support:3.4,returns:3.6,price:4.7},ship:{cost:80000,free:5000000,days:2},policy:{ret:7,war:'گارانتی ۱۲ ماهه'},verified:.85,resp:.55,replyH:18},
- {id:'s3',name:'خانه‌آرا',tag:'لوازم خانه و آشپزخانه',city:'شیراز',since:1394,hue:28,size:.55,
-  dims:{quality:4.5,delivery:3.8,packaging:4.6,support:4.5,returns:4.2,price:3.9},ship:{cost:110000,free:4000000,days:3},policy:{ret:14,war:'گارانتی ۲۴ ماهه'},verified:.96,resp:.91,replyH:3},
- {id:'s4',name:'مهرکالا',tag:'فروشگاه عمومی، ارسال همان‌روز',city:'تهران',since:1392,hue:348,size:1.5,
-  dims:{quality:4.0,delivery:4.5,packaging:4.1,support:3.9,returns:4.0,price:4.1},ship:{cost:70000,free:2500000,days:1},policy:{ret:7,war:'گارانتی ۱۲ ماهه'},verified:.90,resp:.70,replyH:9},
- {id:'s5',name:'رنگین‌تن',tag:'مد و پوشاک',city:'تبریز',since:1397,hue:292,size:.6,
-  dims:{quality:4.2,delivery:3.7,packaging:4.4,support:4.0,returns:4.7,price:4.0},ship:{cost:60000,free:2000000,days:3},policy:{ret:30,war:'ضمانت تعویض ۳۰ روزه'},verified:.92,resp:.85,replyH:4},
- {id:'s6',name:'ورزش پلاس',tag:'ورزش، کوه و سفر',city:'مشهد',since:1399,hue:140,size:.45,
-  dims:{quality:4.4,delivery:4.1,packaging:4.2,support:4.6,returns:4.1,price:3.8},ship:{cost:85000,free:3500000,days:2},policy:{ret:14,war:'گارانتی ۱۲ ماهه'},verified:.95,resp:.93,replyH:2},
- {id:'s7',name:'نیلی استور',tag:'همه‌چیز با قیمت پایین',city:'کرج',since:1400,hue:225,size:.7,
-  dims:{quality:3.6,delivery:3.4,packaging:3.5,support:3.1,returns:3.2,price:4.3},ship:{cost:50000,free:3000000,days:4},policy:{ret:3,war:'بدون گارانتی معتبر'},verified:.72,resp:.40,replyH:30}
-];
-const SHOP={};SHOPS.forEach(s=>SHOP[s.id]=s);
-
-/* ---------- fictional products ---------- */
-const PRODUCTS=[
- {id:'p1',name:'گوشی هوشمند نووا P50 با حافظه ۲۵۶ گیگابایت',short:'نووا P50',brand:'نووا',cat:'digital',base:21900000,h:200,icon:'phone',specs:['۶٫۷ اینچ AMOLED','باتری ۵۰۰۰ mAh','دوربین ۵۰ مگاپیکسل'],shops:['s1','s2','s4']},
- {id:'p2',name:'گوشی هوشمند اورا لایت ۱۲۸ گیگابایت',short:'اورا لایت',brand:'اورا',cat:'digital',base:11400000,h:185,icon:'phone',specs:['۶٫۵ اینچ IPS','رم ۶ گیگ','شارژ سریع ۳۳ وات'],shops:['s1','s2','s4']},
- {id:'p3',name:'هدفون بی‌سیم اورا بادز با حذف نویز',short:'اورا بادز',brand:'اورا',cat:'digital',base:3850000,h:260,icon:'headphones',specs:['حذف نویز فعال','۳۰ ساعت شارژدهی','بلوتوث ۵٫۳'],shops:['s1','s2','s4']},
- {id:'p4',name:'اسپیکر قابل‌حمل ساندلی ضدآب',short:'ساندلی',brand:'ساندلی',cat:'digital',base:2150000,h:15,icon:'speaker',specs:['ضدآب IPX7','۱۲ ساعت پخش','اتصال دوگانه'],shops:['s1','s2','s4']},
- {id:'p5',name:'لپ‌تاپ اسکای‌بوک ۱۴ اینچ، رم ۱۶ گیگ',short:'اسکای‌بوک ۱۴',brand:'اسکای‌بوک',cat:'digital',base:48500000,h:220,icon:'laptop',specs:['۱۴ اینچ FHD','SSD ۵۱۲ گیگ','وزن ۱٫۳ کیلو'],shops:['s1','s2','s4']},
- {id:'p6',name:'ساعت هوشمند فیت‌لاین ۳',short:'فیت‌لاین ۳',brand:'فیت‌لاین',cat:'digital',base:5900000,h:160,icon:'watch',specs:['GPS داخلی','ضدآب ۵ اتمسفر','۱۴ روز باتری'],shops:['s1','s2','s4','s6']},
- {id:'p7',name:'قهوه‌ساز اسپرسو کافه‌پرو با آسیاب داخلی',short:'کافه‌پرو',brand:'کافه‌پرو',cat:'home',base:14200000,h:30,icon:'coffee',specs:['فشار ۱۵ بار','آسیاب سرامیکی','بخارساز شیر'],shops:['s3','s4','s7']},
- {id:'p8',name:'سرخ‌کن بدون روغن کریسپی ۵ لیتری',short:'کریسپی ۵ لیتری',brand:'کریسپی',cat:'home',base:6300000,h:12,icon:'fryer',specs:['۵ لیتر','۸ برنامه آماده','تایمر دیجیتال'],shops:['s3','s4','s7']},
- {id:'p9',name:'جاروبرقی رباتیک کلین‌مو با نقشه‌برداری',short:'کلین‌مو',brand:'کلین‌مو',cat:'home',base:17800000,h:190,icon:'vacuum',specs:['نقشه‌برداری لیزری','مکش ۴۰۰۰ پاسکال','اپلیکیشن موبایل'],shops:['s1','s3','s4','s7']},
- {id:'p10',name:'ست قابلمه گرانیتی ۸ پارچه',short:'ست قابلمه گرانیتی',brand:'گرانیکا',cat:'home',base:7450000,h:350,icon:'pot',specs:['پوشش گرانیتی','مناسب القایی','۸ پارچه'],shops:['s3','s4','s7']},
- {id:'p11',name:'کفش دویدن رن‌فلکس مدل ایر',short:'رن‌فلکس ایر',brand:'رن‌فلکس',cat:'fashion',base:4200000,h:15,icon:'shoe',specs:['زیره فوم سبک','توری تنفس‌پذیر','وزن ۲۴۰ گرم'],shops:['s4','s5','s6','s7']},
- {id:'p12',name:'پیراهن مردانه کتان ساده',short:'پیراهن کتان',brand:'رنگین‌تن',cat:'fashion',base:1350000,h:40,icon:'shirt',specs:['کتان ۱۰۰٪','رگولار فیت','۵ رنگ'],shops:['s4','s5','s7']},
- {id:'p13',name:'کیف دوشی چرم مصنوعی مدل سفر',short:'کیف دوشی',brand:'رنگین‌تن',cat:'fashion',base:1900000,h:325,icon:'bag',specs:['ضدخش','زیپ مخفی','بند قابل تنظیم'],shops:['s4','s5','s7']},
- {id:'p14',name:'کوله‌پشتی کوهنوردی ۴۰ لیتری',short:'کوله ۴۰ لیتری',brand:'آلپینو',cat:'sport',base:3300000,h:100,icon:'backpack',specs:['۴۰ لیتر','کاور بارانی','پشت تهویه‌دار'],shops:['s4','s5','s6','s7']},
- {id:'p15',name:'تشک یوگا ضدلغزش ۸ میلی‌متر',short:'تشک یوگا',brand:'زِن‌فیت',cat:'sport',base:980000,h:150,icon:'mat',specs:['ضخامت ۸ میلی‌متر','ضدلغزش','همراه کیف حمل'],shops:['s4','s6','s7']}
-];
-const PROD={};PRODUCTS.forEach(p=>PROD[p.id]=p);
-
-/* ---------- offers + price history ---------- */
-PRODUCTS.forEach((p,pi)=>{
-  p.offers=p.shops.map(sid=>{
-    const s=SHOP[sid];
-    const price=Math.round(p.base*{s1:.98,s2:.93,s3:1.03,s4:.99,s5:1.0,s6:1.04,s7:.92}[sid]*rr(.96,1.06)/10000)*10000;
-    const ship=price>=s.ship.free?0:s.ship.cost;
-    const days=clamp(s.ship.days+(rnd()<.3?1:0)-(rnd()<.25?1:0),1,7);
-    return {shop:sid,price,ship,total:price+ship,days,stock:rnd()<.18?'تنها '+(1+Math.floor(rnd()*4))+' عدد':'موجود',war:s.policy.war,ret:s.policy.ret};
-  });
-  p.minTotal=Math.min(...p.offers.map(o=>o.total));
-  p.maxTotal=Math.max(...p.offers.map(o=>o.total));
-  const mode=['low','avg','high'][pi%3],ph=rr(0,6),raw=[];
-  for(let i=0;i<30;i++){let f=1+.045*Math.sin(i/4.2+ph)+rr(-.014,.014);const t=Math.max(0,(i-24)/5);if(mode==='low')f*=1+.065*(1-t)-.0;else if(mode==='high')f*=1-.05*(1-t);raw.push(f)}
-  if(mode==='low'){for(let i=0;i<30;i++)raw[i]=raw[i]*(i>=25?.93:1.0)}
-  p.hist=raw.map(f=>Math.round(p.minTotal*f/raw[29]/10000)*10000);p.hist[29]=p.minTotal;
-});
-
-/* ---------- reviews ---------- */
-const TEXT={
- quality:{p:['{p} دقیقاً مطابق توضیحات بود و کیفیتش عالیه.','کیفیت ساخت {p} از انتظارم بهتر بود.','اصالت کالا رو چک کردم، کاملاً اورجینال بود.','بعد از چند هفته استفاده هیچ مشکلی نداشتم، راضیم.'],
-  n:['{p} با عکس‌ها فرق داشت و کیفیتش پایین‌تر از انتظار بود.','بعد از یک هفته یه ایراد فنی پیدا کرد.','مطمئن نیستم اصل باشه، پلمب مشکوک بود.','کیفیت ساخت قابل‌قبول نبود.']},
- delivery:{p:['ارسال خیلی سریع بود، فردای سفارش رسید.','زمان تحویل دقیقاً مطابق قول فروشگاه بود.','پیک مودب بود و بسته سروقت رسید.','سفارش رو همون روز تحویل پست دادن.'],
-  n:['سه روز بیشتر از زمان اعلام‌شده طول کشید تا برسه.','بسته چند روز تو انبار موند و کسی جواب نمی‌داد.','تاریخ تحویل دو بار عوض شد.','ارسال خیلی دیر انجام شد و پیگیری سخت بود.']},
- packaging:{p:['بسته‌بندی محکم و تمیز بود.','همه چیز داخل فوم و کارتن امن رسید.','بسته‌بندی هدیه‌ای عالی داشت.'],
-  n:['کارتن له‌شده رسید و بسته‌بندی ضعیف بود.','بسته‌بندی ساده بود و ترسیدم آسیب ببینه.','داخل بسته هیچ محافظی نبود.']},
- support:{p:['پشتیبانی سریع و محترمانه جواب داد.','برای مشکلم توی چند دقیقه راهنمایی شدم.','مشاور فروش خیلی توی انتخاب کمک کرد.'],
-  n:['پشتیبانی دیر جواب می‌داد و مشکل حل‌نشده موند.','چندبار تماس گرفتم و کسی پاسخگو نبود.','برخورد پشتیبان بی‌حوصله بود.']},
- returns:{p:['مرجوعی بدون بحث پذیرفتن و پول سریع برگشت.','تعویض کالا خیلی راحت انجام شد.','کارت گارانتی کامل و معتبر بود.'],
-  n:['برای مرجوع کردن کلی معطل شدم.','پول مرجوعی بعد از دو هفته هم برنگشت.','گارانتی ثبت‌نشده بود و پیگیری سخت بود.']},
- price:{p:['قیمتش نسبت به بقیه فروشگاه‌ها واقعاً بهتر بود.','با تخفیف و ارسال رایگان خیلی به‌صرفه شد.','قیمت منصفانه‌ای داشت.'],
-  n:['قیمت نسبت به جاهای دیگه کمی بالاتر بود.','هزینه ارسال غیرمنتظره بود و قیمت نهایی بالا رفت.','قیمت بعد از ثبت سفارش تغییر کرد.']}
-};
-const FAKE=['عالی بود حتماً بخرید','بهترین فروشگاه، پنج ستاره!','خیلی خیلی عالی، ممنون','کیفیت عالی قیمت عالی ارسال عالی'];
-const FNAMES=['علی','مریم','سارا','رضا','نگار','امیر','زهرا','حسین','نرگس','پویا','الهام','کیان','مهسا','بهزاد','آیدا','سامان','ندا','آرش','ترانه','فرهاد','شقایق','مهدی','پرستو','کامران'];
-const LINIT=['م','ک','ر','ص','ح','ن','ف','ب','ش','ج'];
-const QUIRK={'s1:p6:packaging':2.5,'s1:p3:delivery':3.1,'s1:p1:support':3.4,'s3:p9:quality':3.3,'s4:p5:support':3.2,'s6:p11:delivery':3.3};
-const TW={quality:.3,delivery:.25,packaging:.12,support:.12,returns:.09,price:.12};
-const REVIEWS=[];let RID=1;
-SHOPS.forEach(s=>{
-  const N=s.id==='s1'?96:s.id==='s7'?50:54, mine=PRODUCTS.filter(p=>p.shops.includes(s.id));
-  for(let k=0;k<N;k++){
-    const p=pick(mine);
-    let days=Math.floor(Math.pow(rnd(),1.2)*89);
-    const fake=rnd()<(1-s.verified)*.9;
-    const r={id:'r'+(RID++),shop:s.id,prod:p.id,days,author:pick(FNAMES)+' '+pick(LINIT)+'.',flag:false,flagWhy:'',verified:false,helpful:Math.floor(Math.pow(rnd(),3)*14),topics:[],text:'',rating:5,reply:null,replyH:0};
-    if(fake){
-      r.flag=true;r.days=Math.floor(rnd()*7);r.rating=rnd()<.9?5:1;r.text=pick(FAKE);
-      r.flagWhy=pick(['چند نظر بسیار مشابه در یک روز','حساب کاربری تازه‌ساخت و بدون خرید','متن کلی و بدون اشاره به کالا']);
-    }else{
-      const nT=rnd()<.25?1:rnd()<.6?2:3,used=[];
-      while(used.length<nT){const t=wpick(TW);if(!used.includes(t))used.push(t)}
-      let pos=0;const parts=[];
-      used.forEach(t=>{
-        let d=QUIRK[s.id+':'+p.id+':'+t]??s.dims[t];
-        if(s.id==='s1'&&days<30){if(t==='delivery')d=3.0;if(t==='packaging')d=Math.min(d,3.2)}
-        const good=rnd()<clamp((d-1.6)/3.2,.05,.97);
-        r.topics.push({t,pos:good});if(good)pos++;
-        parts.push(pick(TEXT[t][good?'p':'n']).replace('{p}',p.short));
-      });
-      r.text=parts.join(' ');
-      const ratio=pos/nT;
-      r.rating=ratio===1?(rnd()<.78?5:4):ratio===0?(rnd()<.7?1:2):clamp(Math.round(1.2+3.8*ratio+rr(-.45,.45)),2,5);
-      r.verified=rnd()<Math.min(.98,s.verified+.03);
-      const wantReply=rnd()<s.resp*(r.rating<=3?1:.5)&&days>0;
-      if(wantReply){r.reply=r.rating<=3?pick(['از ناراحتی شما متأسفیم. موضوع به واحد مربوطه ارجاع شد و برای جبران با شما تماس می‌گیریم.','ممنون که نظرتان را نوشتید. پیگیری انجام شد و تیم پشتیبانی با شما در تماس خواهد بود.']):pick(['ممنون از اعتماد شما، خوشحالیم که راضی بودید.','سپاس از بازخورد خوبتان. منتظر خرید بعدی شما هستیم.']);r.replyH=Math.max(1,Math.round(s.replyH*rr(.5,1.6)))}
-    }
-    REVIEWS.push(r);
-  }
-});
-REVIEWS.sort((a,b)=>a.days-b.days);
-// make sure the demo shop has a few fresh unanswered negatives
-{let c=0;REVIEWS.filter(r=>r.shop==='s1'&&!r.flag&&r.rating<=3).forEach(r=>{if(c<5){r.reply=null;c++}})}
-const REV_SHOP={},REV_PROD={};
-SHOPS.forEach(s=>REV_SHOP[s.id]=REVIEWS.filter(r=>r.shop===s.id));
-PRODUCTS.forEach(p=>REV_PROD[p.id]=REVIEWS.filter(r=>r.prod===p.id));
-
-/* ---------- statistics ---------- */
 function statsOf(list){
   const L=list.filter(r=>!r.flag),n=L.length,dist=[0,0,0,0,0,0];
   L.forEach(r=>dist[r.rating]++);
@@ -447,14 +38,31 @@ function trend(list,weeks=12){
   }
   const first=out.find(v=>v!=null)??4;return out.map(v=>v??first);
 }
-const ST={};SHOPS.forEach(s=>{
-  const st=statsOf(REV_SHOP[s.id]);ST[s.id]=st;
-  s.st=st;
-  s.dimS={};TK.forEach(t=>{const base=s.dims[t]/5*100,rv=st.topics[t].sat;s.dimS[t]=Math.round(rv==null?base:.6*base+.4*rv*100)});
-});
-PRODUCTS.forEach(p=>{p.st=statsOf(REV_PROD[p.id])});
-const MKT={};TK.forEach(t=>MKT[t]=Math.round(mean(SHOPS.map(s=>s.dimS[t]))));
-const MKT_SAT={};TK.forEach(t=>MKT_SAT[t]=mean(SHOPS.map(s=>ST[s.id].topics[t].sat).filter(v=>v!=null)));
+function attachMetrics(m){
+  SHOPS.forEach(s=>{const x=m&&m[s.id];if(x){s.wk=x.wk;s.heat=x.heat;s.profileViews=Math.round(sum(x.wk.slice(-4).map(w=>w.imp))*.34)}});
+}
+function initData(raw){
+  CATS.length=0;SHOPS.length=0;PRODUCTS.length=0;REVIEWS.length=0;
+  [SHOP,PROD,REV_SHOP,REV_PROD,ST,MKT,MKT_SAT].forEach(o=>{for(const k in o)delete o[k]});
+  raw.categories.forEach(c=>CATS.push(c));
+  raw.shops.forEach(s=>{SHOPS.push(s);SHOP[s.id]=s});
+  raw.products.forEach(p=>{
+    p.offers.forEach(o=>{const s=SHOP[o.shop];o.total=o.price+o.ship;o.war=s.policy.war;o.ret=s.policy.ret});
+    p.shops=p.offers.map(o=>o.shop);
+    p.minTotal=Math.min(...p.offers.map(o=>o.total));p.maxTotal=Math.max(...p.offers.map(o=>o.total));
+    PRODUCTS.push(p);PROD[p.id]=p});
+  [...raw.reviews].sort((a,b)=>a.days-b.days).forEach(r=>REVIEWS.push(r));
+  SHOPS.forEach(s=>REV_SHOP[s.id]=REVIEWS.filter(r=>r.shop===s.id));
+  PRODUCTS.forEach(p=>REV_PROD[p.id]=REVIEWS.filter(r=>r.prod===p.id));
+  SHOPS.forEach(s=>{
+    const st=statsOf(REV_SHOP[s.id]);ST[s.id]=st;s.st=st;s.dimS={};
+    TK.forEach(t=>{const base=s.dims[t]/5*100,rv=st.topics[t].sat;s.dimS[t]=Math.round(rv==null?base:.6*base+.4*rv*100)});
+  });
+  PRODUCTS.forEach(p=>{p.st=statsOf(REV_PROD[p.id])});
+  TK.forEach(t=>MKT[t]=Math.round(mean(SHOPS.map(s=>s.dimS[t]))));
+  TK.forEach(t=>MKT_SAT[t]=mean(SHOPS.map(s=>ST[s.id].topics[t].sat).filter(v=>v!=null)));
+  attachMetrics(raw.metrics);
+}
 
 /* ---------- Varano score ---------- */
 const PRESETS={
@@ -474,28 +82,15 @@ function offerParts(o,p){
 function offerScore(o,p,w){const n=normW(w),x=offerParts(o,p);return Math.round(n.price*x.price+n.speed*x.speed+n.quality*x.quality+n.service*x.service)}
 function bestOffer(p,w){let b=null,bs=-1;p.offers.forEach(o=>{const sc=offerScore(o,p,w);if(sc>bs){bs=sc;b=o}});return {o:b,score:bs}}
 
-/* ---------- synthetic shop analytics (impressions, clicks, orders) ---------- */
-SHOPS.forEach(s=>{
-  const score=shopScore(s,PRESETS.balanced.w),ctr=clamp(.036+(score-60)/900,.03,.075),conv=clamp(.026+(score-60)/2600,.02,.05);
-  const mine=PRODUCTS.filter(p=>p.shops.includes(s.id));
-  s.aov=Math.round(mean(mine.map(p=>p.offers.find(o=>o.shop===s.id).price))*.82/10000)*10000;
-  s.wk=[];
-  for(let w=0;w<12;w++){
-    let g=1+w*.012;if(s.id==='s1'&&w>=8)g*=1-(w-7)*.028;
-    const imp=Math.round(14000*s.size*g*rr(.9,1.1)),clk=Math.round(imp*ctr*rr(.92,1.08)),ord=Math.round(clk*conv*rr(.9,1.1));
-    s.wk.push({imp,clk,ord});
-  }
-  s.heat=[...Array(7)].map((_,d)=>[...Array(12)].map((_,h)=>{const hh=h*2+1;let v=.15+.55*Math.exp(-Math.pow((hh-21)/3.2,2))+.3*Math.exp(-Math.pow((hh-13)/2.5,2));if(d>=5)v*=1.12;return clamp(v*rr(.85,1.1),.05,1)}));
-  s.profileViews=Math.round(sum(s.wk.slice(-4).map(x=>x.imp))*.34);
-});
-
 /* ---------- dates ---------- */
-const NOW=Date.now();
+let NOW=Date.now();
 const dFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long'});
 function dateStr(daysAgo){return dFmt.format(new Date(NOW-daysAgo*DAY))}
 function agoStr(d){return d===0?'امروز':d===1?'دیروز':d<30?fa(d)+' روز پیش':fa(Math.round(d/7))+' هفته پیش'}
+
+;
 /* =====================  UI helpers, icons, charts, shell  ===================== */
-const fa=(n,o)=>Number(n).toLocaleString('fa-IR',o);
+const fa=(n,o)=>Number.isFinite(Number(n))?Number(n).toLocaleString('fa-IR',o):'—';
 const rt=n=>fa(n,{minimumFractionDigits:1,maximumFractionDigits:1});
 const pct=x=>fa(Math.round(x*100))+'٪';
 const money=n=>'<span class="num">'+fa(Math.round(n))+'</span> <small class="muted">تومان</small>';
@@ -566,7 +161,7 @@ const avatar=(s,c='')=>`<div class="avatar ${c}" style="--h:${s.hue}">${s.name[0
 const stars=r=>`<span class="stars" style="--p:${(r/5*100).toFixed(0)}%" role="img" aria-label="${rt(r)} از ۵"><i></i></span>`;
 const scoreTone=v=>v>=80?'good':v>=65?'brand':v>=50?'warn':'bad';
 const scoreColor=v=>v>=80?'var(--good)':v>=65?'var(--brand)':v>=50?'var(--warn)':'var(--bad)';
-const bar=(v,cls='',max=100)=>`<div class="bar ${cls}"><i style="--v:${clamp(v/max*100,0,100).toFixed(1)}%"></i></div>`;
+const bar=(v,cls='',max=100)=>`<div class="bar ${cls}"><i style="--v:${Number.isFinite(v/max)?clamp(v/max*100,0,100).toFixed(1):0}%"></i></div>`;
 const delta=(d,{inv=false,unit='',dec=1}={})=>{if(d==null||!isFinite(d))return '';const up=d>0.0001,dn=d<-0.0001;const good=inv?dn:up,bad=inv?up:dn;return `<span class="delta ${up||dn?(good?'up':bad?'down':'flat'):'flat'}">${up?ico('up'):dn?ico('down'):''}${fa(Math.abs(d),{maximumFractionDigits:dec})}${unit}</span>`};
 const ring=(v,{size=84,sw=9,fs=22,color}={})=>{const r=(size-sw)/2,c=2*Math.PI*r;return `<div class="ring" style="--fs:${fs}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color||scoreColor(v)}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg><b>${fa(v)}</b></div>`};
 
@@ -621,12 +216,14 @@ const state={
   basket:[{id:'p3',q:1},{id:'p6',q:1},{id:'p4',q:1}],alerts:{},compare:['s1','s2','s4'],
   q:'',cat:'all',minRating:0,freeShip:false,maxDays:0,sort:'varano',tab:'products',
   sf:{sent:'all',topic:'all',sus:false},pf:{shop:'all'},
-  adminShop:'s1',tasks:{},replied:{},ai:{busy:false,round:0},rf:{f:'all',topic:'all',q:''},sim:{price:0,days:0,reply:0,free:false,neg:0}
+  adminShop:'s1',user:null,aiPlan:{},mod:null,tasks:{},replied:{},ai:{busy:false,round:0},rf:{f:'all',topic:'all',q:''},sim:{price:0,days:0,reply:0,free:false,neg:0}
 };
 let toastT;
 function toast(msg){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.innerHTML=`<div>${msg}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>{t.innerHTML=''},2800)}
 const ACT={},INP={};
 function setRegion(sel,html){const el=$(sel);if(!el)return;const start=CH.length;el.innerHTML=html;drawCharts(el)}
+
+;
 /* =====================  SHOPPER SIDE  ===================== */
 const VER={};SHOPS.forEach(s=>{const L=REV_SHOP[s.id].filter(r=>!r.flag);VER[s.id]=L.length?L.filter(r=>r.verified).length/L.length:0});
 const catName=id=>CATS.find(c=>c.id===id)?.name||'';
@@ -637,13 +234,13 @@ function reviewCard(r,{shop=true,prod=true}={}){
   const s=SHOP[r.shop],p=PROD[r.prod];
   const tags=r.topics.map(x=>`<span class="tag ${x.pos?'p':'n'}">${TOPICS[x.t].s}: ${x.pos?'خوب':'ضعیف'}</span>`).join('');
   return `<article class="review ${r.flag?'flag':''}">
-    <div class="spread"><div class="row"><b>${r.author}</b>${r.verified?`<span class="pill good">${ico('verified')} خرید تأییدشده</span>`:''}${r.flag?`<span class="pill warn">${ico('flag')} مشکوک؛ از امتیاز حذف شد</span>`:''}</div>
+    <div class="spread"><div class="row"><b>${esc(r.author)}</b>${r.verified?`<span class="pill good">${ico('verified')} خرید تأییدشده</span>`:''}${r.flag?`<span class="pill warn">${ico('flag')} مشکوک؛ از امتیاز حذف شد</span>`:''}</div>
       <div class="row">${stars(r.rating)}<span class="xs muted">${dateStr(r.days)}</span></div></div>
     <div>${esc(r.text)}</div>
     ${tags?`<div class="row" style="gap:6px">${tags}</div>`:''}
-    ${r.flag?`<div class="xs muted">دلیل: ${r.flagWhy}</div>`:''}
+    ${r.flag?`<div class="xs muted">دلیل: ${esc(r.flagWhy)}</div>`:''}
     <div class="meta">${shop?`<a class="row" style="gap:6px" href="#shop-${s.id}">${avatar(s,'sm')}${s.name}</a>`:''}${prod?`<a href="#product-${p.id}" class="muted">${p.short}</a>`:''}<span>${ico('check')} ${fa(r.helpful)} نفر این نظر را مفید دانستند</span></div>
-    ${r.reply?`<div class="reply"><b class="sm">پاسخ ${s.name}</b> <span class="xs muted">· ${fa(r.replyH)} ساعت بعد</span><div>${r.reply}</div></div>`:''}
+    ${r.reply?`<div class="reply"><b class="sm">پاسخ ${s.name}</b> <span class="xs muted">· ${fa(r.replyH)} ساعت بعد</span><div>${esc(r.reply)}</div></div>`:''}
   </article>`;
 }
 
@@ -686,13 +283,13 @@ function miniOffer(o,p,i){
   return `<div class="mini-offer ${i===0?'best':''}">${avatar(s,'sm')}<div><b>${s.name}</b><div class="xs muted">${fa(o.total)} تومان با ارسال · ${fa(o.days)} روز</div></div><span class="pill ${scoreTone(sc)}">${fa(sc)}</span></div>`;
 }
 function heroCardHtml(){
-  const p=PROD.p3,L=p.offers.map(o=>({o,sc:offerScore(o,p,state.w)})).sort((a,b)=>b.sc-a.sc);
-  return `<div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><div style="width:52px">${tile(p)}</div><div class="grow"><div class="xs muted">نمونه‌ی مقایسه زنده</div><b>${p.short}</b></div><a class="btn sm" href="#product-p3">مشاهده</a></div>
+  const p=heroProduct();if(!p)return '<div class="muted">هنوز کالایی ثبت نشده است.</div>';const L=p.offers.map(o=>({o,sc:offerScore(o,p,state.w)})).sort((a,b)=>b.sc-a.sc);
+  return `<div class="row" style="flex-wrap:nowrap;margin-bottom:12px"><div style="width:52px">${tile(p)}</div><div class="grow"><div class="xs muted">نمونه‌ی مقایسه زنده</div><b>${p.short}</b></div><a class="btn sm" href="#product-${p.id}">مشاهده</a></div>
   <div class="stack">${L.map((x,i)=>miniOffer(x.o,p,i)).join('')}</div>
   <p class="xs muted" style="margin:12px 0 0">${ico('info')} ارزان‌ترین همیشه بهترین نیست؛ ورانو قیمت، ارسال، کیفیت و خدمات را با وزن شما می‌سنجد.</p>`;
 }
 function prefPreviewHtml(){
-  const ids=['p3','p6','p8','p14','p11'];
+  const ids=[...PRODUCTS].sort((a,b)=>b.offers.length-a.offers.length).slice(0,5).map(p=>p.id);if(!ids.length)return '';
   return `<div class="card tbl-card flat"><div class="scroll-x"><table class="rtable"><thead><tr><th>کالا</th><th>برنده با اولویت شما</th><th>امتیاز</th><th class="hide-sm">قیمت نهایی</th><th class="hide-sm">ارزان‌ترین جمع</th></tr></thead><tbody>${ids.map(id=>{
     const p=PROD[id],b=bestOffer(p,state.w),s=SHOP[b.o.shop],cheap=p.offers.find(o=>o.total===p.minTotal),cs=SHOP[cheap.shop];
     return `<tr><td><a href="#product-${p.id}" style="font-weight:700">${p.short}</a></td><td><a class="row" style="gap:8px;flex-wrap:nowrap" href="#shop-${s.id}">${avatar(s,'sm')}${s.name}</a></td><td><span class="pill ${scoreTone(b.score)}">${fa(b.score)}</span></td><td class="hide-sm">${money(b.o.total)}</td><td class="hide-sm">${cs.id===s.id?'<span class="pill good">همان فروشگاه</span>':`<span class="muted">${cs.name}</span>`}</td></tr>`}).join('')}</tbody></table></div></div>`;
@@ -710,7 +307,7 @@ function vHome(){
     <h1>قبل از خرید، <em>مقایسه</em> کن؛ ورانو بهترین فروشگاه را نشان می‌دهد</h1>
     <p>قیمت، هزینه ارسال، سرعت تحویل و رضایت واقعی خریداران را کنار هم ببین. نتیجه فقط «ارزان‌ترین» نیست؛ بهترین انتخاب برای اولویت‌های خودت است.</p>
     <form class="bigsearch" data-submit="search"><input id="heroq" type="search" placeholder="مثلاً: هدفون بی‌سیم، قهوه‌ساز، کوله‌پشتی…" value="${esc(state.q)}" aria-label="جستجو"><button class="btn pri" type="submit">${ico('search')} جستجو</button></form>
-    <div class="chips" style="margin-top:14px"><span class="muted sm" style="align-self:center">پرجستجو:</span>${['هدفون','ساعت هوشمند','قهوه‌ساز','کوله','جاروبرقی'].map(t=>`<button class="chip" data-act="quick" data-k="${t}">${t}</button>`).join('')}</div>
+    <div class="chips" style="margin-top:14px"><span class="muted sm" style="align-self:center">دسته‌ها:</span>${CATS.map(c=>c.name).map(t=>`<button class="chip" data-act="quick" data-k="${t}">${t}</button>`).join('')}</div>
   </div>
   <div class="card hero-card" id="heroCard">${heroCardHtml()}</div></section>
 
@@ -787,7 +384,7 @@ function offersHtml(p){
       <div class="kv"><span>قیمت نهایی (با ارسال)</span><b style="font-size:17px">${money(o.total)}</b><span>کالا ${fa(o.price)} + ارسال ${o.ship?fa(o.ship):'رایگان'}${diff>.001?` · <b style="color:var(--bad)">+${pct(diff)}</b>`:''}</span></div>
       <div class="kv"><span>تحویل</span><b>${fa(o.days)} روز کاری</b><span>${o.ret} روز مرجوعی · ${o.war} · ${o.stock}</span></div>
       <div style="display:grid;justify-items:center;gap:2px">${ring(x.sc,{size:62,sw:7,fs:18})}<span class="xs muted">امتیاز ورانو</span></div>
-      <div class="acts"><button class="btn pri sm" data-act="go" data-k="${s.name}">رفتن به فروشگاه</button><button class="btn sm" data-act="addb" data-k="${p.id}">${ico('plus')} سبد هوشمند</button></div></div>`}).join('');
+      <div class="acts"><button class="btn pri sm" data-act="go" data-k="${s.name}" data-o="${o.id}">رفتن به فروشگاه</button><button class="btn sm" data-act="addb" data-k="${p.id}">${ico('plus')} سبد هوشمند</button></div></div>`}).join('');
 }
 function histInfo(p){
   const h=p.hist,cur=h[29],avg=mean(h),mn=Math.min(...h),mx=Math.max(...h);
@@ -824,9 +421,10 @@ function vProduct(id){
     <div class="card" id="alertCard"><div class="card-h"><h3>${ico('bell')} هشدار قیمت</h3></div>
       <p class="muted sm" style="margin-top:-6px">وقتی جمع نهایی به قیمت دلخواه شما رسید خبر می‌دهیم.</p>
       <label class="f">قیمت هدف (تومان)<input type="number" id="alertVal" step="10000" value="${al||Math.round(p.minTotal*.95/10000)*10000}"></label>
+      ${LIVE()?`<label class="f" style="margin-top:10px">ایمیل شما<input type="email" id="alertEmail" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>`:''}
       <button class="btn pri" style="width:100%;margin-top:12px" data-act="alert" data-k="${p.id}">${al?'به‌روزرسانی هشدار':'فعال‌سازی هشدار'}</button>
       ${al?`<div class="pill good" style="margin-top:10px">${ico('check')} هشدار فعال: ${fa(al)} تومان</div>`:''}
-      <p class="xs muted" style="margin:12px 0 0">${ico('info')} در نسخه نمایشی، اعلان واقعی ارسال نمی‌شود.</p></div></section>
+      ${LIVE()?'':`<p class="xs muted" style="margin:12px 0 0">${ico('info')} در نسخه نمایشی، اعلان واقعی ارسال نمی‌شود.</p>`}</div></section>
 
   <section class="section"><h2 style="margin-bottom:14px">نظرات خریداران درباره این کالا</h2>
     <div class="grid g-side" style="grid-template-columns:minmax(0,1fr) 320px"><div><div class="row" style="margin-bottom:12px"><label class="f" style="min-width:220px">فیلتر فروشگاه<select data-in="pf"><option value="all">همه فروشگاه‌ها</option>${p.shops.map(s=>`<option value="${s}">${SHOP[s].name}</option>`).join('')}</select></label></div><div id="pRev">${prodReviewsHtml(p)}</div></div>
@@ -834,12 +432,14 @@ function vProduct(id){
       <div class="stack" style="gap:8px">${[5,4,3,2,1].map(k=>`<div class="dist"><span>${fa(k)}★</span>${bar(st.n?st.dist[k]/st.n*100:0,k>=4?'good':k===3?'acc':'bad')}<span class="muted">${fa(st.dist[k])}</span></div>`).join('')}</div><hr class="sep">
       <h4 style="margin-bottom:10px">نکات پرتکرار</h4><div class="stack" style="gap:8px">${TK.filter(t=>st.topics[t].m>2).map(t=>`<div class="dimrow" style="grid-template-columns:90px 1fr 40px"><span class="sm">${TOPICS[t].s}</span>${bar(st.topics[t].sat*100,st.topics[t].sat>=.7?'good':st.topics[t].sat>=.5?'acc':'bad')}<span class="sm muted">${pct(st.topics[t].sat)}</span></div>`).join('')}</div></div></div></section>
 
+  ${reviewForm(p)}
+
   <section class="section"><h2 style="margin-bottom:14px">کالاهای مشابه</h2><div class="hgrid">${PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4).map(pcard).join('')}</div></section>`;
 }
 INP.pf=el=>{state.pf.shop=el.value;setRegion('#pRev',prodReviewsHtml(curProd))};
-ACT.go=b=>toast(`در نسخه واقعی به وب‌سایت «${b.dataset.k}» منتقل می‌شوید (دمو).`);
-ACT.addb=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);if(it)it.q++;else state.basket.push({id:b.dataset.k,q:1});updBasketBadge();toast(`${PROD[b.dataset.k].short} به سبد هوشمند اضافه شد.`);if(curRoute()==='basket')renderBasket()};
-ACT.alert=b=>{const v=+$('#alertVal').value;if(!v){toast('یک قیمت معتبر وارد کنید.');return}state.alerts[b.dataset.k]=v;render(true);toast('هشدار قیمت فعال شد.')};
+ACT.go=async b=>{if(!LIVE()||!b.dataset.o){toast(`در نسخه واقعی به وب‌سایت «${b.dataset.k}» منتقل می‌شوید (دمو).`);return}try{const r=await api('/click',{method:'POST',body:{offerId:+b.dataset.o}});if(r.url)window.open(r.url,'_blank','noopener');else toast(`وب‌سایت «${b.dataset.k}» هنوز ثبت نشده است.`)}catch(e){toast(e.message)}};
+ACT.addb=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);if(it)it.q++;else state.basket.push({id:b.dataset.k,q:1});saveBasket();updBasketBadge();toast(`${PROD[b.dataset.k].short} به سبد هوشمند اضافه شد.`);if(curRoute()==='basket')renderBasket()};
+ACT.alert=async b=>{const v=+$('#alertVal').value;if(!v){toast('یک قیمت معتبر وارد کنید.');return}if(LIVE()){const em=$('#alertEmail')?.value.trim();if(!em){toast('ایمیل خود را وارد کنید.');return}try{await api('/alerts',{method:'POST',body:{productId:b.dataset.k,email:em,targetTotal:v}})}catch(e){toast(e.message);return}}state.alerts[b.dataset.k]=v;render(true);toast('هشدار قیمت فعال شد.')};
 ACT.scrollto=(b,e)=>{e.preventDefault();$('#'+b.dataset.k)?.scrollIntoView({behavior:'smooth',block:'center'})};
 
 /* ---------- SHOP ---------- */
@@ -859,7 +459,7 @@ function vShop(id){
     <div class="row">${stars(st.avg)}<b>${rt(st.avg)}</b><span class="muted sm">${fa(st.n)} نظر معتبر · ${pct(st.sat)} راضی</span></div>
     <div class="row" style="gap:6px"><span class="pill good">${ico('verified')} ${pct(VER[s.id])} خرید تأییدشده</span>${st.flagged?`<span class="pill warn">${ico('flag')} ${fa(st.flagged)} نظر مشکوک حذف شد</span>`:''}<span class="pill info">پاسخ‌دهی ${pct(s.resp)}</span></div></div>
     <div id="shScore" data-s="${s.id}">${shopScoreHtml(s)}</div></div>
-    <div class="row" style="margin-top:16px"><button class="btn" data-act="cmp" data-k="${s.id}">${ico('scale')} افزودن به مقایسه</button><a class="btn ghost" href="#admin-overview" data-act="adminAs" data-k="${s.id}">${ico('dash')} نمایش پنل مدیر این فروشگاه</a></div></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-act="cmp" data-k="${s.id}">${ico('scale')} افزودن به مقایسه</button>${META.demo?`<a class="btn ghost" href="#admin-overview" data-act="adminAs" data-k="${s.id}">${ico('dash')} نمایش پنل مدیر این فروشگاه</a>`:''}</div></div>
 
   <section class="section grid g-main"><div class="card"><div class="card-h"><h3>${ico('chart')} کیفیت خدمات در ۶ بُعد</h3><span class="xs muted">خط مشکی = میانگین بازار</span></div>
     <div class="stack" style="gap:14px">${TK.map(t=>`<div class="dimrow"><span>${TOPICS[t].n}</span><div class="mkbar bar thick ${s.dimS[t]>=MKT[t]?'good':'warn'}" style="--m:${MKT[t]}%"><i style="--v:${s.dimS[t]}%"></i><b style="--m:${MKT[t]}%"></b></div><b>${fa(s.dimS[t])}</b></div>`).join('')}</div></div>
@@ -948,16 +548,18 @@ function vBasket(){
     <div class="card"><h4 style="margin-bottom:10px">افزودن کالا</h4><div class="row" style="flex-wrap:nowrap"><select id="addSel" aria-label="کالا">${free.map(p=>`<option value="${p.id}">${p.short}</option>`).join('')}</select><button class="btn pri" data-act="addsel">${ico('plus')}</button></div><hr class="sep"><h4 style="margin-bottom:10px">اولویت من</h4><div class="chips presetChips">${presetChips()}</div></div></div>
   <section class="section"><h2 style="margin-bottom:14px">بهترین راه خرید این سبد</h2><div id="basketRes">${basketResHtml()}</div></section>`;
 }
-ACT.qty=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);it.q=clamp(it.q+ +b.dataset.d,1,9);vBasketRefresh()};
-ACT.rmb=b=>{state.basket=state.basket.filter(x=>x.id!==b.dataset.k);render(true)};
-ACT.addsel=()=>{const v=$('#addSel')?.value;if(!v)return;state.basket.push({id:v,q:1});render(true)};
+ACT.qty=b=>{const it=state.basket.find(x=>x.id===b.dataset.k);it.q=clamp(it.q+ +b.dataset.d,1,9);saveBasket();vBasketRefresh()};
+ACT.rmb=b=>{state.basket=state.basket.filter(x=>x.id!==b.dataset.k);saveBasket();render(true)};
+ACT.addsel=()=>{const v=$('#addSel')?.value;if(!v)return;state.basket.push({id:v,q:1});saveBasket();render(true)};
 function vBasketRefresh(){renderBasket()}
 function updBasketBadge(){const n=sum(state.basket.map(b=>b.q)),el=$('#cartCnt');if(el){el.textContent=fa(n);el.hidden=!n}}
 function vNotFound(){return '<div class="empty">این صفحه پیدا نشد. <a href="#home" style="color:var(--brand);font-weight:700">بازگشت به خانه</a></div>'}
+
+;
 /* =====================  ADMIN PANEL (shop owner)  ===================== */
 state.open={};
 const DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
-const NOTICE=`<div class="banner" role="note">${ico('dboff')}<div><b>نسخه نمایشی؛ این وب‌اپ به هیچ پایگاه داده‌ای متصل نیست.</b>
+const NOTICE_OFFLINE=`<div class="banner" role="note">${ico('dboff')}<div><b>نسخه نمایشی؛ این وب‌اپ به هیچ پایگاه داده‌ای متصل نیست.</b>
   <div class="sm">همه فروشگاه‌ها، قیمت‌ها و نظرات ساختگی‌اند و در مرورگر ساخته می‌شوند. هیچ داده‌ای ذخیره نمی‌شود؛ پاسخ‌ها و تیک وظایف با بستن صفحه از بین می‌رود. بخش «برنامه رشد هوشمند» هم فعلاً با الگوهای از پیش‌نوشته کار می‌کند و به API هوش مصنوعی وصل نیست.</div></div></div>`;
 const pts=x=>fa(Math.round(x*100));
 const unansweredOf=s=>REV_SHOP[s.id].filter(r=>!r.flag&&r.rating<=3&&!r.reply&&!state.replied[r.id]);
@@ -985,21 +587,22 @@ function alertsFor(s){
 /* ---------- shell ---------- */
 const ADMIN_TABS=[['overview','dash','نمای کلی'],['reviews','message','نظرات مشتریان'],['topics','chart','تحلیل رضایت'],['competitors','users','رقبا و قیمت'],['plan','sparkle','برنامه رشد هوشمند'],['sim','bolt','شبیه‌ساز فروش'],['about','dboff','درباره این دمو']];
 function adminShell(tab){
+  if(needLogin()){if(!state.user)return custShell(vLogin(),'login');if(state.user.role==='manager')state.adminShop=state.user.shopId}
   const s=SHOP[state.adminShop],un=unansweredOf(s).length;
-  const views={overview:aOverview,reviews:aReviews,topics:aTopics,competitors:aCompetitors,plan:aPlan,sim:aSim,about:aAbout};
+  const views={overview:aOverview,reviews:aReviews,topics:aTopics,competitors:aCompetitors,plan:aPlan,sim:aSim,about:aAbout,offers:aOffers,moderation:aModeration,account:aAccount};
   const inner=(views[tab]||aOverview)(s);
   return `${demoStrip()}<header class="top"><div class="top-in">
     <a class="logo" href="#home"><span class="mark">${ico('scale')}</span><span>ورانو<small>پنل مدیر فروشگاه</small></span></a>
     <div class="grow"></div>
-    <label class="row sm" style="gap:8px"><span class="muted hide-sm">فروشگاه نمایشی:</span><select id="ashop" data-in="ashop" style="width:190px;height:40px">${SHOPS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.name}</option>`).join('')}</select></label>
-    ${modeSeg('admin')}<button class="iconbtn" data-act="theme" aria-label="تغییر تم">${ico('moon')}</button></div></header>
+    <label class="row sm" style="gap:8px"><span class="muted hide-sm">فروشگاه نمایشی:</span><select id="ashop" data-in="ashop" style="width:190px;height:40px" ${canSwitch()?'':'disabled'}>${SHOPS.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${x.name}</option>`).join('')}</select></label>
+    ${modeSeg('admin')}${userChip()}<button class="iconbtn" data-act="theme" aria-label="تغییر تم">${ico('moon')}</button></div></header>
   <main class="wrap"><div class="admin"><aside class="side"><div class="card tight"><div class="row" style="flex-wrap:nowrap">${avatar(s)}<div class="grow"><b>${s.name}</b><div class="xs muted">${s.tag}</div></div></div>
       <div class="row" style="margin-top:10px;gap:6px"><span class="pill brand">رتبه ${fa(shopRank(s,PRESETS.balanced.w))} از ${fa(SHOPS.length)}</span><span class="pill acc">${ico('star')} ${rt(s.st.avg)}</span></div></div>
-    <nav aria-label="بخش‌های پنل">${ADMIN_TABS.map(t=>`<a href="#admin-${t[0]}" class="${tab===t[0]?'on':''}">${ico(t[1])}${t[2]}${t[0]==='reviews'&&un?`<span class="cnt">${fa(un)}</span>`:''}</a>`).join('')}</nav>
-    <div class="card tight xs muted" style="line-height:1.8">${ico('dboff')} بدون پایگاه داده · داده‌ها ساختگی</div></aside>
-    <div id="adminBody" style="min-width:0">${NOTICE}${inner}</div></div></main>${footer()}`;
+    <nav aria-label="بخش‌های پنل">${adminTabs().map(t=>`<a href="#admin-${t[0]}" class="${tab===t[0]?'on':''}">${ico(t[1])}${t[2]}${t[0]==='reviews'&&un?`<span class="cnt">${fa(un)}</span>`:''}</a>`).join('')}</nav>
+    ${modeBadge()}</aside>
+    <div id="adminBody" style="min-width:0">${notice()}${inner}</div></div></main>${footer()}`;
 }
-INP.ashop=el=>{state.adminShop=el.value;render(true)};
+INP.ashop=el=>selectShop(el.value);
 
 /* ---------- overview ---------- */
 function kpi(label,val,d,sp,tone){return `<div class="kpi"><div class="l"><span>${label}</span>${d||''}</div><div class="v">${val}</div>${sp?spark(sp,tone):''}</div>`}
@@ -1031,11 +634,11 @@ function aOverview(s){
    <div class="card"><div class="card-h"><h3>${ico('bell')} هشدارهای امروز</h3></div><div class="stack" style="gap:10px">${al.map(a=>`<div class="alert ${a.k}"><div class="dot">${ico(a.ic)}</div><div><b class="sm">${a.t}</b><div class="xs muted">${a.d}</div></div><a class="btn sm" href="#admin-${a.to}">${a.lab}</a></div>`).join('')||'<div class="empty">هشداری نیست.</div>'}</div></div></div>
   <div class="grid g2" style="margin-top:16px">
    <div class="card"><div class="card-h"><h3>${ico('filter')} قیف ورانو (۳۰ روز، تخمینی)</h3></div><div class="funnel">${fun.map((f,i)=>`<div class="st"><span>${f[0]}</span>${bar(Math.max(4,f[1]/maxF*100),i===3?'good':'')}<b class="num">${fa(f[1])}</b></div>`).join('')}</div>
-     <div class="row sm muted" style="margin-top:12px;gap:16px"><span>نرخ کلیک: <b style="color:var(--fg)">${fa(clkC/impC*100,{maximumFractionDigits:1})}٪</b></span><span>تبدیل کلیک به سفارش: <b style="color:var(--fg)">${fa(ordC/clkC*100,{maximumFractionDigits:1})}٪</b></span></div></div>
+     <div class="row sm muted" style="margin-top:12px;gap:16px"><span>نرخ کلیک: <b style="color:var(--fg)">${fa(impC?clkC/impC*100:0,{maximumFractionDigits:1})}٪</b></span><span>تبدیل کلیک به سفارش: <b style="color:var(--fg)">${fa(clkC?ordC/clkC*100:0,{maximumFractionDigits:1})}٪</b></span></div></div>
    <div class="card"><div class="card-h"><h3>${ico('clock')} بهترین زمان برای کمپین</h3><span class="pill acc">اوج: ${DAYS[pd]} ${fa(ph)}–${fa(ph+2)}</span></div>
      <div class="heat">${s.heat.map((row,d)=>`<span class="l">${DAYS[d]}</span>${row.map(v=>`<span class="c" style="--a:${v.toFixed(2)}" title="${DAYS[d]}"></span>`).join('')}`).join('')}<span></span>${[...Array(12)].map((_,h)=>`<span class="xs muted" style="text-align:center">${h%2===0?fa(h*2):''}</span>`).join('')}</div></div></div>
   <div class="grid g2" style="margin-top:16px">
-   <div class="card"><div class="card-h"><h3>${ico('star')} توزیع امتیازها (۹۰ روز)</h3><span class="xs muted">${fa(s.st.n)} نظر معتبر</span></div><div class="stack" style="gap:8px">${[5,4,3,2,1].map(k=>`<div class="dist"><span>${fa(k)}★</span>${bar(s.st.dist[k]/s.st.n*100,k>=4?'good':k===3?'acc':'bad')}<span class="muted">${fa(s.st.dist[k])}</span></div>`).join('')}</div></div>
+   <div class="card"><div class="card-h"><h3>${ico('star')} توزیع امتیازها (۹۰ روز)</h3><span class="xs muted">${fa(s.st.n)} نظر معتبر</span></div><div class="stack" style="gap:8px">${[5,4,3,2,1].map(k=>`<div class="dist"><span>${fa(k)}★</span>${bar(s.st.n?s.st.dist[k]/s.st.n*100:0,k>=4?'good':k===3?'acc':'bad')}<span class="muted">${fa(s.st.dist[k])}</span></div>`).join('')}</div></div>
    <div class="card"><div class="card-h"><h3>${ico('message')} نظرات منفی منتظر پاسخ</h3><a class="btn sm" href="#admin-reviews">همه</a></div><div class="stack" style="gap:10px">${un.slice(0,3).map(r=>`<div class="quote"><div class="row" style="gap:8px">${stars(r.rating)}<span class="xs">${dateStr(r.days)}</span></div>${esc(r.text)}</div>`).join('')||'<div class="empty">همه نظرات منفی پاسخ داده شده‌اند.</div>'}</div></div></div>`;
 }
 
@@ -1079,8 +682,10 @@ function aReviews(s){
 INP.rf=el=>{state.rf[el.dataset.k]=el.value;setRegion('#revList',reviewListHtml(SHOP[state.adminShop]))};
 ACT.ropen=b=>{state.open[b.dataset.k]=!state.open[b.dataset.k];setRegion('#revList',reviewListHtml(SHOP[state.adminShop]))};
 ACT.rdraft=b=>{const r=REVIEWS.find(x=>x.id===b.dataset.k);$('#rt-'+r.id).value=draftFor(r);toast('پیش‌نویس نمونه ساخته شد؛ در نسخه واقعی توسط هوش مصنوعی نوشته می‌شود.')};
-ACT.rsend=b=>{const id=b.dataset.k,v=$('#rt-'+id).value.trim();if(!v){toast('متن پاسخ خالی است.');return}state.replied[id]=v;state.open[id]=false;render(true);toast('پاسخ ثبت شد (فقط در حافظه مرورگر).')};
-ACT['rep-flag']=()=>toast('اعتراض شما ثبت شد (نمایشی).');
+ACT.rsend=async b=>{const id=b.dataset.k,v=$('#rt-'+id).value.trim();if(!v){toast('متن پاسخ خالی است.');return}if(persist()){try{await api(`/admin/reviews/${id.slice(1)}/reply`,{method:'POST',body:{text:v}})}catch(e){toast(e.message);return}}state.replied[id]=v;state.open[id]=false;render(true);toast(persist()?'پاسخ شما ثبت شد.':'پاسخ ثبت شد (فقط در حافظه مرورگر).')};
+ACT['rep-flag']=async b=>{if(!persist()){toast('اعتراض شما ثبت شد (نمایشی).');return}try{await api(`/admin/reviews/${b.dataset.k.slice(1)}/dispute`,{method:'POST',body:{reason:'اعتراض مدیر فروشگاه'}});toast('اعتراض شما برای بررسی ثبت شد.')}catch(e){toast(e.message)}};
+
+;
 /* ---------- topics / satisfaction analysis ---------- */
 const KW={pos:['سریع','محکم','اصل','مطابق','عالی','به‌صرفه','محترمانه','راحت','منصفانه'],neg:['دیر','له‌شده','مشکوک','معطل','بی‌حوصله','بالاتر','ایراد','تأخیر','ضعیف']};
 function topicQuote(s,t,pos){const r=REV_SHOP[s.id].find(r=>!r.flag&&r.topics.some(x=>x.t===t&&x.pos===pos));return r?`<div class="quote">«${esc(r.text.split('.')[0])}.» <span class="xs">· ${dateStr(r.days)}</span></div>`:''}
@@ -1099,6 +704,7 @@ function aTopics(s){
 
 /* ---------- competitors & pricing ---------- */
 function aCompetitors(s){
+  if(!pricePos(s).length)return '<div class="empty">این فروشگاه هنوز پیشنهادی ثبت نکرده است.</div>';
   const rows=pricePos(s),won=rows.filter(r=>r.vrank===1).length,cheapN=rows.filter(r=>r.rank===1).length;
   const overlap={};rows.forEach(r=>r.p.shops.forEach(x=>{if(x!==s.id)overlap[x]=(overlap[x]||0)+1}));
   const comps=Object.entries(overlap).sort((a,b)=>b[1]-a[1]||shopScore(SHOP[b[0]],PRESETS.balanced.w)-shopScore(SHOP[a[0]],PRESETS.balanced.w)).slice(0,4).map(([id,n])=>({s:SHOP[id],n}));
@@ -1144,7 +750,7 @@ function genPlan(s){
   if(s.ship.free>medFree)items.push({id:'g-free',ico:'truck',title:'پایین‌آوردن سقف ارسال رایگان',effort:'کم',impact:3,steps:[`سقف فعلی ${fa(s.ship.free)} تومان است؛ میانه بازار ${fa(medFree)} تومان`,`سقف را روی ${fa(Math.round((s.ship.free+medFree)/2/100000)*100000)} تومان تنظیم کنید`,'اثر آن را بر میانگین سبد خرید دو هفته دنبال کنید'],why:'ورانو ارسال رایگان را در «جمع نهایی» حساب می‌کند؛ سقف بالا باعث می‌شود پیشنهاد شما در جمع نهایی گران‌تر دیده شود.',quote:'',gain:'+۶٪ سفارش'});
   items.push({id:'g-peak',ico:'clock',title:'کمپین تخفیف در ساعت اوج خرید',effort:'کم',impact:3,steps:[`پنجره هدف: ${DAYS[Math.floor(heatMax/12)]} ساعت ${fa((heatMax%12)*2)} تا ${fa((heatMax%12)*2+2)}`,'یک تخفیف محدود روی ۲ کالای پرمشاهده تعریف کنید','نتیجه را با قیف ورانو مقایسه کنید'],why:'بیشترین کلیک خریداران به فروشگاه شما در همین بازه ثبت می‌شود.',quote:'',gain:'+۵٪ کلیک'});
   if(VER[s.id]<.9||s.st.n<60)items.push({id:'g-invite',ico:'verified',title:'دعوت خودکار از خریداران برای ثبت نظر',effort:'متوسط',impact:2,steps:['۷ روز پس از تحویل، پیامک دعوت به ثبت نظر ارسال کنید','لینک مستقیم به صفحه ثبت نظر ورانو را بگذارید','سهم نظرات «خرید تأییدشده» را هدف‌گذاری کنید (بالای ۹۵٪)'],why:`سهم نظرات تأییدشده ${pct(VER[s.id])} و تعداد نظرات معتبر ${fa(s.st.n)} است. نظرات بیشتر و معتبرتر امتیاز را پایدارتر می‌کند.`,quote:'',gain:'+۳٪ اعتماد'});
-  if(['digital','home'].includes(PRODUCTS.find(p=>p.shops.includes(s.id)).cat))items.push({id:'g-bundle',ico:'box',title:'ساخت بسته‌های پیشنهادی (باندل)',effort:'متوسط',impact:2,steps:['برای هر کالای پرفروش یک کالای مکمل انتخاب کنید','تخفیف ۳ تا ۵ درصدی برای خرید با هم تعریف کنید','باندل‌ها را در «سبد هوشمند» ورانو معرفی کنید'],why:'سبد هوشمند ورانو مشتری را به ترکیب چند کالا تشویق می‌کند؛ باندل میانگین ارزش سفارش را بالا می‌برد.',quote:'',gain:'+۸٪ ارزش سفارش'});
+  if(['digital','home'].includes(PRODUCTS.find(p=>p.shops.includes(s.id))?.cat))items.push({id:'g-bundle',ico:'box',title:'ساخت بسته‌های پیشنهادی (باندل)',effort:'متوسط',impact:2,steps:['برای هر کالای پرفروش یک کالای مکمل انتخاب کنید','تخفیف ۳ تا ۵ درصدی برای خرید با هم تعریف کنید','باندل‌ها را در «سبد هوشمند» ورانو معرفی کنید'],why:'سبد هوشمند ورانو مشتری را به ترکیب چند کالا تشویق می‌کند؛ باندل میانگین ارزش سفارش را بالا می‌برد.',quote:'',gain:'+۸٪ ارزش سفارش'});
   items.forEach(i=>{i.score=i.impact*10-EF[i.effort]*2;i.pri=i.impact>=4?'high':i.impact===3?'mid':'low'});
   items.sort((a,b)=>b.score-a.score);items.forEach((i,k)=>i.week=k<2?1:k<4?2:k<6?3:4);
   return items;
@@ -1152,7 +758,7 @@ function genPlan(s){
 const PRI={high:['بالا','var(--bad)','bad'],mid:['متوسط','var(--warn)','warn'],low:['پایین','var(--info)','info']};
 const stepKey=(s,i,k)=>s.id+':'+i.id+':'+k;
 function planHtml(s){
-  const items=genPlan(s);
+  const items=state.aiPlan[s.id]||genPlan(s);
   if(state.ai.busy)return `<div class="card thinking"><div class="spinner"></div><b id="aiMsg">در حال خواندن نظرات…</b><div class="muted sm">این یک شبیه‌سازی است؛ در نسخه واقعی نظرات به API هوش مصنوعی ارسال می‌شود.</div></div>`;
   const top=items.slice(0,5),gain=sum(top.map(i=>i.impact))*2.4,rg=Math.min(5-s.st.avg,sum(top.map(i=>i.impact))*.04);
   const tot=sum(items.map(i=>i.steps.length)),done=sum(items.map(i=>i.steps.filter((_,k)=>state.tasks[stepKey(s,i,k)]).length));
@@ -1169,11 +775,11 @@ function planHtml(s){
 function aPlan(s){
   return `<div class="page-head"><div><h2>برنامه رشد هوشمند</h2><div class="muted sm">اقدام‌های اولویت‌دار برای افزایش فروش بر پایه نظرات، قیمت رقبا و رفتار خریداران</div></div>
    <button class="btn pri" data-act="aigen" ${state.ai.busy?'disabled':''}>${ico('sparkle')} تحلیل دوباره با هوش مصنوعی</button></div>
-   <div class="pill acc" style="margin-bottom:14px;white-space:normal;border-radius:12px;padding:8px 14px;line-height:1.8">${ico('info')} این بخش در نسخه نمایشی با قالب‌های از پیش‌نوشته و عددهای واقعیِ همین داده‌ی ساختگی ساخته می‌شود. محل اتصال API هوش مصنوعی در پرامپت پروژه مشخص شده است.</div>
+   <div class="pill acc" style="margin-bottom:14px;white-space:normal;border-radius:12px;padding:8px 14px;line-height:1.8">${planNote()}</div>
    <div id="planBody">${planHtml(s)}</div>`;
 }
-INP.task=el=>{state.tasks[el.dataset.k]=el.checked;setRegion('#planBody',planHtml(SHOP[state.adminShop]))};
-ACT.aigen=()=>{
+INP.task=async el=>{const k=el.dataset.k,v=el.checked;state.tasks[k]=v;setRegion('#planBody',planHtml(SHOP[state.adminShop]));if(persist()){try{await api('/admin/plan/steps',{method:'PUT',body:{shopId:state.adminShop,key:k,done:v}})}catch(e){state.tasks[k]=!v;setRegion('#planBody',planHtml(SHOP[state.adminShop]));toast(e.message)}}};
+ACT.aigenLocal=()=>{
   if(state.ai.busy)return;state.ai.busy=true;const s=SHOP[state.adminShop];setRegion('#planBody',planHtml(s));
   const msgs=[`در حال خواندن ${fa(s.st.n)} نظر…`,'شناسایی موضوعات و احساس نظرات…','مقایسه با قیمت و کیفیت رقبا…','اولویت‌بندی اقدام‌ها…'];let i=0;
   const t=setInterval(()=>{i++;const m=$('#aiMsg');if(m&&i<msgs.length)m.textContent=msgs[i];if(i>=msgs.length){clearInterval(t);state.ai.busy=false;state.ai.round++;setRegion('#planBody',planHtml(s));toast('تحلیل نمایشی به‌روز شد.')}},700);
@@ -1212,7 +818,7 @@ INP.sim=el=>{const k=el.dataset.k;state.sim[k]=el.type==='checkbox'?el.checked:+
 ACT.simreset=()=>{state.sim={price:0,days:0,reply:0,free:false,neg:0};render(true)};
 
 /* ---------- about this demo ---------- */
-function aAbout(){
+function aAboutDemo(){
   const rows=[['فروشگاه‌ها و کالاها','ساختگی','آرایه‌های JavaScript داخل همین صفحه','warn'],['قیمت‌ها و تاریخچه قیمت','ساختگی','تولید با عدد تصادفی ثابت (seed)؛ با هر بار باز کردن یکسان است','warn'],['نظرات مشتریان','ساختگی','ساخته‌شده از جمله‌های الگو؛ برخی عمداً «مشکوک» هستند','warn'],['امتیاز ورانو و رتبه‌بندی','الگوریتم واقعی','محاسبه زنده با وزن‌های کاربر؛ روی داده ساختگی اجرا می‌شود','good'],['تحلیل رضایت و موضوعات','محاسبه واقعی','از برچسب موضوع هر نظر شمارش می‌شود (در نسخه واقعی: مدل زبانی)','good'],['برنامه رشد هوشمند','قالب از پیش‌نوشته','قاعده‌ها + عددهای داده‌ی ساختگی؛ جای اتصال API هوش مصنوعی','info'],['پاسخ به نظرات / تیک وظایف / هشدار قیمت','فقط حافظه مرورگر','با بستن صفحه پاک می‌شود','warn'],['ورود، پرداخت و اعلان','وجود ندارد','در این دمو پیاده‌سازی نشده','bad']];
   return `<div class="page-head"><div><h2>درباره این دمو</h2><div class="muted sm">چه چیزی واقعی است و چه چیزی نمایشی</div></div></div>
   <div class="card" style="border-color:var(--warn)"><div class="row" style="flex-wrap:nowrap;gap:14px"><div style="color:var(--warn)">${ico('dboff','')}</div><div><h3>این وب‌اپ به هیچ پایگاه داده‌ای متصل نیست</h3><p class="muted" style="margin:6px 0 0">هیچ درخواست شبکه‌ای، سرور یا پایگاه‌داده‌ای در کار نیست. همه چیز در مرورگر ساخته می‌شود و با بستن یا بازخوانی صفحه به حالت اول برمی‌گردد.</p></div></div></div>
@@ -1224,45 +830,248 @@ function aAbout(){
    <div class="stack" style="gap:6px"><b>ابزارهای ردیابی قیمت (Keepa و مشابه)</b><span class="muted">نمودار قیمت و نمایش «پایین‌ترین قیمت اخیر» برای تصمیم زمان خرید.</span></div>
    <div class="stack" style="gap:6px"><b>ایده‌های اختصاصی ورانو</b><span class="muted">امتیاز شخصی‌سازی‌شده، سبد هوشمند چندفروشگاهی، حذف نظرات مشکوک از امتیاز، شبیه‌ساز فروش و برنامه ۳۰ روزه.</span></div></div></div>`;
 }
+
+;
+/* =====================  LIVE MODE: API client, login, persistence, extra admin tabs  =====================
+   META.offline  -> single-file demo, no server (everything in memory)
+   META.demo     -> server + database, but the admin panel is open and writes are not saved
+   (neither)     -> real site: manager login required, writes go to the database               */
+const LIVE=()=>!META.offline;
+const needLogin=()=>!META.offline&&!META.demo;
+const persist=()=>!META.offline&&!META.demo;
+const canSwitch=()=>META.offline||META.demo||(!!state.user&&state.user.role==='admin');
+
+async function api(path,opt={}){
+  let r;
+  try{r=await fetch('/api'+path,{method:opt.method||'GET',headers:opt.body?{'content-type':'application/json'}:{},body:opt.body?JSON.stringify(opt.body):undefined,credentials:'same-origin'})}
+  catch{throw Object.assign(new Error('ارتباط با سرور برقرار نشد'),{status:0})}
+  let j=null;try{j=await r.json()}catch{}
+  if(!r.ok)throw Object.assign(new Error((j&&j.error)||'خطا در ارتباط با سرور'),{status:r.status});
+  return j;
+}
+const FORMS={};
+const bannerHtml=(title,text)=>`<div class="banner" role="note">${ico('info')}<div><b>${title}</b><div class="sm">${text}</div></div></div>`;
+function notice(){
+  if(META.offline)return NOTICE_OFFLINE;
+  if(META.demo)return bannerHtml('نسخه نمایشی','داده‌ها (فروشگاه‌ها، قیمت‌ها و نظرات) نمونه و ساختگی‌اند و از پایگاه داده خوانده می‌شوند. در حالت دمو تغییرات (پاسخ‌ها، تیک وظایف) ذخیره نمی‌شود.');
+  return '';
+}
+const modeBadge=()=>`<div class="card tight xs muted" style="line-height:1.8">${ico(META.offline?'dboff':'check')} ${META.offline?'بدون پایگاه داده · داده‌ها ساختگی':META.demo?'پایگاه داده متصل · حالت دمو':'پایگاه داده متصل'}</div>`;
+function adminTabs(){
+  if(!needLogin())return ADMIN_TABS;
+  const t=ADMIN_TABS.filter(x=>x[0]!=='about');
+  t.splice(5,0,['offers','tag','قیمت‌ها و موجودی']);
+  if(state.user&&state.user.role==='admin')t.push(['moderation','shield','مدیریت نظرات']);
+  t.push(['account','gear','حساب کاربری']);
+  return t;
+}
+const userChip=()=>state.user?`<span class="pill brand hide-sm">${esc(state.user.name||state.user.email)}</span><button class="btn sm ghost" data-act="logout">${ico('x')} خروج</button>`:'';
+
+/* ---------- login ---------- */
+function vLogin(){
+  return `<div class="login card"><h2>ورود مدیران فروشگاه</h2><p class="muted sm" style="margin:6px 0 16px">برای دیدن پنل فروشگاه خود وارد شوید.</p>
+  <form data-submit="login" class="stack"><label class="f">ایمیل<input type="email" id="lgEmail" required dir="ltr" autocomplete="username"></label>
+  <label class="f">رمز عبور<input type="password" id="lgPass" required dir="ltr" autocomplete="current-password"></label>
+  <div id="lgErr" class="pill bad" style="white-space:normal;border-radius:10px" hidden role="alert"></div><button class="btn pri" type="submit">ورود</button></form></div>`;
+}
+FORMS.login=async()=>{
+  const err=$('#lgErr');err.hidden=true;
+  try{
+    const r=await api('/auth/login',{method:'POST',body:{email:$('#lgEmail').value,password:$('#lgPass').value}});
+    state.user=r.user;state.adminShop=r.user.role==='manager'?r.user.shopId:(SHOPS[0]&&SHOPS[0].id);await loadShopState(state.adminShop);
+    if(curRoute()==='admin')render(true);else location.hash='#admin-overview';
+  }catch(e){err.textContent=e.message;err.hidden=false}
+};
+ACT.logout=async()=>{try{await api('/auth/logout',{method:'POST',body:{}})}catch{}state.user=null;state.tasks={};state.aiPlan={};state.mod=null;state.myOffers={};SHOPS.forEach(s=>{delete s.wk;delete s.heat});location.hash='#home';render()};
+
+/* ---------- per-shop admin data ---------- */
+const METRICS_CACHE={};
+async function loadShopState(sid){
+  if(!persist()||!sid)return;
+  try{const [st,pl]=await Promise.all([api('/admin/plan/steps?shopId='+sid),api('/admin/plan/latest?shopId='+sid)]);Object.assign(state.tasks,st.steps);if(pl.items)state.aiPlan[sid]=pl.items}catch{}
+}
+function selectShop(id){state.adminShop=id;state.mod=null;if(persist())loadShopState(id).then(()=>render(true));else render(true)}
+const pendingAdmin={};
+function ensureAdminData(){
+  if(needLogin()&&!state.user)return true;
+  const sid=needLogin()&&state.user.role==='manager'?state.user.shopId:state.adminShop,s=SHOP[sid];
+  if(!s){root.innerHTML=custShell('<div class="empty">فروشگاهی برای نمایش وجود ندارد: فروشگاه شما هنوز فعال نشده یا ثبت نشده است.</div>','login');return false}
+  if(s.wk||META.offline||META.demo)return true;
+  if(!pendingAdmin[sid]){
+    pendingAdmin[sid]=api('/admin/metrics?shopId='+sid).then(m=>{METRICS_CACHE[sid]=m}).catch(e=>{toast(e.message);METRICS_CACHE[sid]={wk:Array(12).fill(0).map(()=>({imp:0,clk:0,ord:0})),heat:[...Array(7)].map(()=>Array(12).fill(.1))}})
+      .finally(()=>{attachMetrics({[sid]:METRICS_CACHE[sid]});delete pendingAdmin[sid];render(true)});
+  }
+  root.innerHTML=custShell(`<div class="empty">در حال بارگذاری پنل…</div>`,'login');return false;
+}
+async function reloadData(){const raw=await api('/bootstrap');initData(raw);attachMetrics(METRICS_CACHE)}
+
+/* ---------- basket persistence ---------- */
+function saveBasket(){if(META.offline)return;try{localStorage.setItem('varano.basket',JSON.stringify(state.basket))}catch{}}
+function loadBasket(){try{const b=JSON.parse(localStorage.getItem('varano.basket')||'[]');return b.filter(x=>x&&PROD[x.id]&&x.q>=1&&x.q<=9)}catch{return[]}}
+const heroProduct=()=>PROD.p3||[...PRODUCTS].sort((a,b)=>b.offers.length-a.offers.length)[0];
+
+/* ---------- review form (public) ---------- */
+function reviewForm(p){
+  const sel=(n,l)=>`<label class="f">${l}<select name="t-${n}"><option value="">بدون نظر</option><option value="1">خوب</option><option value="0">ضعیف</option></select></label>`;
+  return `<section class="section"><div class="card"><div class="card-h"><h3>${ico('message')} تجربه خرید خود را ثبت کنید</h3></div>
+  <form data-submit="review" data-p="${p.id}" class="stack"><div class="grid g3"><label class="f">نام شما<input type="text" name="name" required minlength="2" maxlength="40" autocomplete="nickname"></label>
+    <label class="f">فروشگاه<select name="shop">${p.shops.map(s=>`<option value="${s}">${esc(SHOP[s].name)}</option>`).join('')}</select></label>
+    <label class="f">امتیاز<select name="rating"><option value="5">۵ ستاره</option><option value="4">۴ ستاره</option><option value="3">۳ ستاره</option><option value="2">۲ ستاره</option><option value="1">۱ ستاره</option></select></label></div>
+  <div class="grid g3">${TK.map(t=>sel(t,TOPICS[t].n)).join('')}</div>
+  <label class="f">متن نظر<textarea name="text" rows="3" required minlength="10" maxlength="1200" placeholder="تجربه خود را بنویسید…"></textarea></label>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0">
+  <div class="row"><button class="btn pri" type="submit">ارسال نظر</button><span class="xs muted">${META.offline?'در نسخه نمایشی ذخیره نمی‌شود.':'نظر شما پس از بررسی منتشر می‌شود.'}</span></div></form></div></section>`;
+}
+FORMS.review=async f=>{
+  if(!LIVE()){toast('در نسخه نمایشی ثبت نظر ذخیره نمی‌شود.');return}
+  const d=new FormData(f),topics={};TK.forEach(t=>{const v=d.get('t-'+t);if(v==='1'||v==='0')topics[t]=+v});
+  try{await api('/reviews',{method:'POST',body:{shopId:d.get('shop'),productId:f.dataset.p,rating:+d.get('rating'),text:d.get('text'),authorName:d.get('name'),topics,website:d.get('website')}});f.reset();toast('نظر شما ثبت شد و پس از بررسی منتشر می‌شود.')}
+  catch(e){toast(e.message)}
+};
+
+/* ---------- AI plan ---------- */
+function planNote(){
+  if(META.offline||META.demo)return 'این بخش در نسخه نمایشی با قالب‌های از پیش‌نوشته و عددهای واقعیِ همین داده‌ی ساختگی ساخته می‌شود. محل اتصال API هوش مصنوعی روی سرور آماده است.';
+  return state.aiPlan[state.adminShop]?'این برنامه با هوش مصنوعی از روی آمار فروشگاه شما ساخته شده است.':'برنامه فعلی از قاعده‌های داخلی ساخته شده است. با «تحلیل دوباره» از هوش مصنوعی کمک بگیرید (نیازمند تنظیم کلید API روی سرور).';
+}
+function planContext(s){
+  const L=REV_SHOP[s.id],cur=windowStats(L,0,30),prev=windowStats(L,30,60),topics={};
+  TK.forEach(t=>{topics[t]={satisfaction30:cur.topics[t].sat,satisfactionPrev30:prev.topics[t].sat,market:MKT_SAT[t],mentions30:cur.topics[t].m}});
+  return {shop:{name:s.name,city:s.city,shippingCost:s.ship.cost,freeShippingOver:s.ship.free,baseDays:s.ship.days,returnDays:s.policy.ret,responseRate:s.resp,replyHours:s.replyH},
+    rating:{avg30:cur.avg,avgPrev30:prev.avg,satisfaction30:cur.sat,nps30:cur.nps,reviews30:cur.n},topics,
+    pricePosition:pricePos(s).map(r=>({product:r.p.short,yourTotal:r.o.total,cheapest:r.cheap.total,rank:r.rank,of:r.n})),
+    unansweredNegatives:unansweredOf(s).length,
+    negativeSamples:L.filter(r=>!r.flag&&r.rating<=2).slice(0,8).map(r=>r.text.slice(0,150))};
+}
+ACT.aigen=async()=>{
+  if(!persist()){ACT.aigenLocal();return}
+  if(state.ai.busy)return;const s=SHOP[state.adminShop];state.ai.busy=true;setRegion('#planBody',planHtml(s));
+  try{const r=await api('/admin/plan/generate',{method:'POST',body:{shopId:s.id,context:planContext(s)}});state.aiPlan[s.id]=r.items;toast('برنامه با هوش مصنوعی به‌روز شد.')}
+  catch(e){if(e.status===503){state.ai.busy=false;toast('اتصال هوش مصنوعی روی سرور تنظیم نشده؛ برنامه داخلی نمایش داده می‌شود.');ACT.aigenLocal();return}toast(e.message)}
+  state.ai.busy=false;setRegion('#planBody',planHtml(s));
+};
+
+/* ---------- admin tab: prices & stock ---------- */
+state.myOffers={};
+function offersTableHtml(s){
+  const L=state.myOffers[s.id];
+  if(!L)return '<div class="empty">در حال بارگذاری…</div>';
+  if(!L.length)return '<div class="empty">هنوز کالایی برای این فروشگاه ثبت نشده است.</div>';
+  return `<div class="card tbl-card"><div class="scroll-x"><table class="rtable"><thead><tr><th>کالا</th><th>قیمت (تومان)</th><th>روز ارسال</th><th>موجود</th><th>هزینه ارسال</th><th></th></tr></thead><tbody>${L.map(o=>`<tr>
+    <td><b>${esc(o.name)}</b></td><td><input type="number" id="op-${o.id}" value="${o.price}" min="1000" step="10000" style="min-width:130px" aria-label="قیمت"></td>
+    <td><input type="number" id="od-${o.id}" value="${o.days}" min="0" max="30" style="width:80px" aria-label="روز"></td>
+    <td><input type="checkbox" id="oi-${o.id}" ${o.in_stock?'checked':''} style="width:20px;height:20px" aria-label="موجود"></td>
+    <td class="muted sm">${o.ship_cost?fa(o.ship_cost):'رایگان'}</td><td><button class="btn sm pri" data-act="osave" data-k="${o.id}">ذخیره</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function aOffers(s){
+  if(!state.myOffers[s.id]&&persist())api('/admin/offers?shopId='+s.id).then(r=>{state.myOffers[s.id]=r.offers;setRegion('#offersBody',offersTableHtml(s))}).catch(e=>toast(e.message));
+  return `<div class="page-head"><div><h2>قیمت‌ها و موجودی</h2><div class="muted sm">با ذخیره، قیمت همان لحظه در ورانو به‌روز و در تاریخچه ثبت می‌شود. هزینه ارسال طبق سیاست فروشگاه محاسبه می‌شود.</div></div></div><div id="offersBody">${offersTableHtml(s)}</div>`;
+}
+ACT.osave=async b=>{
+  const id=+b.dataset.k,s=SHOP[state.adminShop];
+  try{const r=await api('/admin/offers/'+id,{method:'PUT',body:{price:+$('#op-'+id).value,days:+$('#od-'+id).value,stockLabel:'موجود',inStock:$('#oi-'+id).checked}});
+    const row=state.myOffers[s.id].find(o=>o.id===id);Object.assign(row,{price:r.offer.price,ship_cost:r.offer.ship,days:r.offer.days,in_stock:r.offer.inStock?1:0});
+    await reloadData();setRegion('#offersBody',offersTableHtml(s));toast('قیمت و موجودی ذخیره شد.')}
+  catch(e){toast(e.message)}
+};
+
+/* ---------- admin tab: moderation (Varano admin) ---------- */
+function modHtml(m){
+  const btn=(a,id,l,c='')=>`<button class="btn sm ${c}" data-act="mod-${a}" data-k="${id}">${l}</button>`;
+  return `<div class="grid g-main" style="align-items:start"><div class="card"><div class="card-h"><h3>${ico('message')} نظرات در انتظار تأیید (${fa(m.pending.length)})</h3></div><div class="stack">${m.pending.map(r=>`<div class="review"><div class="spread"><b>${esc(r.author_name)}</b>${stars(r.rating)}</div><div>${esc(r.body)}</div>
+    <div class="meta"><span>${esc(r.shop)}</span><span>${esc(r.product)}</span><span>${(r.topics||[]).map(t=>TOPICS[t.t].s+(t.pos?' ✓':' ✕')).join('، ')}</span></div>
+    <div class="row">${btn('approve',r.id,'تأیید','pri')}${btn('reject',r.id,'رد')}${btn('flag',r.id,'تأیید و علامت مشکوک')}</div></div>`).join('')||'<div class="empty">صف خالی است.</div>'}</div></div>
+  <div class="card"><div class="card-h"><h3>${ico('flag')} اعتراض فروشگاه‌ها (${fa(m.disputes.length)})</h3></div><div class="stack">${m.disputes.map(d=>`<div class="review"><div class="xs muted">${esc(d.shop)} · ${esc(d.reason||'')}</div><div>${esc(d.body)}</div><div class="row">${btn('dacc',d.id,'پذیرش (مشکوک شود)','pri')}${btn('drej',d.id,'رد اعتراض')}</div></div>`).join('')||'<div class="empty">اعتراضی نیست.</div>'}</div></div></div>`;
+}
+function aModeration(){
+  if(!state.user||state.user.role!=='admin')return '<div class="empty">فقط مدیر ورانو به این بخش دسترسی دارد.</div>';
+  if(!state.mod)api('/admin/moderation').then(r=>{state.mod=r;setRegion('#modBody',modHtml(r))}).catch(e=>toast(e.message));
+  return `<div class="page-head"><div><h2>مدیریت نظرات</h2><div class="muted sm">نظرهای ثبت‌شده توسط کاربران پیش از انتشار اینجا بررسی می‌شوند.</div></div></div><div id="modBody">${state.mod?modHtml(state.mod):'<div class="empty">در حال بارگذاری…</div>'}</div>`;
+}
+async function modDo(url,body){try{await api(url,{method:'POST',body});state.mod=null;await reloadData();render(true);toast('انجام شد.')}catch(e){toast(e.message)}}
+ACT['mod-approve']=b=>modDo('/admin/moderation/reviews/'+b.dataset.k,{action:'approve'});
+ACT['mod-reject']=b=>modDo('/admin/moderation/reviews/'+b.dataset.k,{action:'reject'});
+ACT['mod-flag']=b=>modDo('/admin/moderation/reviews/'+b.dataset.k,{action:'flag'});
+ACT['mod-dacc']=b=>modDo('/admin/moderation/disputes/'+b.dataset.k,{action:'accept'});
+ACT['mod-drej']=b=>modDo('/admin/moderation/disputes/'+b.dataset.k,{action:'reject'});
+
+/* ---------- admin tab: account ---------- */
+function aAccount(){
+  const u=state.user;if(!u)return '';
+  return `<div class="page-head"><div><h2>حساب کاربری</h2></div></div><div class="grid g2" style="align-items:start"><div class="card"><div class="stack"><div class="spread"><span class="muted">ایمیل</span><b dir="ltr">${esc(u.email)}</b></div><div class="spread"><span class="muted">نقش</span><b>${u.role==='admin'?'مدیر ورانو':'مدیر فروشگاه'}</b></div><button class="btn" data-act="logout">${ico('x')} خروج از حساب</button></div></div>
+  <div class="card"><h3 style="margin-bottom:12px">تغییر رمز عبور</h3><form data-submit="password" class="stack"><label class="f">رمز فعلی<input type="password" id="pwCur" required dir="ltr" autocomplete="current-password"></label>
+  <label class="f">رمز جدید (حداقل ۱۰ نویسه)<input type="password" id="pwNew" required minlength="10" dir="ltr" autocomplete="new-password"></label><button class="btn pri" type="submit">ذخیره رمز جدید</button></form></div></div>`;
+}
+FORMS.password=async f=>{try{await api('/auth/password',{method:'POST',body:{current:$('#pwCur').value,next:$('#pwNew').value}});f.reset();toast('رمز عبور تغییر کرد.')}catch(e){toast(e.message)}};
+function aAbout(){return META.offline||META.demo?aAboutDemo():aAccount()}
+
+;
 /* =====================  APP SHELL + ROUTER  ===================== */
 const root=document.getElementById('app');
+let READY=false;
 document.documentElement.dir='rtl';document.documentElement.lang='fa';
 function parseHash(){const h=(location.hash||'#home').slice(1),i=h.indexOf('-');return i<0?[h,'']:[h.slice(0,i),h.slice(i+1)]}
 function curRoute(){return parseHash()[0]}
-const demoStrip=()=>`<div class="demo-strip"><b>نسخه نمایشی ورانو</b> · همه فروشگاه‌ها، قیمت‌ها و نظرات ساختگی‌اند و به هیچ پایگاه داده‌ای وصل نیستیم.</div>`;
+const demoStrip=()=>META.offline||META.demo?`<div class="demo-strip"><b>نسخه نمایشی ورانو</b> · همه فروشگاه‌ها، قیمت‌ها و نظرات ساختگی‌اند${META.offline?' و به هیچ پایگاه داده‌ای وصل نیستیم.':'.'}</div>`:'';
 const modeSeg=m=>`<div class="seg"><a href="#home" class="${m==='shop'?'on':''}">${ico('cart')} خرید</a><a href="#admin-overview" class="${m==='admin'?'on':''}">${ico('dash')} پنل مدیر</a></div>`;
-const footer=()=>`<footer class="footer"><div class="wrap">ورانو · نمونه اولیه برای ارائه. داده‌ها ساختگی هستند و هیچ‌چیز ذخیره نمی‌شود.</div></footer>`;
+const footer=()=>`<footer class="footer"><div class="wrap">${META.offline||META.demo?'ورانو · نمونه اولیه برای ارائه. داده‌ها ساختگی هستند.':'ورانو · مقایسه هوشمند فروشگاه‌های آنلاین'}</div></footer>`;
+const loadingHtml=()=>`<div class="boot"><div class="spinner"></div><div class="muted">در حال بارگذاری ورانو…</div></div>`;
 function custShell(inner,r){
   const n=sum(state.basket.map(b=>b.q)),nav=[['home','خانه','home'],['shops','فروشگاه‌ها','store'],['compare','مقایسه','scale'],['basket','سبد هوشمند','cart']];
   const active={search:'home',product:'home',shop:'shops'}[r]||r;
   return `${demoStrip()}<header class="top"><div class="top-in">
     <a class="logo" href="#home"><span class="mark">${ico('scale')}</span><span>ورانو</span></a>
-    <form class="hsearch" data-submit="1">${ico('search')}<input type="search" data-in="hq" placeholder="جستجوی کالا، برند یا فروشگاه…" value="${esc(state.q)}" aria-label="جستجو"></form>
+    <form class="hsearch" data-submit="search">${ico('search')}<input type="search" data-in="hq" placeholder="جستجوی کالا، برند یا فروشگاه…" value="${esc(state.q)}" aria-label="جستجو"></form>
     <nav class="nav">${nav.map(x=>`<a href="#${x[0]}" class="${active===x[0]?'on':''}">${ico(x[2])}<span>${x[1]}</span>${x[0]==='basket'?`<span class="cnt" id="cartCnt" ${n?'':'hidden'}>${fa(n)}</span>`:''}</a>`).join('')}</nav>
     ${modeSeg('shop')}<button class="iconbtn" data-act="theme" aria-label="تغییر تم">${ico('moon')}</button></div></header>
   <main class="wrap">${inner}</main>${footer()}`;
 }
+const TITLES={home:'ورانو | مقایسه هوشمند فروشگاه‌های آنلاین',search:'جستجوی کالا | ورانو',shops:'فروشگاه‌ها | ورانو',compare:'مقایسه فروشگاه‌ها | ورانو',basket:'سبد هوشمند | ورانو',admin:'پنل مدیر | ورانو',login:'ورود | ورانو'};
 function render(keep){
+  if(!READY)return;
   CH=[];const [r,a]=parseHash();let html;
-  if(r==='admin')html=adminShell(a||'overview');
+  if(r==='admin'){if(!ensureAdminData())return;html=adminShell(a||'overview')}
   else{
     if(r==='shops')state.tab='shops';
-    const v={home:vHome,search:vSearch,shops:vSearch,product:()=>vProduct(a),shop:()=>vShop(a),compare:vCompare,basket:vBasket}[r]||vHome;
+    const v={home:vHome,search:vSearch,shops:vSearch,product:()=>vProduct(a),shop:()=>vShop(a),compare:vCompare,basket:vBasket,login:vLogin}[r]||vHome;
     html=custShell(v(),r);
   }
   const y=scrollY;root.innerHTML=html;drawCharts();setHH();
-  document.title='ورانو';
+  document.title=r==='product'&&PROD[a]?PROD[a].short+' | ورانو':r==='shop'&&SHOP[a]?SHOP[a].name+' | ورانو':TITLES[r]||TITLES.home;
   if(keep)scrollTo(0,y);else scrollTo(0,0);
 }
 function setHH(){const t=$('.top');if(t)document.documentElement.style.setProperty('--hh',t.offsetHeight+'px')}
 addEventListener('hashchange',()=>render());
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawCharts();setHH()},150)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(READY){drawCharts();setHH()}},150)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const el=e.target.closest('[data-in]');if(el&&INP[el.dataset.in])INP[el.dataset.in](el)}));
-document.addEventListener('submit',e=>{const f=e.target.closest('[data-submit]');if(!f)return;e.preventDefault();
-  state.q=f.querySelector('input').value;state.tab='products';if(curRoute()==='search')render(true);else location.hash='#search'});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-submit]');if(!f)return;e.preventDefault();
+  const k=f.dataset.submit;if(FORMS[k]){FORMS[k](f);return}
+  state.q=f.querySelector('input').value;state.tab='products';if(curRoute()==='search')render(true);else location.hash='#search';
+});
 ACT.theme=()=>{const d=document.documentElement,dark=d.dataset.theme==='dark'||(!d.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);d.dataset.theme=dark?'light':'dark'};
-render();
-</script>
+ACT.reload=()=>location.reload();
+function start(){
+  state.compare=state.compare.filter(id=>SHOP[id]);
+  if(state.compare.length<2)state.compare=[...SHOPS].sort((a,b)=>b.st.n-a.st.n).slice(0,3).map(s=>s.id);
+  if(!SHOP[state.adminShop])state.adminShop=SHOPS[0]?SHOPS[0].id:'';
+  READY=true;render();
+}
 
-</body></html>
+;
+/* live: data comes from the API / database */
+(async function(){
+  root.innerHTML=loadingHtml();
+  try{
+    const raw=await api('/bootstrap');
+    META=raw.meta;if(raw.meta.now)NOW=raw.meta.now;
+    initData(raw);
+    state.basket=loadBasket();state.compare=[];
+    try{const me=await api('/auth/me');state.user=me.user}catch{}
+    if(state.user){state.adminShop=state.user.role==='manager'?state.user.shopId:(SHOPS[0]&&SHOPS[0].id);await loadShopState(state.adminShop)}
+    start();
+  }catch(e){
+    root.innerHTML=`<div class="wrap" style="padding:60px 0"><div class="empty">ارتباط با سرور برقرار نشد.<br><br><button class="btn pri" data-act="reload">تلاش دوباره</button></div></div>`;
+  }
+})();

@@ -1,0 +1,55 @@
+/* ---------- live-site reset + responsive hardening ---------- */
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+body{margin:0;overflow-x:hidden}
+.boot{display:grid;justify-items:center;gap:14px;padding:120px 16px}
+img,svg{max-width:100%}
+.wrap>*{min-width:0}
+.card,.review,.offer,.bitem,.plan,.alert{min-width:0}
+.review p,.review div,.reply{overflow-wrap:anywhere}
+h1,h2,h3,h4,.pcard h4{overflow-wrap:anywhere}
+.rtable td,.rtable th{overflow-wrap:normal}
+.tbl-card,.scroll-x{max-width:100%}
+.chips{min-width:0}
+
+@media (max-width:900px){
+  .top-in{gap:10px}
+  .logo{font-size:25px}
+  .hsearch{order:3;flex:1 1 100%}
+  .nav{order:4;flex:1 1 100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .nav a{flex:none}
+  .top-in>.seg{margin-inline-start:auto}
+  .page-head{align-items:stretch}
+  .hero{padding-block:4px 20px}
+  .section{margin-top:30px}
+  .kpi .v{font-size:23px}
+}
+@media (max-width:620px){
+  body{font-size:14.5px}
+  main{padding-block:18px 56px}
+  .card{padding:16px}
+  .seg a,.seg button{padding:6px 10px}
+  .seg a svg,.seg button svg{display:none}
+  .page-head h2,h2{font-size:19px}
+  .bigsearch{flex-direction:column}
+  .bigsearch .btn{width:100%}
+  .dimrow{grid-template-columns:104px minmax(0,1fr) 40px}
+  .slider{grid-template-columns:86px 1fr 34px}
+  .funnel .st{grid-template-columns:96px 1fr 62px;font-size:12.5px}
+  .alert{grid-template-columns:auto 1fr}
+  .alert>.btn{grid-column:1/-1}
+  .shead .avatar.lg{width:60px;height:60px;font-size:30px}
+  .heat{grid-template-columns:44px repeat(12,minmax(0,1fr))}
+  .toast div{font-size:13.5px}
+  .btn{height:44px}
+  .btn.sm{height:38px}
+  .chip{height:38px}
+  .iconbtn{width:44px;height:44px}
+  .nav a{padding:10px 12px}
+  .banner{padding:12px 14px;gap:10px}
+  .login{margin-block:16px}
+  .tabs a,.tabs button{padding:12px 14px}
+}
+@media (hover:none){.pcard:hover,.scard:hover{transform:none}}

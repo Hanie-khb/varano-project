@@ -1,0 +1,19 @@
+{
+  "name": "varano",
+  "version": "1.0.0",
+  "description": "ورانو: مقایسه هوشمند فروشگاه‌های آنلاین (سایت + API + پایگاه داده SQLite)",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "build": "node scripts/build.js",
+    "migrate": "node --no-warnings server/migrate.js",
+    "seed": "node --no-warnings server/seed.js",
+    "seed:force": "node --no-warnings server/seed.js --force",
+    "rollup": "node --no-warnings server/rollup.js",
+    "backup": "node --no-warnings scripts/backup.js",
+    "test": "node --no-warnings test/api.test.js",
+    "test:e2e": "node test/e2e.js"
+  }
+}
